@@ -3,6 +3,8 @@ import { Chakra_Petch, Rajdhani, JetBrains_Mono, IBM_Plex_Sans } from "next/font
 import NextTopLoader from "nextjs-toploader";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
 import "./globals.css";
 
 // Display font (2026-07-07): unified with the landing page. Chakra Petch
@@ -53,17 +55,24 @@ export const metadata: Metadata = {
   description: "Math training in space — practice fractions, ratios, and problem-solving as a Math Cadet.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Locale resolved per-request from the MM_LOCALE cookie (see
+  // src/i18n/locale.ts + src/i18n/request.ts). Students-only toggle,
+  // simple device-local cookie, no URL routing — decision locked 2026-11-28.
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${chakraPetch.variable} ${rajdhani.variable} ${jetbrains.variable} ${ibmPlexSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg-deep text-text-bright font-ui">
+        <NextIntlClientProvider locale={locale} messages={messages}>
         {/*
           Site-wide navigation progress bar (2026-07-08). Fires on every
           <Link> click so users get instant feedback that navigation is in
@@ -91,6 +100,7 @@ export default function RootLayout({
         */}
         <Analytics />
         <SpeedInsights />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
