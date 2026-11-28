@@ -1,7 +1,7 @@
 // ============================================================================
 // /coach/join?t=<token> — Magic-link coach invite entry point.
 // ----------------------------------------------------------------------------
-// A coach receives a URL like https://policydebate101.com/coach/join?t=<token>.
+// A coach receives a URL like https://mathmissions.org/coach/join?t=<token>.
 // This handler:
 //   1. Validates the token exists, is not used, and is not expired.
 //   2. Stashes the token in a short-lived HttpOnly cookie (~15 min) so the
@@ -26,7 +26,7 @@ import { createServerClient } from "@supabase/ssr";
 import { adminClient } from "@/lib/supabase/admin";
 
 // Cookie name kept in sync with /auth/callback. If you rename it, update both.
-export const COACH_INVITE_COOKIE = "pd101_coach_invite";
+export const COACH_INVITE_COOKIE = "mm_coach_invite";
 const COOKIE_MAX_AGE_SECONDS = 15 * 60; // 15 minutes
 
 export async function GET(request: NextRequest) {

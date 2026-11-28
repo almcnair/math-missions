@@ -4,7 +4,7 @@
 // auth-gated experiment) → /teacher-moves (2026-07-04, un-gated, renamed).
 // Old URLs redirect via next.config.ts.
 //
-// Quick-reference for CDSI lab leaders (who often don't have teaching
+// Quick-reference for Math Missions lab leaders (who often don't have teaching
 // experience). 14 top teacher moves framed as quest mechanics: each move
 // has a concept, how-to-execute steps, and exact "what to say" scripts.
 //
@@ -737,7 +737,7 @@ export default function LabLeadersPage() {
           {/* Title block */}
           <div>
             <div className="font-mono text-[11px] tracking-[0.3em] text-text-dim mb-2">
-              CDSI 2026 · LAB LEADER TOOLKIT
+              MATH MISSIONS · LAB LEADER TOOLKIT
             </div>
             <h1 className="font-display text-3xl md:text-5xl font-bold text-text-bright leading-tight">
               Teacher{" "}
@@ -846,9 +846,8 @@ export default function LabLeadersPage() {
           <footer className="pt-6 border-t border-border-faint text-center text-text-faint text-xs font-mono tracking-wider">
             Adapted from{" "}
             <em className="text-text-dim">
-              CDSI Lab Leader Toolkit: Top Teacher Moves
-            </em>{" "}
-            · Camp Debate Summer Institute 2026
+              Lab Leader Toolkit: Top Teacher Moves
+            </em>
           </footer>
         </div>
       </div>

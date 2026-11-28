@@ -57,7 +57,7 @@
     "reachRank": "REACH {rank}",
     "reachRankTitle": "Reach {rank} to unlock",
     "needRefresher": "→ NEED A REFRESHER",
-    "glossaryCta": "Look up a debate term in the Glossary"
+    "glossaryCta": "Look up a term in the Glossary"
   },
   "toolHub": {
     "classroomReady": "Classroom-Ready · Free · No Login",
@@ -72,8 +72,8 @@
     "open": "Open →"
   },
   "glossary": {
-    "title": "Debate Glossary",
-    "intro": "Every policy debate word we use, explained in plain English. Type in the box to search — or tap any card for a fuller explanation with examples and common mistakes.",
+    "title": "Glossary",
+    "intro": "Key words and definitions, explained in plain English. Type in the box to search — or tap any card for a fuller explanation with examples and common mistakes.",
     "searchPlaceholder": "Search terms or definitions…",
     "clear": "CLEAR",
     "all": "ALL",
@@ -90,7 +90,7 @@
     "watchOut": "Watch out",
     "related": "Related",
     "close": "Close",
-    "footerNote": "Core terms adapted from the CDSI 2026 Debate Glossary. Additional entries drafted for Math Missions at a middle-school reading level. Suggestions for more? Tell your coach."
+    "footerNote": "Content is still being built out. Suggestions for more? Tell your coach."
   },
   "auth": {
     "brand": "⟡ MATH MISSIONS SPACE STATION",

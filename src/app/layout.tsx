@@ -37,7 +37,7 @@ const jetbrains = JetBrains_Mono({
 // of the brand. IBM Plex Sans takes over anywhere text runs longer than
 // ~1 line — paragraphs, callouts, tool descriptions, italic scripts. Plex
 // was picked over Inter because it has a slightly technical/utilitarian
-// feel that fits the "policy debate terminal" aesthetic better than Inter.
+// feel that fits the "math terminal" aesthetic better than Inter.
 //
 // Both `--font-reading` and `--font-body` point at the same family so the
 // existing `.reading-panel` rules in globals.css continue to work; new

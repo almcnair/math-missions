@@ -2,7 +2,7 @@
 //
 // Renders three visual layers:
 //   1. Small site wordmark (MATH MISSIONS) → links home
-//   2. Big collection wordmark (LAB LEADER TOOLKIT / DEBATER RESOURCES)
+//   2. Big collection wordmark (LAB LEADER TOOLKIT / STUDENT RESOURCES)
 //      → opens a switcher scoped to THAT collection's tools
 //   3. Current tool title inside the switcher trigger, if `activeToolId`
 //
@@ -81,7 +81,7 @@ export function getCollection(collectionId: string): Collection {
  * A tool's home collection is its `collectionId`, but a tool can be
  * *aliased* into another collection by listing its id in that collection's
  * sections[].toolIds. This lets e.g. the glossary live primarily under
- * Debater Resources but also surface in the Lab Leader Toolkit.
+ * Student Resources but also surface in the Lab Leader Toolkit.
  */
 export function getToolsForCollection(collectionId: string): Tool[] {
   const collection = toolkit.collections.find((c) => c.id === collectionId);
@@ -103,7 +103,7 @@ export function getToolsForCollection(collectionId: string): Tool[] {
 // -------- Props -----------------------------------------------------------
 
 type ToolHeaderProps = {
-  /** id of the collection this page belongs to (e.g. "lab-leader", "debater"). */
+  /** id of the collection this page belongs to (e.g. "lab-leader", "student"). */
   collectionId: string;
   /** id of the tool currently displayed, e.g. "glossary". Pass null on the hub. */
   activeToolId?: string | null;
@@ -123,7 +123,7 @@ export default function ToolHeader({
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
   // Role-aware Home destination. Falls back to toolkit.site.href ("/") for
-  // anonymous viewers; coaches jump to /coach, debaters to /bridge.
+  // anonymous viewers; coaches jump to /coach, students to /bridge.
   const homeHref = useHomeHref();
 
   const collection = getCollection(collectionId);

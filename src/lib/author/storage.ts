@@ -1,7 +1,7 @@
 // Server-side filesystem storage for the Authoring Studio.
 //
 // Drafts live OUTSIDE the app source tree, in:
-//   ~/Desktop/policydebate101-missions/drafts/
+//   ~/Desktop/math-missions-drafts/drafts/
 //
 // Publishing copies the draft JSON into:
 //   src/content/missions/<id>.json
@@ -15,7 +15,7 @@ import os from "node:os";
 import type { Mission } from "@/lib/mission-schema";
 
 const HOME = os.homedir();
-const DRAFTS_DIR = path.join(HOME, "Desktop", "policydebate101-missions", "drafts");
+const DRAFTS_DIR = path.join(HOME, "Desktop", "math-missions-drafts", "drafts");
 const PUBLISHED_DIR = path.join(process.cwd(), "src", "content", "missions");
 // Mission images live in public/ so Next serves them at /mission-images/...
 // This means they ship with the app and work both in dev and after deploy.

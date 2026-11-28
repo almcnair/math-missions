@@ -1,6 +1,6 @@
 // OAuth callback handler. Supabase redirects here after Google sign-in;
 // we exchange the code for a session, ensure a profile row exists, then
-// redirect to wherever the debater was headed.
+// redirect to wherever the student was headed.
 //
 // Route Handlers MUST build their own response and forward the Set-Cookie
 // headers that @supabase/ssr writes during exchangeCodeForSession.
@@ -19,11 +19,11 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   const nextParam = searchParams.get("next") ?? "/camp";
   // Reassignable so a valid coach-invite claim can redirect the user to
-  // /coach instead of the default debater landing.
+  // /coach instead of the default student landing.
   let next = nextParam;
 
   // If a coach-invite cookie is present, ensure the post-OAuth landing is
-  // the coach dashboard rather than the debater default. The token itself
+  // the coach dashboard rather than the student default. The token itself
   // is validated after profile-ensure below.
   const inviteToken = request.cookies.get(COACH_INVITE_COOKIE)?.value ?? null;
   if (inviteToken && (next === "/camp" || next === "/bridge")) {

@@ -1,4 +1,4 @@
-// The Debater Bridge — inside-the-ship, post-login home base.
+// The Student Bridge — inside-the-ship, post-login home base.
 //
 // Server-side rank: rank_xp on the profile is the cumulative sum of best_rank_xp
 // across all mission_progress rows (i.e. completed missions). RANKS in xp.ts
@@ -8,7 +8,7 @@
 //   - Welcome line ("Welcome to the bridge, {name}.")
 //   - Rank chip with progress bar to next rank
 //   - Single CTA: Launch Next Mission (= next mission in linear order the
-//     debater hasn't finished yet)
+//     student hasn't finished yet)
 //   - YOUR PATH: full mission list with status icons
 //       ✓ complete   ▶ in progress / next   ○ available   🔒 locked by rank
 
@@ -31,7 +31,7 @@ import { rankFor, nextRankName, RANKS, rankRequiredFor } from "@/lib/xp";
 export const dynamic = "force-dynamic";
 
 // The cfu-types-demo mission is a dev artifact — intentionally not in the
-// public path. Add new missions here in the order debaters should play them.
+// public path. Add new missions here in the order students should play them.
 // Publicly-live missions only (2026-07-02): the first four intro/core lessons.
 // welcome-aboard, day1_block1, and inherency are still registered in
 // /play/[id]/page.tsx (accessible by direct URL) but are not on the student path.
@@ -175,7 +175,7 @@ export default async function Bridge() {
   const progressByMission = new Map(profile.progress.map((p) => [p.mission_id, p] as const));
 
   // Status decisions per mission. Linear "next" = first mission in the ordered
-  // list that the debater hasn't completed yet.
+  // list that the student hasn't completed yet.
   const completedIds = new Set(profile.progress.map((p) => p.mission_id));
   const firstUnfinished = missions.find((m) => !completedIds.has(m.id)) ?? null;
 

@@ -3,7 +3,7 @@
 // (Route was /teacher/roster before 2026-07-03; kept live via redirect.)
 // ----------------------------------------------------------------------------
 // Two sections:
-//   1. CLASSES — create classes, see enrolled debaters per class.
+//   1. CLASSES — create classes, see enrolled students per class.
 //   2. PEOPLE — every profile on the platform, with controls to change role
 //      and assign to a class. New Google signups land here as unassigned
 //      students; the coach flips their class and (rarely) their role.

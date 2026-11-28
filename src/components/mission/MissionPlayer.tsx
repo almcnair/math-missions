@@ -78,7 +78,7 @@ export function MissionPlayer({
   const advanceOk = canAdvance(state, slide);
 
   // ---- Leave-mission confirmation ---------------------------------------
-  // HOME button doesn't fire onExit directly; it opens a modal so a debater
+  // HOME button doesn't fire onExit directly; it opens a modal so a student
   // can't accidentally nuke their attempt with one misclick. Bypass the modal
   // on the complete slide — there's nothing left to lose.
   const [confirmLeave, setConfirmLeave] = useState(false);

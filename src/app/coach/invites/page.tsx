@@ -217,7 +217,7 @@ export default async function CoachInvitesPage() {
               <input
                 name="note"
                 type="text"
-                placeholder="Coach Stringer — CDSI 2026"
+                placeholder="Coach Stringer"
                 className="w-full px-3 py-2 bg-bg-deep border border-border-mid rounded-md font-mono text-sm focus:outline-none focus:border-accent-cyan"
               />
             </label>

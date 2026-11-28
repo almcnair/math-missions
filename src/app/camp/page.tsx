@@ -21,12 +21,10 @@ import { SpaceBackdrop } from "@/components/Starfield";
 import { StudentNav } from "@/components/StudentNav";
 import scheduleData from "@/content/camp/schedule.json";
 
-// NOTE (i18n Phase 2, 2026-11-28): schedule.json's day/block/announcement
-// text is NOT translated here. It's stale debate-camp content (CDSI 2026
-// policy debate schedule) left over from the PD101 fork — not real Math
-// Missions content — so translating it would be wasted effort. Only the
-// page chrome (headings, states, labels) is wired to next-intl below.
-// Flagged for Austin separately; not fixed here (out of scope for this PR).
+// NOTE (PD101-cleanup, 2026-11-28): schedule.json previously held a real
+// CDSI 2026 debate-camp schedule inherited from the PD101 fork — not real
+// Math Missions content. Emptied (days: []). The empty-schedule states
+// below (NoCampToday) already handle this gracefully.
 
 type Block = {
   start: string;

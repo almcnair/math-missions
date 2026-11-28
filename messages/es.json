@@ -57,7 +57,7 @@
     "reachRank": "ALCANZA {rank}",
     "reachRankTitle": "Alcanza {rank} para desbloquear",
     "needRefresher": "→ ¿NECESITAS UN REPASO?",
-    "glossaryCta": "Busca un término de debate en el Glosario"
+    "glossaryCta": "Busca un término en el Glosario"
   },
   "toolHub": {
     "classroomReady": "Listo Para Clase · Gratis · Sin Inicio de Sesión",
@@ -72,8 +72,8 @@
     "open": "Abrir →"
   },
   "glossary": {
-    "title": "Glosario de Debate",
-    "intro": "Cada palabra de debate de políticas que usamos, explicada en español sencillo. Escribe en el cuadro para buscar — o toca cualquier tarjeta para ver una explicación más completa con ejemplos y errores comunes.",
+    "title": "Glosario",
+    "intro": "Palabras clave y definiciones, explicadas en español sencillo. Escribe en el cuadro para buscar — o toca cualquier tarjeta para ver una explicación más completa con ejemplos y errores comunes.",
     "searchPlaceholder": "Busca términos o definiciones…",
     "clear": "BORRAR",
     "all": "TODOS",
@@ -90,7 +90,7 @@
     "watchOut": "Cuidado con esto",
     "related": "Relacionado",
     "close": "Cerrar",
-    "footerNote": "Términos principales adaptados del Glosario de Debate CDSI 2026. Entradas adicionales redactadas para Math Missions a nivel de lectura de escuela intermedia. ¿Sugerencias? Dile a tu maestro."
+    "footerNote": "El contenido todavía se está construyendo. ¿Sugerencias? Dile a tu maestro."
   },
   "auth": {
     "brand": "⟡ ESTACIÓN ESPACIAL MATH MISSIONS",

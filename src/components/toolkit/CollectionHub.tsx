@@ -2,7 +2,7 @@
 //
 // Renders the ToolHeader (with the given collectionId), a gradient hero using
 // the collection's name/tagline, audience filter chips, and a sectioned card
-// grid. The `/toolkit` (Lab Leader) and `/resources` (Debater) hubs both use
+// grid. The `/toolkit` (Lab Leader) and `/resources` (Student) hubs both use
 // this — the only difference is which collectionId they pass in.
 
 "use client";

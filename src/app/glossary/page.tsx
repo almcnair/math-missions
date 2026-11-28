@@ -19,17 +19,7 @@ import { SpaceBackdrop } from "@/components/Starfield";
 import ToolHeader from "@/components/toolkit/ToolHeader";
 import termsData from "./terms.json";
 
-type Category =
-  | "basics"
-  | "speeches"
-  | "evidence"
-  | "argument"
-  | "aff"
-  | "neg"
-  | "topicality"
-  | "flowing"
-  | "winning"
-  | "culture";
+type Category = "general";
 
 type SourceKind = "curriculum" | "external" | "drafted";
 
@@ -42,7 +32,6 @@ type Term = {
   category: Category;
   emoji: string;
   def: string;
-  // Expanded fields (optional in schema, but drafted for all 71 terms):
   plain?: string;
   example?: string;
   where?: string;
@@ -59,110 +48,30 @@ const TERMS_BY_ID: Record<string, Term> = Object.fromEntries(
 );
 
 // -------------------- Category metadata -----------------------------------
-
+// PD101-cleanup note (2026-11-28): this used to be a 10-category debate
+// taxonomy (basics/speeches/evidence/argument/aff/neg/topicality/flowing/
+// winning/culture) matching terms.json's old 71 policy-debate entries. Both
+// the taxonomy and the entries were leftover debate-camp content, not real
+// Math Missions vocabulary — collapsed to a single placeholder category
+// pending real math-term authoring. See terms.json (now empty).
 const CAT_LABEL: Record<Category, string> = {
-  basics: "The Basics",
-  speeches: "Speeches & Time",
-  evidence: "Evidence",
-  argument: "Building an Argument",
-  aff: "The Affirmative Case",
-  neg: "The Negative Attacks",
-  topicality: "Topicality",
-  flowing: "Flowing & Strategy",
-  winning: "Winning the Round",
-  culture: "Behavior & Culture",
+  general: "General",
 };
 
-// Tailwind-safe class strings per category. We deliberately hard-code the full
-// class names so Tailwind's JIT keeps them.
 const CAT_STYLES: Record<
   Category,
   { chipActive: string; chipIdle: string; badge: string; ring: string; accent: string }
 > = {
-  basics: {
+  general: {
     chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
     chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
     badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
     ring: "hover:border-accent-cyan/60",
     accent: "text-accent-cyan",
-  },
-  speeches: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
-  },
-  evidence: {
-    chipActive: "bg-[#F5A524] text-bg-deep border-[#F5A524]",
-    chipIdle: "border-[#F5A524]/40 text-[#F5A524] hover:bg-[#F5A524]/10",
-    badge: "bg-[#F5A524]/15 text-[#F5A524] border-[#F5A524]/40",
-    ring: "hover:border-[#F5A524]/60",
-    accent: "text-[#F5A524]",
-  },
-  argument: {
-    chipActive: "bg-[#8B5CF6] text-bg-deep border-[#8B5CF6]",
-    chipIdle: "border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10",
-    badge: "bg-[#8B5CF6]/15 text-[#8B5CF6] border-[#8B5CF6]/40",
-    ring: "hover:border-[#8B5CF6]/60",
-    accent: "text-[#8B5CF6]",
-  },
-  aff: {
-    chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
-    chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
-    badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
-    ring: "hover:border-accent-cyan/60",
-    accent: "text-accent-cyan",
-  },
-  neg: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
-  },
-  topicality: {
-    chipActive: "bg-[#F5A524] text-bg-deep border-[#F5A524]",
-    chipIdle: "border-[#F5A524]/40 text-[#F5A524] hover:bg-[#F5A524]/10",
-    badge: "bg-[#F5A524]/15 text-[#F5A524] border-[#F5A524]/40",
-    ring: "hover:border-[#F5A524]/60",
-    accent: "text-[#F5A524]",
-  },
-  flowing: {
-    chipActive: "bg-[#8B5CF6] text-bg-deep border-[#8B5CF6]",
-    chipIdle: "border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10",
-    badge: "bg-[#8B5CF6]/15 text-[#8B5CF6] border-[#8B5CF6]/40",
-    ring: "hover:border-[#8B5CF6]/60",
-    accent: "text-[#8B5CF6]",
-  },
-  winning: {
-    chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
-    chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
-    badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
-    ring: "hover:border-accent-cyan/60",
-    accent: "text-accent-cyan",
-  },
-  culture: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
   },
 };
 
-const CAT_ORDER: Category[] = [
-  "basics",
-  "speeches",
-  "evidence",
-  "argument",
-  "aff",
-  "neg",
-  "topicality",
-  "flowing",
-  "winning",
-  "culture",
-];
+const CAT_ORDER: Category[] = ["general"];
 
 // -------------------- Term Modal ----------------------------------------
 

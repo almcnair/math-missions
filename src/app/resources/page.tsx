@@ -1,11 +1,11 @@
-// /resources — Debater Resources hub.
+// /resources — Student Resources hub.
 //
 // Student-facing collection: glossary, slide decks (coming), graphic
 // organizers (coming). The stuff a student reaches for solo — reference,
 // study material, worksheets.
 //
 // UI lives in <CollectionHub />; content is driven from
-//   src/content/toolkit/tools.json (collections[].id === "debater")
+//   src/content/toolkit/tools.json (collections[].id === "student")
 //
 // Sibling hub: /toolkit (Lab Leader Toolkit — adult-facing).
 
