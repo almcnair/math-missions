@@ -49,6 +49,22 @@ function safeId(id: string): string {
   return id;
 }
 
+// i18n content files (dividing-fractions-v1.es.json, etc. — see i18n Phase 3,
+// 2026-11-28) share the same mission `id` as their English `<id>.json`
+// sibling, by design — the player/bridge pages pick between them by locale
+// cookie. The Authoring Studio has no locale concept and must never surface
+// or operate on these: without this filter, listMissions() would scan both
+// files for a given id, and whichever the filesystem happened to list first
+// would silently win the sidebar's display title (observed: all six showed
+// their Spanish title, picked at random by directory order) — while actually
+// opening/publishing still resolved the English file by exact filename. That
+// label-vs-content mismatch is exactly the kind of thing that gets someone
+// editing the wrong assumption with confidence. Filter case-insensitively on
+// any two-letter locale suffix so new languages are covered automatically.
+function isLocaleVariant(filename: string): boolean {
+  return /\.[a-z]{2}\.json$/i.test(filename);
+}
+
 // Index every JSON file in DRAFTS_DIR / PUBLISHED_DIR by the mission's
 // declared `id`, so filename != id still resolves correctly. (Some legacy
 // files, e.g. welcome-aboard.json with id welcome-aboard-v1, predate the
@@ -57,7 +73,7 @@ async function indexMissionFiles(dir: string): Promise<Map<string, string>> {
   const idToPath = new Map<string, string>();
   const files = await fs.readdir(dir).catch(() => []);
   for (const file of files) {
-    if (!file.endsWith(".json")) continue;
+    if (!file.endsWith(".json") || isLocaleVariant(file)) continue;
     const abs = path.join(dir, file);
     try {
       const raw = await fs.readFile(abs, "utf8");
@@ -108,7 +124,7 @@ export async function listMissions(): Promise<MissionListItem[]> {
   const byId = new Map<string, MissionListItem>();
 
   for (const file of draftFiles) {
-    if (!file.endsWith(".json")) continue;
+    if (!file.endsWith(".json") || isLocaleVariant(file)) continue;
     try {
       const abs = path.join(DRAFTS_DIR, file);
       const raw = await fs.readFile(abs, "utf8");
@@ -132,7 +148,7 @@ export async function listMissions(): Promise<MissionListItem[]> {
   }
 
   for (const file of publishedFiles) {
-    if (!file.endsWith(".json")) continue;
+    if (!file.endsWith(".json") || isLocaleVariant(file)) continue;
     try {
       const abs = path.join(PUBLISHED_DIR, file);
       const raw = await fs.readFile(abs, "utf8");
