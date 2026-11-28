@@ -305,7 +305,7 @@ FillBlank {
 
 ### `cfu-label` — Drop labels onto a diagram
 
-For labeling regions of an image — e.g. a flow sheet diagram, a podium layout, a debate-round seating chart.
+For labeling regions of an image — e.g. a number line diagram, a graph layout, a geometry figure.
 
 ```ts
 LabelSlide extends CfuCommon {

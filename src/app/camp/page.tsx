@@ -1,6 +1,6 @@
 // /camp — Mission Control
 //
-// Daily dashboard for debate camp students. Shows today's schedule, a
+// Daily dashboard for Math Missions camp students. Shows today's schedule, a
 // "Right Now" callout that highlights the current block based on system
 // time, "Up Next," announcements, and the full day's schedule.
 //

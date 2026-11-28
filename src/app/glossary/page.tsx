@@ -1,6 +1,6 @@
-// /glossary — Debate Glossary
+// /glossary — Glossary
 //
-// Public, searchable glossary of policy debate terms. Definitions kept at
+// Public, searchable glossary of key terms. Definitions kept at
 // roughly a 5th-grade reading level.
 //
 // Content lives in terms.json (structured per-term fields + optional expanded

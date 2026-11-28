@@ -2,9 +2,8 @@
 // MISSION SCHEMA — TypeScript types
 // ----------------------------------------------------------------------------
 // Canonical contract for mission JSON files.
-// Spec lives at: ~/Desktop/debate-spaceship-mockup/schema/MISSION_SCHEMA.md
-// Reference data: ~/Desktop/debate-spaceship-mockup/schema/inherency.json
-//                 ~/Desktop/debate-spaceship-mockup/schema/cfu-types-demo.json
+// Spec lives at: src/content/MISSION_SCHEMA.md
+// Reference data: src/content/missions/dividing-fractions-v1.json
 //
 // Rules of thumb:
 //   - These types ARE the contract. Don't drift the JSON without updating here.
