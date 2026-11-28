@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import toolkitData from "@/content/toolkit/tools.json";
 import { useHomeHref } from "@/lib/useHomeHref";
 
@@ -117,6 +118,7 @@ export default function ToolHeader({
   activeToolId = null,
   maxWidth = "max-w-5xl",
 }: ToolHeaderProps) {
+  const t = useTranslations("toolHub");
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
@@ -200,14 +202,14 @@ export default function ToolHeader({
                 className="absolute left-0 top-full mt-3 min-w-[300px] max-w-[92vw] rounded-xl border border-border-mid bg-bg-panel-solid p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.55)] z-40"
               >
                 <div className="px-2.5 pt-2 pb-1.5 font-mono text-[9px] tracking-[0.3em] uppercase text-text-faint">
-                  Jump to a tool
+                  {t("jumpToTool")}
                 </div>
 
                 <SwitcherItem
                   href={collection.hubHref}
                   icon="◧"
-                  label={`${titleCase(collection.name)} Home`}
-                  sub="All Tools"
+                  label={t("collectionHome", { name: titleCase(collection.name) })}
+                  sub={t("allTools")}
                   active={!activeToolId}
                   onClick={() => setOpen(false)}
                 />
@@ -235,7 +237,7 @@ export default function ToolHeader({
           href={toolkit.site.href}
           className="font-mono text-[10px] tracking-[0.3em] text-text-dim hover:text-accent-cyan transition-colors shrink-0"
         >
-          ← HOME
+          {t("home")}
         </Link>
       </div>
     </header>

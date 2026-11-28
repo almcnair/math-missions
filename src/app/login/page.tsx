@@ -15,6 +15,7 @@
 
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { SpaceBackdrop } from "@/components/Starfield";
 
@@ -27,6 +28,7 @@ type SearchParams = Promise<{
 }>;
 
 export default async function LoginPage({ searchParams }: { searchParams: SearchParams }) {
+  const t = await getTranslations("auth");
   const { error, next, email } = await searchParams;
   const nextValue = next && next.startsWith("/") ? next : "/bridge";
 
@@ -49,11 +51,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
 
           <div className="text-center space-y-3">
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
-              ⟡ MATH MISSIONS SPACE STATION
+              {t("brand")}
             </div>
-            <h1 className="font-display text-3xl font-bold">STUDENT LOGIN</h1>
+            <h1 className="font-display text-3xl font-bold">{t("studentLoginTitle")}</h1>
             <p className="text-text-dim text-sm">
-              Sign in or create an account.
+              {t("studentLoginSubtitle")}
             </p>
           </div>
 
@@ -68,7 +70,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                EMAIL
+                {t("email")}
               </span>
               <input
                 type="email"
@@ -80,14 +82,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 autoCorrect="off"
                 spellCheck={false}
                 defaultValue={email ?? ""}
-                placeholder="you@school.edu"
+                placeholder={t("emailPlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint"
               />
             </label>
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                PASSWORD
+                {t("password")}
               </span>
               <input
                 type="password"
@@ -95,7 +97,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 required
                 minLength={6}
                 autoComplete="current-password"
-                placeholder="At least 6 characters"
+                placeholder={t("passwordHint")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint"
               />
             </label>
@@ -104,7 +106,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               type="submit"
               className="w-full px-6 py-3 bg-accent-cyan text-bg-deep font-mono text-xs tracking-[0.3em] font-bold hover:bg-accent-cyan-soft rounded-md"
             >
-              SIGN IN / SIGN UP
+              {t("signInSignUp")}
             </button>
 
             <div className="text-center">
@@ -112,14 +114,14 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
                 href="/login/forgot"
                 className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
               >
-                FORGOT PASSWORD? →
+                {t("forgotPassword")}
               </Link>
             </div>
           </form>
 
           <p className="font-mono text-[10px] tracking-[0.25em] text-text-faint text-center">
-            Returning? Same email + password.<br />
-            New? We&apos;ll create your account automatically.
+            {t("returningSame")}<br />
+            {t("newAutoCreate")}
           </p>
         </div>
 
@@ -129,7 +131,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               href="/login/pin"
               className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
             >
-              CAMP STUDENT WITH A PIN? SIGN IN HERE →
+              {t("campPinLink")}
             </Link>
           </div>
           <div>
@@ -137,7 +139,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
               href="/login/teacher"
               className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
             >
-              COACH? SIGN IN HERE →
+              {t("coachLink")}
             </Link>
           </div>
         </div>
