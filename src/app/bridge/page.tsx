@@ -14,12 +14,20 @@
 
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { getUserLocale } from "@/i18n/locale-actions";
 import dividingFractions from "@/content/missions/dividing-fractions-v1.json";
 import equivalentFractions from "@/content/missions/equivalent-fractions-v1.json";
 import ratiosIntro from "@/content/missions/ratios-intro-v1.json";
 import ratiosLab from "@/content/missions/ratios-lab-v1.json";
 import scalingRatiosV1 from "@/content/missions/scaling-ratios-v1.json";
 import cargoCalibrationV1 from "@/content/missions/cargo-calibration-v1.json";
+// Spanish variants (i18n Phase 3, 2026-11-28) — same schema, translated prose.
+import dividingFractionsEs from "@/content/missions/dividing-fractions-v1.es.json";
+import equivalentFractionsEs from "@/content/missions/equivalent-fractions-v1.es.json";
+import ratiosIntroEs from "@/content/missions/ratios-intro-v1.es.json";
+import ratiosLabEs from "@/content/missions/ratios-lab-v1.es.json";
+import scalingRatiosV1Es from "@/content/missions/scaling-ratios-v1.es.json";
+import cargoCalibrationV1Es from "@/content/missions/cargo-calibration-v1.es.json";
 import type { Mission } from "@/lib/mission-schema";
 import { SpaceBackdrop } from "@/components/Starfield";
 import { StudentNav } from "@/components/StudentNav";
@@ -35,13 +43,22 @@ export const dynamic = "force-dynamic";
 // Publicly-live missions only (2026-07-02): the first four intro/core lessons.
 // welcome-aboard, day1_block1, and inherency are still registered in
 // /play/[id]/page.tsx (accessible by direct URL) but are not on the student path.
-const missions: Mission[] = [
+const missionsEn: Mission[] = [
   ratiosIntro         as Mission,
   ratiosLab           as Mission,
   dividingFractions   as Mission,
   equivalentFractions as Mission,
   scalingRatiosV1     as Mission,
   cargoCalibrationV1  as Mission,
+].sort((a, b) => a.number - b.number);
+
+const missionsEs: Mission[] = [
+  ratiosIntroEs         as Mission,
+  ratiosLabEs           as Mission,
+  dividingFractionsEs   as Mission,
+  equivalentFractionsEs as Mission,
+  scalingRatiosV1Es     as Mission,
+  cargoCalibrationV1Es  as Mission,
 ].sort((a, b) => a.number - b.number);
 
 type ProgressRow = {
@@ -139,6 +156,8 @@ function RankChip({
 
 export default async function Bridge() {
   const t = await getTranslations("bridge");
+  const locale = await getUserLocale();
+  const missions = locale === "es" ? missionsEs : missionsEn;
   const profile = await loadProfile();
 
   // Not signed in — keep the existing prompt, but simpler.

@@ -1,0 +1,666 @@
+{
+  "id": "scaling-ratios-v1",
+  "campaignId": "math-missions",
+  "sectorId": "ratios",
+  "number": 1,
+  "title": "Escalar Razones: La Rutina de Hipervelocidad de 5 Pasos",
+  "subtitle": "Razones · Misión 02",
+  "tagline": "Escala una razón {{cyan:hacia arriba}} o {{amber:hacia abajo}} sin arruinar la receta — en cinco pasos claros.",
+  "estimatedMinutes": 14,
+  "difficulty": "core",
+  "rewards": {
+    "credits": 110,
+    "rankXp": 70
+  },
+  "unlocks": [],
+  "prerequisites": [
+    "ratios-intro-v1"
+  ],
+  "protectedTerms": [
+    "razón",
+    "equivalente",
+    "factor de escala",
+    "escalar hacia arriba",
+    "escalar hacia abajo",
+    "tasa unitaria",
+    "estación de paso"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "minCorrectCfu": 4,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "s1-hook",
+      "type": "hook",
+      "tag": "◈ INFORME DE MISIÓN",
+      "tagTone": "default",
+      "headline": "El Comando Espacial acaba de avisar por radio: {{cyan:7 Cadetes Alienígenas}} necesitan {{amber:5 Cristales de Combustible}}. Pero {{cyan:28 cadetes}} acaban de abordar. ¿Cuántos cristales ahora?",
+      "body": [
+        "Ya sabes que no puedes simplemente agregar más cristales y esperar que funcione. La receta es `7 a 5` — si tocas eso, la flota se queda sin combustible a medio camino de la siguiente estación de paso.",
+        "El movimiento: `escala` la razón. Multiplica (o divide) ambos lados por el mismo número — el `factor de escala` — y la receta se mantiene equilibrada sin importar qué tan grande se vuelva la misión.",
+        "El poder especial de hoy: una **rutina de hipervelocidad de 5 pasos** que puedes aplicar a cualquier razón, cualquier misión, en cualquier momento. Al final de este informe resolverás tú mismo el problema de los 28 cadetes — y el Comando Espacial tendrá su respuesta. 🚀"
+      ],
+      "image": {
+        "src": "/mission-images/scaling-ratios-v1/1792940899482_scale.png",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s2-define-scale-factor",
+      "type": "define",
+      "tag": "◈ NUEVO OBJETO DESBLOQUEADO",
+      "term": "Factor de Escala",
+      "pronunciation": "/ˈfak.toɾ de es.ˈka.la/ · sustantivo · matemáticas",
+      "definition": "El `factor de escala` es el número por el que {{cyan:multiplicas o divides ambas partes}} de una razón para agrandarla o achicarla — sin cambiar la receta.",
+      "plainWords": "Es el multiplicador de hipervelocidad. Lo que le hagas a un lado, se lo haces al otro.",
+      "analogy": "Piénsalo como **duplicar una receta**. Si 1 lote de galletas necesita 2 tazas de harina y 1 taza de azúcar, un factor de escala de 3 significa 6 tazas de harina y 3 tazas de azúcar. Las mismas galletas — solo más cantidad."
+    },
+    {
+      "id": "s3-define-waystation",
+      "type": "define",
+      "tag": "◈ NUEVO OBJETO DESBLOQUEADO",
+      "term": "Estación de Paso (Tasa Unitaria)",
+      "pronunciation": "/es.ta.ˈsjon de ˈpa.so/ · sustantivo · navegación",
+      "definition": "Una `estación de paso` es una {{cyan:escala en 1}} — la `tasa unitaria`. Cuando escalar directamente no da un número entero limpio, primero haces escala en 1, y luego avanzas hasta el objetivo.",
+      "plainWords": "Si no puedes saltar directo de 3 a 7, primero escala hasta 1, y luego escala hacia arriba hasta 7.",
+      "analogy": "Piénsalo como un **vuelo con escala**. ¿No hay ruta directa de Chicago a Tokio hoy? Vuela vía Los Ángeles. Es un paso extra, pero igual llegas a tiempo. 🛰️"
+    },
+    {
+      "id": "s4-concept-up-down",
+      "type": "concept",
+      "tag": "◈ DOS DIRECCIONES",
+      "headline": "Una razón puede escalar **hacia arriba** o **hacia abajo**. Mismas reglas, movimiento opuesto.",
+      "intro": "Toda razón es un par de `bahías de carga` del mismo tamaño. Cuando escalas, agregas o quitas bahías — pero cada bahía se mantiene igual por dentro.",
+      "cards": [
+        {
+          "id": "scale-up",
+          "icon": "🚀",
+          "name": "ESCALA HACIA ARRIBA (×)",
+          "description": "Necesitas una {{cyan:flota más grande}}. **Multiplica** ambas partes de la razón por el mismo número entero. Agrega cápsulas de carga idénticas a la flota.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "`3 : 2` escalado hacia arriba ×4 se convierte en `12 : 8`. Cuatro veces los cadetes, cuatro veces los cristales. La receta sigue siendo `3 a 2`."
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "scale-down",
+          "icon": "🛸",
+          "name": "ESCALA HACIA ABAJO (÷)",
+          "description": "Necesitas un {{amber:equipo de reconocimiento más pequeño}}. **Divide** ambas partes por el mismo número entero. Transporta grupos alienígenas fuera de las bahías de carga, manteniendo cada bahía del mismo tamaño.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "`20 : 15` escalado hacia abajo ÷5 se convierte en `4 : 3`. Tripulación más pequeña, misma receta."
+          },
+          "accent": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s5-strategy-5-steps",
+      "type": "strategy",
+      "tag": "◈ LA RUTINA DE HIPERVELOCIDAD DE 5 PASOS",
+      "headline": "Ejecuta estos cinco pasos — en orden — en cada misión de escalamiento. 🧮",
+      "intro": "Memoriza esta rutina. Todo problema de escalamiento de razones que encuentres se resuelve con esta secuencia exacta.",
+      "rows": [
+        {
+          "name": "Paso 1 — Localiza el Par de Comando Base",
+          "description": "Encuentra la fila donde **ambos** números son conocidos. Esa es tu receta base. Ejemplo: `7 Cadetes : 5 Cristales`.",
+          "counter": {
+            "label": "TRAMPA COMÚN",
+            "text": "No agarres la fila con el número desconocido. El par base es el que está completamente registrado."
+          }
+        },
+        {
+          "name": "Paso 2 — Identifica la Fila de la Misión Objetivo",
+          "description": "Encuentra la fila con el {{amber:número desconocido}} que necesitas resolver. Ejemplo: `12 Cadetes : ? Cristales`."
+        },
+        {
+          "name": "Paso 3 — Calcula el Factor de Escala de Hipervelocidad",
+          "description": "Pregúntate: *¿por qué número multiplico (o divido) el lado conocido del par base para llegar al objetivo?* Ejemplo: `4 × ? = 12` → el factor de escala es **3**.",
+          "counter": {
+            "label": "VERIFICA LA DIRECCIÓN",
+            "text": "Objetivo más grande → multiplica (escala hacia arriba). Objetivo más pequeño → divide (escala hacia abajo)."
+          }
+        },
+        {
+          "name": "Paso 4 — Aplica la Misma Operación a la Flota",
+          "description": "Haz **exactamente lo mismo** al otro lado. Si multiplicaste los cadetes por 3, multiplica los cristales por 3. `3 × 3 = 9 Cristales`."
+        },
+        {
+          "name": "Paso 5 — Registra y Verifica",
+          "description": "Escribe la respuesta. Luego {{cyan:revisa}}: ¿tu nueva razón se simplifica de vuelta al par base? `12 : 9` ÷ 3 = `4 : 3`. ✓ Flota equilibrada."
+        }
+      ]
+    },
+    {
+      "id": "s6-concept-sentence-stems",
+      "type": "concept",
+      "tag": "◈ HABLA COMO CADETE",
+      "headline": "Dilo en voz alta. Estas `frases guía` convierten las matemáticas en un lenguaje que puedes compartir con tu Navegante de Matemáticas.",
+      "intro": "Úsalas cuando trabajes con un compañero, le expliques a un maestro, o pienses a través de un problema difícil por tu cuenta.",
+      "cards": [
+        {
+          "id": "stem-recipe",
+          "icon": "🗣️",
+          "name": "LA FRASE DE LA RECETA",
+          "description": "Úsala para **nombrar la razón base** antes de tocar ningún número.",
+          "example": {
+            "label": "DI",
+            "text": "*\"Por cada ___ Cadetes Alienígenas, el Comando Espacial requiere ___ Cristales de Combustible.\"*"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "stem-balance",
+          "icon": "⚖️",
+          "name": "LA FRASE DEL EQUILIBRIO",
+          "description": "Úsala para **justificar tu movimiento** después de aplicar el factor de escala.",
+          "example": {
+            "label": "DI",
+            "text": "*\"Porque escalé los Cadetes hacia arriba/abajo multiplicando/dividiendo por ___, debo escalar los Cristales por ___ para mantener el equilibrio orbital.\"*"
+          },
+          "accent": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s7-cfu-fill-full-scaffold",
+      "type": "cfu-fill",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 01 · ANDAMIAJE COMPLETO",
+      "prompt": {
+        "label": "RESOLVER CON APOYO",
+        "scenario": "Par base: `2 Cadetes Alienígenas : 3 Cristales de Combustible`. Objetivo: `10 Cadetes Alienígenas : ? Cristales`. Recorre los 5 pasos.",
+        "question": "Llena cada espacio en blanco para ejecutar la rutina de hipervelocidad."
+      },
+      "template": "Factor de escala: 2 × {{1}} = 10.  Aplica a los cristales: 3 × {{2}} = {{3}} Cristales.  Verifica: 10 : {{3}} ÷ {{1}} = 2 : 3. ✓",
+      "blanks": [
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "5"
+          ],
+          "hint": "¿Qué número multiplicado por 2 te da 10?"
+        },
+        {
+          "index": 2,
+          "acceptedAnswers": [
+            "5"
+          ],
+          "hint": "Mismo factor de escala que los cadetes. Ambos lados, mismo movimiento."
+        },
+        {
+          "index": 3,
+          "acceptedAnswers": [
+            "15"
+          ],
+          "hint": "3 × 5 = ?"
+        }
+      ],
+      "caseSensitive": false,
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "hint": {
+        "imageUrl": "",
+        "altText": "Paso 3 de la rutina de hipervelocidad: compara la base con el objetivo para encontrar el factor de escala.",
+        "delaySeconds": 30
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ FLOTA EQUILIBRADA",
+          "body": [
+            "Ejecutaste los cinco pasos sin errores. Factor de escala **5**, aplicado a ambos lados, verificado de vuelta a `2 : 3`.",
+            "**Movimiento pro:** cada vez que resuelvas un problema de escalamiento, escribe el factor de escala *primero* y enciérralo en un círculo. Todo lo demás fluye de ese único número."
+          ],
+          "followup": "Dilo con la frase guía: *\"Por cada 2 cadetes, el Comando Espacial requiere 3 cristales.\"*"
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "Casi — revisa primero tu factor de escala. **2 × ? = 10.** Fija ese número, luego aplica el mismo número a los cristales.",
+            "Recuerda: lo que le hagas a un lado, se lo haces al otro."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s8-cfu-order-steps",
+      "type": "cfu-order",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 02 · RECUERDA LA RUTINA",
+      "prompt": {
+        "label": "VERIFICA LA SECUENCIA",
+        "question": "Pon los 5 pasos de la rutina de hipervelocidad en el orden correcto."
+      },
+      "items": [
+        {
+          "id": "verify",
+          "text": "Registra y verifica: ¿la nueva razón se simplifica de vuelta al par base?",
+          "correctPosition": 5
+        },
+        {
+          "id": "locate",
+          "text": "Localiza el Par de Comando Base (la fila donde ambos números son conocidos).",
+          "correctPosition": 1
+        },
+        {
+          "id": "apply",
+          "text": "Aplica el mismo factor de escala al otro lado de la razón.",
+          "correctPosition": 4
+        },
+        {
+          "id": "identify",
+          "text": "Identifica la Fila de la Misión Objetivo (la fila con el número desconocido).",
+          "correctPosition": 2
+        },
+        {
+          "id": "calculate",
+          "text": "Calcula el Factor de Escala de Hipervelocidad: base conocida × ? = objetivo conocido.",
+          "correctPosition": 3
+        }
+      ],
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ RUTINA MEMORIZADA",
+          "body": [
+            "Localiza → Identifica → Calcula → Aplica → Verifica. Esa es toda la misión.",
+            "**Truco de memoria:** *Lo Importante Es Calcular, Aplicar, Verificar.* Mnemónico tonto. Funciona."
+          ]
+        },
+        "wrongDefault": {
+          "title": "✕ EL ORDEN ESTÁ MAL",
+          "body": [
+            "Piénsalo así: no puedes calcular un factor de escala hasta que conozcas el par base Y el objetivo. Y no puedes verificar hasta que hayas aplicado.",
+            "Localiza primero. Identifica segundo. Luego las matemáticas."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s9-cfu-fill-medium-scaffold",
+      "type": "cfu-fill",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 03 · ANDAMIAJE LIGERO",
+      "prompt": {
+        "label": "RESOLVER APLICADO",
+        "scenario": "Par base: `4 Cadetes : 5 Cristales`. Objetivo: `20 Cadetes : ? Cristales`.",
+        "question": "Encuentra el factor de escala y el número que falta. Solo dos espacios en blanco."
+      },
+      "template": "Factor de escala = {{1}}.  Cristales que faltan = {{2}}.",
+      "blanks": [
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "5"
+          ],
+          "hint": "4 × ? = 20."
+        },
+        {
+          "index": 2,
+          "acceptedAnswers": [
+            "25"
+          ],
+          "hint": "5 × factor de escala."
+        }
+      ],
+      "caseSensitive": false,
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ ESCALADO HACIA ARRIBA",
+          "body": [
+            "Factor de escala **5**, aplicado limpiamente. `20 : 25` ÷ 5 = `4 : 5`. ✓",
+            "**Movimiento pro:** fíjate que esta vez no necesitaste escribir cada paso. Una vez que la rutina está en tu cabeza, puedes ejecutarla rápido."
+          ]
+        },
+        "wrongDefault": {
+          "title": "✕ REVISA EL FACTOR DE ESCALA",
+          "body": [
+            "Empieza de nuevo en el Paso 3. ¿Qué número multiplicado por 4 da 20? Ese es tu factor de escala. Luego multiplica 5 por ese mismo número."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s10-cfu-mcq-scale-down",
+      "type": "cfu-mcq",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 04 · ESCALA HACIA ABAJO",
+      "prompt": {
+        "label": "TRIPULACIÓN MÁS PEQUEÑA",
+        "scenario": "Par base registrado en el diario de misión: `20 Cadetes : 24 Cristales de Combustible`. El comandante solo necesita un equipo de reconocimiento de `5 Cadetes`.",
+        "question": "¿Cuántos Cristales de Combustible necesita el equipo de reconocimiento?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "9 Cristales"
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "6 Cristales"
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "4 Cristales"
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "19 Cristales"
+        }
+      ],
+      "correctOptionId": "b",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ ESCALAMIENTO HACIA ABAJO LIMPIO",
+          "body": [
+            "Factor de escala: `20 ÷ 4 = 5`, así que dividiste entre **4**. Luego `24 ÷ 4 = 6 Cristales`. ✓",
+            "**Movimiento pro:** cuando el objetivo es *más pequeño* que la base, estás dividiendo. La dirección te dice la operación."
+          ]
+        },
+        "wrongByChoice": {
+          "a": {
+            "title": "✕ CERCA — PERO REVISA LA OPERACIÓN",
+            "body": [
+              "**9 Cristales** pasaría si *restaras* 15 de 24. Pero escalar no es resta — es división (cuando bajas) o multiplicación (cuando subes).",
+              "Factor de escala: `20 ÷ 4 = 5`, así que divide los cristales: `24 ÷ 4 = 6`."
+            ]
+          },
+          "c": {
+            "title": "✕ MOVIMIENTO CORRECTO, NÚMERO INCORRECTO",
+            "body": [
+              "Dividiste — buen instinto — pero **4** es `24 ÷ 6`, no `24 ÷ 4`.",
+              "El factor de escala viene de los cadetes: `20 ÷ 5 = 4`. Luego los cristales: `24 ÷ 4 = 6`."
+            ]
+          },
+          "d": {
+            "title": "✕ FALLO — ESO ES RESTA",
+            "body": [
+              "**19 Cristales** = `24 − 5`. Ese es un movimiento de resta. Escalar multiplica o divide, nunca resta.",
+              "El factor de escala es 4 (hacia abajo). `24 ÷ 4 = 6 Cristales`."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "Par base: `20 : 24`. Objetivo: `5 : ?`. Factor de escala: `20 ÷ ? = 5`, así que estás dividiendo entre **4**. Aplica a los cristales: `24 ÷ 4 = 6`."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s11-cfu-fill-waystation",
+      "type": "cfu-fill",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 05 · RUTA DE ESTACIÓN DE PASO",
+      "prompt": {
+        "label": "HAZ ESCALA EN 1 PRIMERO",
+        "scenario": "Par base: `3 Cadetes : 12 Cristales`. Objetivo: `? Cristales para 7 Cadetes`. No hay un factor de escala entero limpio de 3 a 7 — así que haz escala en la `estación de paso` primero.",
+        "question": "Llena la ruta de la estación de paso."
+      },
+      "template": "Paso A — Haz escala en 1 Cadete. 12 ÷ 3 = {{1}} Cristales por Cadete (tasa unitaria).  Paso B — Avanza hacia arriba: {{1}} × 7 = {{2}} Cristales.",
+      "blanks": [
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "4"
+          ],
+          "hint": "Divide los cristales entre los cadetes para obtener cristales por 1 cadete."
+        },
+        {
+          "index": 2,
+          "acceptedAnswers": [
+            "28"
+          ],
+          "hint": "Multiplica la tasa unitaria por el número de cadetes que realmente necesitas."
+        }
+      ],
+      "caseSensitive": false,
+      "scoring": {
+        "creditsOnCorrect": 25,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "hint": {
+        "imageUrl": "",
+        "altText": "Haz escala en la tasa unitaria (1 cadete) primero, luego multiplica hacia arriba hasta el número objetivo de cadetes.",
+        "delaySeconds": 30
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ RUTA DE ESTACIÓN DE PASO COMPLETA",
+          "body": [
+            "La tasa unitaria es **4 Cristales por Cadete**. Multiplica por 7 cadetes → **28 Cristales**. Ruta más larga, mismo destino.",
+            "**Movimiento pro:** la estación de paso (tasa unitaria) siempre funciona, incluso cuando el factor de escala directo es limpio. Si alguna vez te atoras, haz escala en 1."
+          ],
+          "followup": "Dilo con la frase guía: *\"Por cada 1 Cadete, el Comando Espacial requiere 4 Cristales.\"*"
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA EN LA ESTACIÓN DE PASO",
+          "body": [
+            "Primero llega a **1 Cadete**: `12 ÷ 3 = 4 Cristales por Cadete`. Esa es tu tasa unitaria.",
+            "Luego avanza hacia arriba: `4 × 7 = 28 Cristales`."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s12-cfu-mcq-why",
+      "type": "cfu-mcq",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 06 · VERIFICACIÓN DE LA GRAN IDEA",
+      "prompt": {
+        "label": "¿POR QUÉ FUNCIONA?",
+        "question": "¿Por qué tienes que multiplicar (o dividir) **ambas** partes de la razón por el mismo factor de escala?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "Porque es una regla matemática que inventaron los maestros."
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "Porque las dos partes tienen que mantenerse en la misma receta — si cambias una y no la otra, la razón se convierte en una receta diferente."
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "Porque los números grandes son más difíciles que los números pequeños."
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "Porque los factores de escala solo funcionan con números pares."
+        }
+      ],
+      "correctOptionId": "b",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ LO ENTENDISTE",
+          "body": [
+            "Una razón es una *comparación*. Si cambias un lado pero no el otro, cambiaste lo que estabas comparando — y la receta desapareció.",
+            "**Movimiento pro:** por eso importa la frase del equilibrio: *\"Porque escalé los Cadetes por ___, debo escalar los Cristales por ___ para mantener el equilibrio orbital.\"* El 'debo' está haciendo trabajo real en esa oración."
+          ]
+        },
+        "wrongByChoice": {
+          "a": {
+            "title": "✕ NO ES ARBITRARIO",
+            "body": [
+              "Las reglas matemáticas no se inventan — son cómo la comparación se mantiene verdadera. Si solo duplicas los cadetes pero no los cristales, cambiaste la receta. La cantidad de cristales por cadete ahora es diferente.",
+              "La respuesta correcta: ambos lados se mantienen en la misma receta."
+            ]
+          },
+          "c": {
+            "title": "✕ NO SE TRATA DEL TAMAÑO",
+            "body": [
+              "Los números grandes no son el problema. Una razón de `2 : 3` funciona igual ya sea que la escales a `20 : 30` o a `200 : 300`. El punto es mantener *ambas* partes en equilibrio."
+            ]
+          },
+          "d": {
+            "title": "✕ NO — CUALQUIER NÚMERO ENTERO FUNCIONA",
+            "body": [
+              "Los factores de escala funcionan con cualquier número entero: 2, 3, 5, 7, lo que sea. La razón por la que escalas ambos lados es mantener la receta intacta."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ PIENSA EN LA RECETA",
+          "body": [
+            "Imagina duplicar una receta de galletas. Si duplicas la harina pero dejas el azúcar igual, hiciste una galleta *diferente*. Lo mismo con las razones: ambas partes, el mismo movimiento."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s13-cfu-callback",
+      "type": "cfu-mcq",
+      "tag": "⚡ EJERCICIO TÁCTICO · VERIFICACIÓN 07 · INFORME FINAL DE MISIÓN",
+      "prompt": {
+        "label": "CIERRA EL CICLO",
+        "scenario": "¿Recuerdas a los 28 Cadetes Alienígenas que abordaron al inicio de tu turno? El Comando Espacial todavía está en la radio, esperando. Par base: `7 Cadetes : 5 Cristales`. Objetivo: `28 Cadetes : ? Cristales`. Ejecuta la rutina de hipervelocidad.",
+        "question": "¿Cuántos Cristales de Combustible necesita el Comando Espacial para 28 Cadetes Alienígenas?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "4 Cristales"
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "20 Cristales"
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "33 Cristales"
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "140 Cristales"
+        }
+      ],
+      "correctOptionId": "b",
+      "scoring": {
+        "creditsOnCorrect": 25,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ FLOTA ABASTECIDA · MISIÓN CERRADA",
+          "body": [
+            "Factor de escala **4** (porque `7 × 4 = 28`). Aplícalo: `5 × 4 = 20 Cristales`. El Comando Espacial confirma recepción — la flota come esta noche.",
+            "**Movimiento pro:** acabas de ejecutar toda la rutina de hipervelocidad en el problema que abrió esta misión. Esa es toda la destreza — la receta se mantiene verdadera sin importar qué tan grande se vuelva la flota."
+          ],
+          "followup": "Dilo con la frase del equilibrio: *\"Porque escalé los Cadetes hacia arriba multiplicando por 4, debo escalar los Cristales por 4 para mantener el equilibrio orbital.\"*"
+        },
+        "wrongByChoice": {
+          "a": {
+            "title": "✕ ESE ES EL FACTOR DE ESCALA, NO LA RESPUESTA",
+            "body": [
+              "**4** es el factor de escala (`7 × 4 = 28`). Ese es el Paso 3 — todavía no terminaste.",
+              "Paso 4: aplica el mismo factor de escala a los cristales. `5 × 4 = 20 Cristales`."
+            ]
+          },
+          "c": {
+            "title": "✕ ESO ES SUMA, NO ESCALAMIENTO",
+            "body": [
+              "**33** = `5 + 28` — sumaste los dos números. Escalar no es suma; es multiplicación (o división).",
+              "El factor de escala es **4** (`7 × 4 = 28`). Luego `5 × 4 = 20 Cristales`."
+            ]
+          },
+          "d": {
+            "title": "✕ DEMASIADOS CRISTALES — REVISA LA RUTINA",
+            "body": [
+              "**140** = `5 × 28`. Multiplicaste los dos números directamente en vez de escalar por el factor correcto.",
+              "La rutina de hipervelocidad: encuentra el factor de escala del MISMO lado primero (`7 × ? = 28` → **4**), luego multiplica el OTRO lado por ese factor (`5 × 4 = 20`)."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ EL COMANDO ESPACIAL TODAVÍA ESPERA",
+          "body": [
+            "Paso 3: **7 × ? = 28**. Fija ese factor de escala primero.",
+            "Paso 4: haz lo mismo con los cristales — 5 × ese factor de escala."
+          ]
+        }
+      },
+      "image": {
+        "src": "/mission-images/scaling-ratios-v1/1792940899482_scale.png",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s13-complete",
+      "type": "complete",
+      "tag": "◈ MISIÓN COMPLETA",
+      "headline": "RUTINA DE HIPERVELOCIDAD MEMORIZADA",
+      "subtext": "Puedes escalar cualquier razón hacia arriba o hacia abajo. 5 pasos. 2 direcciones. 1 receta que se mantiene verdadera. La flota come esta noche. 🚀",
+      "rewards": [
+        {
+          "icon": "◈",
+          "label": "CRÉDITOS GANADOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "▲",
+          "label": "RANGO XP",
+          "dynamicValue": "rank-delta"
+        },
+        {
+          "icon": "★",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        }
+      ],
+      "primaryCta": {
+        "label": "VOLVER AL PUENTE",
+        "action": "return-bridge"
+      },
+      "secondaryCta": {
+        "label": "SIGUIENTE MISIÓN",
+        "action": "next-mission"
+      }
+    }
+  ]
+}

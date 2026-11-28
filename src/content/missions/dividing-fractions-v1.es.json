@@ -1,0 +1,550 @@
+{
+  "id": "dividing-fractions-v1",
+  "campaignId": "math-missions",
+  "sectorId": "fractions",
+  "number": 3,
+  "title": "Dividir Fracciones",
+  "subtitle": "Fracciones · Misión 01",
+  "tagline": "Aprende el movimiento {{cyan:mantén–cambia–voltea}} — y descubre {{amber:por qué realmente funciona}}.",
+  "estimatedMinutes": 12,
+  "difficulty": "core",
+  "rewards": {
+    "credits": 100,
+    "rankXp": 60
+  },
+  "unlocks": [],
+  "prerequisites": [],
+  "protectedTerms": [
+    "recíproco",
+    "dividendo",
+    "divisor",
+    "cociente"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "minCorrectCfu": 4,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "s1-hook",
+      "type": "hook",
+      "tag": "◈ NIVEL 1 · CALENTAMIENTO",
+      "tagTone": "default",
+      "headline": "Te queda {{cyan:½ de una pizza}}. Quieres dividirla en {{amber:3 partes iguales}}. ¿Cuánta pizza es cada parte?",
+      "body": [
+        "Ya sabes que la respuesta es pequeña. Mucho más pequeña que la mitad. Cada parte es una rebanada *de* una mitad — un sexto de la pizza completa.",
+        "Eso es {{cyan:½ ÷ 3}}. Dividir una fracción entre un número entero. Y aquí viene lo sorprendente: la forma más rápida de resolverlo no se parece en nada a una división. Se parece a una *multiplicación*.",
+        "El poder especial de hoy: **mantén–cambia–voltea.** Al final de esta misión, conocerás el movimiento *y* la razón por la que funciona — para que nunca te puedan engañar y lo olvides."
+      ],
+      "image": {
+        "src": "/mission-images/dividing-fractions-v1/1785958856378_Gemini_Generated_Image_rtrjpxrtrjpxrtrj.png",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s2-define-reciprocal",
+      "type": "define",
+      "tag": "◈ NUEVO OBJETO DESBLOQUEADO",
+      "term": "Recíproco",
+      "pronunciation": "/re.ˈsi.pɾo.ko/ · sustantivo · matemáticas",
+      "definition": "El recíproco de una fracción es la misma fracción {{cyan:volteada al revés}}.",
+      "plainWords": "Intercambia el de arriba y el de abajo.",
+      "analogy": "Piénsalo como un **poder especial en un videojuego**. El número `¾` camina hasta un espejo, y el espejo se lo devuelve como `⁴⁄₃`. Mismos dígitos — diferentes roles. El `3` antes era el de arriba; ahora es el de abajo. Toda fracción tiene un recíproco, y todo recíproco tiene un recíproco (vuelve a voltearse)."
+    },
+    {
+      "id": "s3-define-parts",
+      "type": "define",
+      "tag": "◈ PUNTO DE CONTROL DE VOCABULARIO",
+      "term": "Dividendo, Divisor, Cociente",
+      "pronunciation": "las tres partes de cualquier problema de división",
+      "definition": "En `A ÷ B = C`, `A` es el {{cyan:dividendo}}, `B` es el {{amber:divisor}}, y `C` es la respuesta — el {{cyan:cociente}}.",
+      "plainWords": "El primer número es lo que estás repartiendo. El segundo número es entre cuántos lo estás repartiendo. La respuesta es cómo se ve cada parte.",
+      "analogy": "**Analogía del botín:** el `dividendo` es el montón de botín que acabas de recoger. El `divisor` es con cuántos compañeros de equipo lo estás compartiendo. El `cociente` es lo que cada compañero se lleva."
+    },
+    {
+      "id": "s4-concept-kcf",
+      "type": "concept",
+      "tag": "◈ EL MOVIMIENTO",
+      "headline": "Mantén–Cambia–Voltea: tres pequeños movimientos, un gran poder especial",
+      "intro": "Todo problema de división de fracciones se resuelve con la misma combinación de tres pasos. Memoriza la combinación, y luego explicaremos por qué funciona.",
+      "cards": [
+        {
+          "id": "keep",
+          "icon": "①",
+          "name": "MANTÉN",
+          "description": "**Mantén** la primera fracción exactamente como está. No la toques. Cópiala tal cual.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "⅔ ÷ ¾  →  mantén el ⅔"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "change",
+          "icon": "②",
+          "name": "CAMBIA",
+          "description": "**Cambia** el signo `÷` por un signo `×`. La división se convierte en multiplicación.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "⅔ ÷ ¾  →  ⅔ × ¾"
+          },
+          "accent": "amber"
+        },
+        {
+          "id": "flip",
+          "icon": "③",
+          "name": "VOLTEA",
+          "description": "**Voltea** la segunda fracción a su `recíproco` — intercambia el de arriba y el de abajo.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "⅔ × ¾  →  ⅔ × ⁴⁄₃"
+          },
+          "accent": "cyan"
+        }
+      ]
+    },
+    {
+      "id": "s5-concept-why",
+      "type": "concept",
+      "tag": "◈ POR QUÉ FUNCIONA",
+      "headline": "Dividir entre una fracción = multiplicar por su recíproco",
+      "intro": "Esto no es un truco. Es la regla de verdad. Aquí está la razón en palabras simples:",
+      "cards": [
+        {
+          "id": "why-1",
+          "icon": "◇",
+          "name": "LA DIVISIÓN PREGUNTA \"¿CUÁNTOS CABEN?\"",
+          "description": "`6 ÷ 2` pregunta: **¿cuántos 2 caben dentro de 6?** Respuesta: tres. Entonces `6 ÷ ½` pregunta: **¿cuántas mitades caben dentro de 6?** Respuesta: {{cyan:doce}} — porque cada entero tiene *dos* mitades.",
+          "accent": "amber"
+        },
+        {
+          "id": "why-2",
+          "icon": "◇",
+          "name": "DIVIDIR ENTRE UN NÚMERO PEQUEÑO HACE LA RESPUESTA MÁS GRANDE",
+          "description": "Esta es la parte que se siente rara. Cuando divides `6` entre `½`, no obtienes `3`. Obtienes `12`. Por eso funciona el volteo — voltear `½` te da `2`, y `6 × 2 = 12`. Las matemáticas cuadran.",
+          "accent": "cyan"
+        },
+        {
+          "id": "why-3",
+          "icon": "◇",
+          "name": "ASÍ QUE AL VOLTEAR, ESTÁS HACIENDO LA MISMA PREGUNTA EN UNA FORMA MÁS FÁCIL",
+          "description": "`⅔ ÷ ¾` y `⅔ × ⁴⁄₃` tienen exactamente la misma respuesta. La versión volteada es solo la versión que tu calculadora puede resolver de un solo golpe.",
+          "accent": "amber"
+        }
+      ]
+    },
+    {
+      "id": "s6-strategy",
+      "type": "strategy",
+      "tag": "◈ GUÍA TÁCTICA",
+      "headline": "Cómo resolver cualquier problema de fracción ÷ fracción",
+      "intro": "Haz estos tres movimientos, en este orden, cada vez. Sin saltarte pasos. Sin atajos.",
+      "rows": [
+        {
+          "name": "Paso 1 — Escribe la primera fracción",
+          "description": "Copia el {{cyan:dividendo}} exactamente como aparece. No lo simplifiques todavía, no lo voltees, no lo toques."
+        },
+        {
+          "name": "Paso 2 — Cambia el `÷` por un `×`",
+          "description": "El signo de división es el disparador. Cámbialo por un signo de multiplicación para poder usar el movimiento de multiplicar que ya conoces."
+        },
+        {
+          "name": "Paso 3 — Voltea la segunda fracción",
+          "description": "El {{cyan:divisor}} se convierte en su `recíproco`. El de arriba y el de abajo se intercambian. Esta es toda la magia del movimiento.",
+          "counter": {
+            "label": "TRAMPA COMÚN",
+            "text": "NO voltees la primera fracción. Solo la segunda se voltea. Siempre."
+          }
+        },
+        {
+          "name": "Paso 4 — Multiplica en línea recta",
+          "description": "Nuevo de arriba = arriba × arriba. Nuevo de abajo = abajo × abajo. Luego simplifica si puedes."
+        }
+      ]
+    },
+    {
+      "id": "s7-cfu-mcq-reciprocal",
+      "type": "cfu-mcq",
+      "tag": "⚡ VERIFICACIÓN 01 · RECUERDA EL RECÍPROCO",
+      "prompt": {
+        "label": "VERIFICACIÓN RÁPIDA",
+        "question": "¿Cuál es el recíproco de `⅖`?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "⅖"
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "⁵⁄₂"
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "−⅖"
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "⁷⁄₁₀"
+        }
+      ],
+      "correctOptionId": "b",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ VOLTEADO",
+          "body": [
+            "El de arriba y el de abajo se intercambiaron. `⅖` → `⁵⁄₂`. Ese es el recíproco, siempre."
+          ],
+          "followup": "**Movimiento pro:** cada vez que veas la palabra `recíproco`, tu mano ya debería estar volteando la fracción — sin pensarlo."
+        },
+        "wrongByChoice": {
+          "a": {
+            "title": "✕ CASI — ESA ES LA MISMA FRACCIÓN",
+            "body": [
+              "Copiaste `⅖` de vuelta. Un recíproco tiene que **voltearse**. Intercambia el de arriba y el de abajo."
+            ]
+          },
+          "c": {
+            "title": "✕ CERCA — PERO NEGATIVO NO ES EL MOVIMIENTO",
+            "body": [
+              "Los recíprocos no se tratan de **signos** (positivo/negativo). Se tratan de **posiciones** (arriba/abajo). `⅖` volteado es `⁵⁄₂`, y se mantiene positivo."
+            ]
+          },
+          "d": {
+            "title": "✕ FALLO — ¿DE DÓNDE SALIÓ ESE 7?",
+            "body": [
+              "Un recíproco solo usa los dígitos *que ya están en la fracción*. `⅖` tiene un `2` y un `5`. El recíproco es `⁵⁄₂` — mismos dígitos, intercambiados."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "Recíproco = voltea la fracción. `⅖` se convierte en `⁵⁄₂`."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s8-cfu-order-kcf",
+      "type": "cfu-order",
+      "tag": "⚡ VERIFICACIÓN 02 · COMBO MANTÉN–CAMBIA–VOLTEA",
+      "prompt": {
+        "label": "EJERCICIO TÁCTICO",
+        "scenario": "Necesitas resolver `¾ ÷ ⅖`. Pon los cuatro pasos en el orden correcto.",
+        "question": "Arrastra los movimientos a la secuencia correcta."
+      },
+      "items": [
+        {
+          "id": "step-multiply",
+          "text": "Multiplica en línea recta: arriba × arriba, abajo × abajo.",
+          "correctPosition": 4
+        },
+        {
+          "id": "step-keep",
+          "text": "Mantén la primera fracción (`¾`) exactamente como está.",
+          "correctPosition": 1
+        },
+        {
+          "id": "step-flip",
+          "text": "Voltea la segunda fracción (`⅖` → `⁵⁄₂`).",
+          "correctPosition": 3
+        },
+        {
+          "id": "step-change",
+          "text": "Cambia el signo `÷` por un signo `×`.",
+          "correctPosition": 2
+        }
+      ],
+      "scoring": {
+        "creditsOnCorrect": 25,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ COMBO EJECUTADO",
+          "body": [
+            "Mantén. Cambia. Voltea. Multiplica. Ese es todo el movimiento, en orden. Esta es la combinación que usarás para todo problema de división de fracciones de aquí en adelante."
+          ],
+          "followup": "**Truco de memoria:** dilo en voz alta cuando estés resolviendo — \"mantén, cambia, voltea\" — hasta que tu mano lo haga automáticamente."
+        },
+        "wrongDefault": {
+          "title": "✕ CASI — UN PASO ESTÁ FUERA DE LUGAR",
+          "body": [
+            "El orden es: **① Mantén** la primera fracción, **② Cambia** el signo, **③ Voltea** la segunda fracción, **④ Multiplica** en línea recta. Si volteas antes de cambiar el signo, o multiplicas antes de voltear, obtendrás una respuesta incorrecta."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s9-cfu-match",
+      "type": "cfu-match",
+      "tag": "⚡ VERIFICACIÓN 03 · EMPAREJA LOS DIVISORES",
+      "prompt": {
+        "label": "CLASIFICACIÓN DE BOTÍN",
+        "scenario": "Cada problema de división de abajo tiene una versión de multiplicación-volteada que le corresponde. Empárjalos.",
+        "question": "Empareja cada problema de la izquierda con la versión reescrita correcta de la derecha."
+      },
+      "leftColumn": {
+        "label": "PROBLEMA DE DIVISIÓN",
+        "items": [
+          {
+            "id": "prob-1",
+            "text": "½ ÷ ⅓",
+            "pairId": "pair-1"
+          },
+          {
+            "id": "prob-2",
+            "text": "⅔ ÷ ¼",
+            "pairId": "pair-2"
+          },
+          {
+            "id": "prob-3",
+            "text": "¾ ÷ ⅖",
+            "pairId": "pair-3"
+          },
+          {
+            "id": "prob-4",
+            "text": "⅕ ÷ ⅚",
+            "pairId": "pair-4"
+          }
+        ]
+      },
+      "rightColumn": {
+        "label": "REESCRITO COMO ×",
+        "items": [
+          {
+            "id": "rewrite-1",
+            "text": "½ × ³⁄₁",
+            "pairId": "pair-1"
+          },
+          {
+            "id": "rewrite-2",
+            "text": "⅔ × ⁴⁄₁",
+            "pairId": "pair-2"
+          },
+          {
+            "id": "rewrite-3",
+            "text": "¾ × ⁵⁄₂",
+            "pairId": "pair-3"
+          },
+          {
+            "id": "rewrite-4",
+            "text": "⅕ × ⁶⁄₅",
+            "pairId": "pair-4"
+          }
+        ]
+      },
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ TODOS LOS PARES ASEGURADOS",
+          "body": [
+            "Detectaste el patrón: la primera fracción se queda exactamente igual, el signo cambia, y la *segunda* fracción se voltea. Siempre."
+          ],
+          "followup": "**Movimiento pro:** cuando no estés seguro de cuál fracción voltear, recuerda — la primera nunca se mueve. Solo el divisor se voltea."
+        },
+        "wrongDefault": {
+          "title": "✕ UNO O MÁS PARES ESTÁN MAL",
+          "body": [
+            "Revisa cada par uno por uno. En todo par correcto, la **primera fracción queda intacta** y la **segunda fracción está volteada** (de arriba y de abajo intercambiados)."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s10-cfu-fill-solve",
+      "type": "cfu-fill",
+      "tag": "⚡ VERIFICACIÓN 04 · RESUÉLVELO",
+      "prompt": {
+        "label": "CALENTAMIENTO DE SALA DE JEFE",
+        "scenario": "Resuelve: `½ ÷ ¾`. Muestra tu trabajo llenando cada espacio en blanco.",
+        "question": "Llena las piezas que faltan de la solución mantén–cambia–voltea."
+      },
+      "template": "½ ÷ ¾  =  ½ × {{1}}⁄{{2}}  =  {{3}}⁄{{4}}",
+      "blanks": [
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "4"
+          ],
+          "hint": "El recíproco de ¾ tiene este número arriba."
+        },
+        {
+          "index": 2,
+          "acceptedAnswers": [
+            "3"
+          ],
+          "hint": "El recíproco de ¾ tiene este número abajo."
+        },
+        {
+          "index": 3,
+          "acceptedAnswers": [
+            "4"
+          ],
+          "hint": "Arriba × arriba: 1 × 4 = ?"
+        },
+        {
+          "index": 4,
+          "acceptedAnswers": [
+            "6"
+          ],
+          "hint": "Abajo × abajo: 2 × 3 = ?"
+        }
+      ],
+      "caseSensitive": false,
+      "scoring": {
+        "creditsOnCorrect": 25,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ RESUELTO",
+          "body": [
+            "`½ ÷ ¾ = ⁴⁄₆`, que se simplifica a `⅔`. Volteaste el divisor, multiplicaste en línea recta, y obtuviste la respuesta. Ese es todo el juego."
+          ],
+          "followup": "**Siguiente nivel:** prueba `⁴⁄₆` mentalmente — ¿ya está simplificado? Tanto el 4 como el 6 se dividen entre 2, así que `⁴⁄₆` = `⅔`. Simplificar es un movimiento aparte, y te volverás más rápido con la práctica."
+        },
+        "wrongDefault": {
+          "title": "✕ REVISA TU VOLTEO",
+          "body": [
+            "El recíproco de `¾` es `⁴⁄₃` — el `4` va arriba, el `3` va abajo. Luego multiplica en línea recta: `1 × 4 = 4` arriba, `2 × 3 = 6` abajo. Respuesta: `⁴⁄₆` (o `⅔` simplificado)."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s11-cfu-mcq-why",
+      "type": "cfu-mcq",
+      "tag": "⚡ VERIFICACIÓN 05 · POR QUÉ FUNCIONA",
+      "prompt": {
+        "label": "VERIFICACIÓN DE CONCEPTO",
+        "scenario": "Tu amigo dice: \"Odio mantén–cambia–voltea. Es solo un truco al azar. ¿Por qué siquiera funciona voltear la segunda fracción?\"",
+        "question": "¿Cuál explicación es la mejor respuesta?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "No es un truco — dividir entre un número es lo mismo que multiplicar por su recíproco. Voltear solo reescribe el problema en una forma que realmente puedes calcular."
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "Funciona porque las fracciones son difíciles, y voltear las hace más fáciles de ver."
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "Funciona porque el signo ÷ tiene un punto arriba y un punto abajo, así que volteas."
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "Es una regla que tu maestro inventó para que los exámenes fueran más fáciles de calificar."
+        }
+      ],
+      "correctOptionId": "a",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ ASEGURADO",
+          "body": [
+            "Esa es la respuesta real. `÷ B` y `× (1/B)` significan exactamente lo mismo. Voltear la segunda fracción convierte la división en multiplicación — misma pregunta, forma más fácil."
+          ],
+          "followup": "**Movimiento pro:** cuando alguien te diga que una regla matemática se siente al azar, casi siempre hay una razón debajo. Pregunta *por qué* hasta encontrar la razón. Entonces deja de ser un truco y se convierte en conocimiento."
+        },
+        "wrongByChoice": {
+          "b": {
+            "title": "✕ CASI — HAY UNA RAZÓN REAL",
+            "body": [
+              "Voltear no es solo por conveniencia. Es una **identidad matemática** — dividir entre un número y multiplicar por su recíproco dan exactamente la misma respuesta, siempre. Por eso funciona."
+            ]
+          },
+          "c": {
+            "title": "✕ BUENA ADIVINANZA, PERO NO",
+            "body": [
+              "Que el símbolo `÷` tenga puntos es una coincidencia. La razón por la que funciona voltear es que la división y la multiplicación-por-recíproco son literalmente la misma operación."
+            ]
+          },
+          "d": {
+            "title": "✕ LOS MAESTROS NO INVENTARON ESTA",
+            "body": [
+              "Esta regla viene de cómo funcionan las fracciones y la división — no de una conveniencia para calificar. Ha sido verdad durante siglos."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "La razón por la que mantén–cambia–voltea funciona: dividir entre cualquier número es lo mismo que multiplicar por su recíproco. Voltear es lo que convierte un problema de división en un problema de multiplicación que ya sabes resolver."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s-complete",
+      "type": "complete",
+      "headline": "MISIÓN COMPLETA",
+      "subtext": "Ya dominas mantén–cambia–voltea. La división de fracciones está desbloqueada.",
+      "rewards": [
+        {
+          "icon": "◇",
+          "label": "CRÉDITOS GANADOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "⬢",
+          "label": "RANGO XP",
+          "dynamicValue": "rank-delta"
+        },
+        {
+          "icon": "✓",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        },
+        {
+          "icon": "🔓",
+          "label": "DESBLOQUEADO",
+          "dynamicValue": "unlocked-next"
+        }
+      ],
+      "primaryCta": {
+        "label": "Volver al Puente",
+        "action": "return-bridge"
+      },
+      "secondaryCta": {
+        "label": "Siguiente Misión",
+        "action": "next-mission"
+      }
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "equivalent-fractions-v1",
+  "campaignId": "math-missions",
+  "sectorId": "fractions",
+  "number": 2,
+  "title": "Fracciones Equivalentes: Arreglo del Tanque de Combustible",
+  "subtitle": "Fracciones · Misión 02",
+  "tagline": "Calibra el tanque de combustible encontrando {{cyan:fracciones equivalentes}} — el mismo combustible, diferentes partes.",
+  "estimatedMinutes": 10,
+  "difficulty": "core",
+  "rewards": {
+    "credits": 150,
+    "rankXp": 60
+  },
+  "unlocks": [],
+  "prerequisites": [],
+  "protectedTerms": [
+    "equivalente",
+    "numerador",
+    "denominador",
+    "multiplicador"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "minCorrectCfu": 3,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "s1-hook",
+      "type": "hook",
+      "tag": "◈ TRANSMISIÓN ENTRANTE",
+      "tagTone": "default",
+      "headline": "El tanque de combustible de la nave está descalibrado.",
+      "body": [
+        "Ingeniería necesita que el tanque se llene para igualar una fracción objetivo — pero el tanque que tienes está dividido en partes diferentes a las del objetivo. El mismo combustible, diferentes partes.",
+        "Tu trabajo: elige un **multiplicador** que vuelva a dividir tu tanque para que su llenado pueda igualar el objetivo. Luego llénalo. Cuando tu llenado sea `equivalente` al objetivo, la nave arranca.",
+        "Tres calibraciones. Cada una pide un objetivo diferente. Continuar se desbloquea cuando tu combustible sea equivalente."
+      ]
+    },
+    {
+      "id": "s2-sim-halves",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 1 · CALENTAMIENTO",
+      "tagTone": "default",
+      "prompt": {
+        "label": "NIVEL 1 · MITADES",
+        "question": "Objetivo: `1 / 2`. Divide tu tanque y llénalo hasta que tu combustible sea equivalente a un medio."
+      },
+      "scoring": {
+        "creditsOnCorrect": 30,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ TANQUE CALIBRADO",
+          "body": [
+            "Igualaste `1 / 2`. Cualquier equivalente funciona — `2/4`, `3/6`, `4/8`, `5/10` — porque multiplicar el numerador y el denominador por el mismo número no cambia el valor de la fracción.",
+            "Eso es lo que significa `fracciones equivalentes`: nombres diferentes, misma cantidad."
+          ],
+          "followup": "El multiplicador que elegiste cortó cada parte del tanque en subpartes iguales. Si duplicaste el denominador, tuviste que duplicar el numerador para mantener el llenado igual."
+        },
+        "wrongDefault": {
+          "title": "✕ SIGUE CALIBRANDO",
+          "body": [
+            "Todavía no es equivalente. Observa la vista previa de la ecuación — la fracción después del signo `=` es lo que tu tanque necesita mostrar."
+          ]
+        }
+      },
+      "config": {
+        "variant": "equivalent-fractions-tank",
+        "targetNum": 1,
+        "targetDenom": 2,
+        "allowedMultipliers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "instruction": "Elige un multiplicador (1x–4x), luego haz clic en las partes de Tu Tanque para llenar combustible equivalente a 1/2.",
+        "hint": "Si eliges 2x, tu tanque tiene 4 partes (2 × 2). La mitad de 4 es 2, así que llena 2 partes. Si eliges 4x, tu tanque tiene 8 partes — llena 4 de ellas."
+      }
+    },
+    {
+      "id": "s3-sim-thirds",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 2 · TERCIOS",
+      "tagTone": "amber",
+      "prompt": {
+        "label": "NIVEL 2 · DOS TERCIOS",
+        "question": "Objetivo: `2 / 3`. Misma idea — divide el tanque, llénalo hasta que iguale dos tercios."
+      },
+      "scoring": {
+        "creditsOnCorrect": 40,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ DOS TERCIOS ASEGURADO",
+          "body": [
+            "Produjiste un equivalente de `2/3`. Si elegiste 3x, eso es `6/9`. Si elegiste 4x, eso es `8/12`. Ambos nombran la misma cantidad de combustible.",
+            "El `numerador` (arriba) creció, el `denominador` (abajo) creció — pero la *razón* entre ellos se mantuvo en 2 a 3."
+          ],
+          "followup": "Esta es la misma regla que usarás más adelante para sumar fracciones con denominadores distintos: encuentra un número de abajo común volviendo a dividir."
+        },
+        "wrongDefault": {
+          "title": "✕ TODAVÍA NO ES EQUIVALENTE",
+          "body": [
+            "Revisa la vista previa de la ecuación arriba del tanque. El objetivo es `2/3` — tu llenado necesita igualar la fracción después del signo igual."
+          ]
+        }
+      },
+      "config": {
+        "variant": "equivalent-fractions-tank",
+        "targetNum": 2,
+        "targetDenom": 3,
+        "allowedMultipliers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "instruction": "Elige cualquier multiplicador, luego llena Tu Tanque hasta que sea equivalente a 2/3.",
+        "hint": "Prueba con 4x. Eso te da 12 partes (3 × 4). Dos tercios de 12 es 8 — así que llena 8 partes."
+      }
+    },
+    {
+      "id": "s4-sim-fifths-exact",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 3 · PARTES ESPECÍFICAS",
+      "tagTone": "magenta",
+      "prompt": {
+        "label": "NIVEL 3 · DIVIDE EN QUINCEAVOS",
+        "question": "Objetivo: `3 / 5`. Ingeniería necesita que el tanque se divida específicamente en **quinceavos**. Elige el multiplicador correcto, luego llena."
+      },
+      "scoring": {
+        "creditsOnCorrect": 60,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ QUINCEAVOS CERTIFICADOS",
+          "body": [
+            "**9 de 15 partes.** `3/5 = 9/15` porque 5 × 3 = 15 (el multiplicador que elegiste) y 3 × 3 = 9 (el mismo multiplicador, aplicado al numerador).",
+            "Este es todo el movimiento: **multiplica arriba y abajo por el mismo número** para obtener una fracción equivalente con un denominador específico."
+          ],
+          "followup": "Más adelante, cuando necesites sumar `3/5 + 1/3`, volverás a dividir ambas fracciones en quinceavos primero — por la misma razón que ingeniería pidió quinceavos aquí."
+        },
+        "wrongDefault": {
+          "title": "✕ REVISA LAS PARTES",
+          "body": [
+            "Dos cosas para revisar: (1) el multiplicador — ¿5 × ? = 15? — y (2) el conteo de llenado, una vez que tu tanque esté dividido correctamente."
+          ]
+        }
+      },
+      "config": {
+        "variant": "equivalent-fractions-tank",
+        "targetNum": 3,
+        "targetDenom": 5,
+        "allowedMultipliers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "requireMultiplier": 3,
+        "instruction": "Divide el tanque en quinceavos (necesitas el multiplicador que convierte 5 en 15), luego llénalo equivalente a 3/5.",
+        "hint": "5 × 3 = 15, así que elige 3x. Eso corta tu tanque en 15 partes. Tres quintos de 15 es 9 — llena 9 partes."
+      }
+    },
+    {
+      "id": "s-complete",
+      "type": "complete",
+      "headline": "TANQUE CALIBRADO",
+      "subtext": "Calibraste tres tanques encontrando fracciones equivalentes. El mismo combustible, diferente número de partes — ese es todo el movimiento.",
+      "rewards": [
+        {
+          "icon": "◇",
+          "label": "CRÉDITOS GANADOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "⬢",
+          "label": "RANGO XP",
+          "dynamicValue": "rank-delta"
+        },
+        {
+          "icon": "✓",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        }
+      ],
+      "primaryCta": {
+        "label": "Volver al Puente",
+        "action": "return-bridge"
+      },
+      "secondaryCta": {
+        "label": "Siguiente Misión",
+        "action": "next-mission"
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "ratios-lab-v1",
+  "campaignId": "math-missions",
+  "sectorId": "ratios",
+  "number": 4,
+  "title": "Razones: El Laboratorio de Combustible Cósmico",
+  "subtitle": "Razones · Misión 02",
+  "tagline": "Mezcla {{cyan:Jugo Cósmico}} y {{orange:Soda Solar}} — y demuestra que puedes escalar una receta sin arruinarla.",
+  "estimatedMinutes": 10,
+  "difficulty": "core",
+  "rewards": {
+    "credits": 150,
+    "rankXp": 60
+  },
+  "unlocks": [],
+  "prerequisites": [
+    "ratios-intro-v1"
+  ],
+  "protectedTerms": [
+    "razón",
+    "equivalente",
+    "tasa unitaria"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "minCorrectCfu": 3,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "s1-hook",
+      "type": "hook",
+      "tag": "◈ TRANSMISIÓN ENTRANTE",
+      "tagTone": "default",
+      "headline": "La flota necesita {{cyan:Combustible Cósmico}} — y la mezcla tiene que ser perfecta.",
+      "body": [
+        "El Combustible Cósmico es una receta de dos ingredientes. Cada nivel usa un par de ingredientes diferente, pero las matemáticas siguen siendo las mismas: todo se trata de la *razón* entre ellos.",
+        "Tu trabajo: ve a la consola de ingredientes y mezcla lotes reales. Primero un lote estándar. Luego una prueba de inversión. Luego escálalo — sin arruinar la receta.",
+        "Tres desafíos de laboratorio. Tres pares de colores. La cámara te dice qué está pasando. Continuar se desbloquea cuando tu mezcla esté correcta."
+      ],
+      "image": {
+        "src": "/mission-images/ratios-lab-v1/1786817563968_Woman_standing_in_science_lab_202608151312.jpeg",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s2-sim-warmup",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 1 · CALENTAMIENTO",
+      "tagTone": "default",
+      "prompt": {
+        "label": "NIVEL 1 · LOTE ESTÁNDAR",
+        "question": "Mezcla un lote estándar de Combustible Cósmico: {{cyan:2 tazas de Jugo Cósmico}} por cada {{orange:1 taza de Soda Solar}}. Agrega ingredientes hasta que la cámara fije una razón de `2 : 1`."
+      },
+      "scoring": {
+        "creditsOnCorrect": 30,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ COMBUSTIBLE CERTIFICADO",
+          "body": [
+            "Esa es la mezcla estándar: **2 tazas de jugo, 1 taza de soda**. El doble de jugo que de soda. La comparación — la *razón* — es lo que hace funcionar este combustible."
+          ],
+          "followup": "La palabra `razón` solo significa \"la comparación entre dos cantidades\". Tú escribiste la tuya como `2 : 1`."
+        },
+        "wrongDefault": {
+          "title": "✕ SIGUE MEZCLANDO",
+          "body": [
+            "Todavía no. Revisa el panel de telemetría — tu razón actual tiene que coincidir con la razón objetivo."
+          ]
+        }
+      },
+      "config": {
+        "variant": "fruit-punch-ratio",
+        "targetJuice": 2,
+        "targetSoda": 1,
+        "maxCapacity": 6,
+        "requireExactAmount": false,
+        "instruction": "La razón objetivo es 2 : 1. Agrega 2 tazas de Jugo Cósmico y 1 taza de Soda Solar para fijarla.",
+        "hint": "Agrega 2 tazas de Jugo Cósmico (cian +) y 1 taza de Soda Solar (naranja +). El doble de jugo que de soda.",
+        "palette": {
+          "juice": {
+            "name": "Jugo Cósmico",
+            "hex": "#22d3ee",
+            "rgb": [
+              34,
+              211,
+              238
+            ]
+          },
+          "soda": {
+            "name": "Soda Solar",
+            "hex": "#fb923c",
+            "rgb": [
+              251,
+              146,
+              60
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s3-sim-inversion",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 2 · EL ORDEN IMPORTA",
+      "tagTone": "amber",
+      "prompt": {
+        "label": "NIVEL 2 · PRUEBA DE INVERSIÓN",
+        "question": "Ahora inviértelo. Mezcla {{lime:2 tazas de Soda de Plasma}} por cada {{violet:1 taza de Jugo del Vacío}} — una razón de `1 : 2`. Ingredientes nuevos, y esta vez la soda supera al jugo."
+      },
+      "scoring": {
+        "creditsOnCorrect": 40,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ INVERSIÓN REGISTRADA",
+          "body": [
+            "Fíjate: `1 : 2` es un **combustible totalmente diferente** a `2 : 1`. Mismo volumen total — pero la *comparación* se invirtió. Por eso el orden importa en una razón.",
+            "Esta es la razón completa por la que escribimos `2 : 1` en vez de solo `3` (el total): la razón lleva información que el total no puede dar."
+          ],
+          "followup": "En `A : B`, el primer número siempre se refiere a lo primero que se nombra. `Jugo del Vacío : Soda de Plasma = 1 : 2` significa \"1 Jugo del Vacío por cada 2 Soda de Plasma\" — léelo de izquierda a derecha."
+        },
+        "wrongDefault": {
+          "title": "✕ REVISA EL ORDEN",
+          "body": [
+            "Este pide MÁS Soda de Plasma que Jugo del Vacío. Si tu número de jugo es más grande que tu número de soda, todavía tienes la receta anterior."
+          ]
+        }
+      },
+      "config": {
+        "variant": "fruit-punch-ratio",
+        "targetJuice": 1,
+        "targetSoda": 2,
+        "maxCapacity": 6,
+        "requireExactAmount": false,
+        "instruction": "La razón objetivo es 1 : 2. Jugo del Vacío en el lado bajo, Soda de Plasma en el lado alto.",
+        "hint": "Esta vez quieres MÁS Soda de Plasma que Jugo del Vacío. Prueba con 1 taza de Jugo del Vacío y 2 tazas de Soda de Plasma — o 2 tazas de Jugo del Vacío y 4 tazas de Soda de Plasma, ya que 2 : 4 = 1 : 2.",
+        "palette": {
+          "juice": {
+            "name": "Jugo del Vacío",
+            "hex": "#a78bfa",
+            "rgb": [
+              167,
+              139,
+              250
+            ]
+          },
+          "soda": {
+            "name": "Soda de Plasma",
+            "hex": "#a3e635",
+            "rgb": [
+              163,
+              230,
+              53
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s4-sim-scale",
+      "type": "cfu-simulation",
+      "tag": "◈ NIVEL 3 · HIPERVELOCIDAD",
+      "tagTone": "magenta",
+      "prompt": {
+        "label": "NIVEL 3 · ESCALA LA RECETA",
+        "question": "La flota necesita un lote más grande de Combustible Cósmico. Mantén la razón `2 : 1` — {{pink:Jugo Warp}} a {{green:Soda de Combustible}} — pero produce {{amber:exactamente 6 tazas}} esta vez."
+      },
+      "scoring": {
+        "creditsOnCorrect": 60,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ HIPERVELOCIDAD ABASTECIDA",
+          "body": [
+            "**4 tazas de Jugo Warp, 2 tazas de Soda de Combustible.** Total = 6. Razón = `4 : 2`, que se simplifica de vuelta a `2 : 1` — misma receta, lote duplicado.",
+            "Ese es el truco con las `razones equivalentes`: multiplica *ambos lados* por el mismo número y la comparación no cambia. `2 : 1` × 2 = `4 : 2`. El combustible sabe igual, solo hay más."
+          ],
+          "followup": "Así es exactamente como funciona una `tasa unitaria` al revés. `2 : 1` ya es una tasa unitaria (\"2 de jugo por cada 1 de soda\"). Cualquier razón equivalente — `4 : 2`, `6 : 3`, `20 : 10` — esconde esa misma tasa unitaria adentro."
+        },
+        "wrongDefault": {
+          "title": "✕ RAZÓN CORRECTA, TOTAL INCORRECTO",
+          "body": [
+            "La razón puede estar bien, pero la flota necesita **exactamente 6 tazas en total**. Revisa la línea punteada de OBJETIVO en el vaso — tu líquido tiene que llegar exactamente a ella, manteniendo la mezcla de 2 a 1."
+          ]
+        }
+      },
+      "config": {
+        "variant": "fruit-punch-ratio",
+        "targetJuice": 4,
+        "targetSoda": 2,
+        "maxCapacity": 9,
+        "requireExactAmount": true,
+        "instruction": "La razón objetivo es 2 : 1, y el volumen total debe ser exactamente 6 tazas. Escala sin arruinar la receta.",
+        "hint": "Necesitas 6 tazas en total, divididas 2 : 1. Eso significa 2 partes de Jugo Warp + 1 parte de Soda de Combustible = 3 partes en total. Cada parte = 6 ÷ 3 = 2 tazas. Entonces: 4 tazas de Jugo Warp y 2 tazas de Soda de Combustible.",
+        "palette": {
+          "juice": {
+            "name": "Jugo Warp",
+            "hex": "#ec4899",
+            "rgb": [
+              236,
+              72,
+              153
+            ]
+          },
+          "soda": {
+            "name": "Soda de Combustible",
+            "hex": "#84cc16",
+            "rgb": [
+              132,
+              204,
+              22
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "s-complete",
+      "type": "complete",
+      "headline": "LABORATORIO CERTIFICADO",
+      "subtext": "Mezclaste el lote estándar, demostraste que el orden importa, y escalaste la receta sin arruinarla. Eso son las razones, cadete.",
+      "rewards": [
+        {
+          "icon": "◇",
+          "label": "CRÉDITOS GANADOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "⬢",
+          "label": "RANGO XP",
+          "dynamicValue": "rank-delta"
+        },
+        {
+          "icon": "✓",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        }
+      ],
+      "primaryCta": {
+        "label": "Volver al Puente",
+        "action": "return-bridge"
+      },
+      "secondaryCta": {
+        "label": "Siguiente Misión",
+        "action": "next-mission"
+      }
+    }
+  ]
+}
