@@ -1,6 +1,6 @@
-// /glossary — Debate Glossary
+// /glossary — Glossary
 //
-// Public, searchable glossary of policy debate terms. Definitions kept at
+// Public, searchable glossary of key terms. Definitions kept at
 // roughly a 5th-grade reading level.
 //
 // Content lives in terms.json (structured per-term fields + optional expanded
@@ -13,22 +13,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { trackEventOnce, trackSearchDebounced } from "@/lib/analytics";
 import { SpaceBackdrop } from "@/components/Starfield";
 import ToolHeader from "@/components/toolkit/ToolHeader";
 import termsData from "./terms.json";
 
-type Category =
-  | "basics"
-  | "speeches"
-  | "evidence"
-  | "argument"
-  | "aff"
-  | "neg"
-  | "topicality"
-  | "flowing"
-  | "winning"
-  | "culture";
+type Category = "general";
 
 type SourceKind = "curriculum" | "external" | "drafted";
 
@@ -41,7 +32,6 @@ type Term = {
   category: Category;
   emoji: string;
   def: string;
-  // Expanded fields (optional in schema, but drafted for all 71 terms):
   plain?: string;
   example?: string;
   where?: string;
@@ -58,110 +48,30 @@ const TERMS_BY_ID: Record<string, Term> = Object.fromEntries(
 );
 
 // -------------------- Category metadata -----------------------------------
-
+// PD101-cleanup note (2026-11-28): this used to be a 10-category debate
+// taxonomy (basics/speeches/evidence/argument/aff/neg/topicality/flowing/
+// winning/culture) matching terms.json's old 71 policy-debate entries. Both
+// the taxonomy and the entries were leftover debate-camp content, not real
+// Math Missions vocabulary — collapsed to a single placeholder category
+// pending real math-term authoring. See terms.json (now empty).
 const CAT_LABEL: Record<Category, string> = {
-  basics: "The Basics",
-  speeches: "Speeches & Time",
-  evidence: "Evidence",
-  argument: "Building an Argument",
-  aff: "The Affirmative Case",
-  neg: "The Negative Attacks",
-  topicality: "Topicality",
-  flowing: "Flowing & Strategy",
-  winning: "Winning the Round",
-  culture: "Behavior & Culture",
+  general: "General",
 };
 
-// Tailwind-safe class strings per category. We deliberately hard-code the full
-// class names so Tailwind's JIT keeps them.
 const CAT_STYLES: Record<
   Category,
   { chipActive: string; chipIdle: string; badge: string; ring: string; accent: string }
 > = {
-  basics: {
+  general: {
     chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
     chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
     badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
     ring: "hover:border-accent-cyan/60",
     accent: "text-accent-cyan",
-  },
-  speeches: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
-  },
-  evidence: {
-    chipActive: "bg-[#F5A524] text-bg-deep border-[#F5A524]",
-    chipIdle: "border-[#F5A524]/40 text-[#F5A524] hover:bg-[#F5A524]/10",
-    badge: "bg-[#F5A524]/15 text-[#F5A524] border-[#F5A524]/40",
-    ring: "hover:border-[#F5A524]/60",
-    accent: "text-[#F5A524]",
-  },
-  argument: {
-    chipActive: "bg-[#8B5CF6] text-bg-deep border-[#8B5CF6]",
-    chipIdle: "border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10",
-    badge: "bg-[#8B5CF6]/15 text-[#8B5CF6] border-[#8B5CF6]/40",
-    ring: "hover:border-[#8B5CF6]/60",
-    accent: "text-[#8B5CF6]",
-  },
-  aff: {
-    chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
-    chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
-    badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
-    ring: "hover:border-accent-cyan/60",
-    accent: "text-accent-cyan",
-  },
-  neg: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
-  },
-  topicality: {
-    chipActive: "bg-[#F5A524] text-bg-deep border-[#F5A524]",
-    chipIdle: "border-[#F5A524]/40 text-[#F5A524] hover:bg-[#F5A524]/10",
-    badge: "bg-[#F5A524]/15 text-[#F5A524] border-[#F5A524]/40",
-    ring: "hover:border-[#F5A524]/60",
-    accent: "text-[#F5A524]",
-  },
-  flowing: {
-    chipActive: "bg-[#8B5CF6] text-bg-deep border-[#8B5CF6]",
-    chipIdle: "border-[#8B5CF6]/40 text-[#8B5CF6] hover:bg-[#8B5CF6]/10",
-    badge: "bg-[#8B5CF6]/15 text-[#8B5CF6] border-[#8B5CF6]/40",
-    ring: "hover:border-[#8B5CF6]/60",
-    accent: "text-[#8B5CF6]",
-  },
-  winning: {
-    chipActive: "bg-accent-cyan text-bg-deep border-accent-cyan",
-    chipIdle: "border-accent-cyan/40 text-accent-cyan hover:bg-accent-cyan/10",
-    badge: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/40",
-    ring: "hover:border-accent-cyan/60",
-    accent: "text-accent-cyan",
-  },
-  culture: {
-    chipActive: "bg-accent-magenta text-bg-deep border-accent-magenta",
-    chipIdle: "border-accent-magenta/40 text-accent-magenta hover:bg-accent-magenta/10",
-    badge: "bg-accent-magenta/15 text-accent-magenta border-accent-magenta/40",
-    ring: "hover:border-accent-magenta/60",
-    accent: "text-accent-magenta",
   },
 };
 
-const CAT_ORDER: Category[] = [
-  "basics",
-  "speeches",
-  "evidence",
-  "argument",
-  "aff",
-  "neg",
-  "topicality",
-  "flowing",
-  "winning",
-  "culture",
-];
+const CAT_ORDER: Category[] = ["general"];
 
 // -------------------- Term Modal ----------------------------------------
 
@@ -174,6 +84,7 @@ function TermModal({
   onClose: () => void;
   onOpenId: (id: string) => void;
 }) {
+  const t = useTranslations("glossary");
   const s = CAT_STYLES[term.category];
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
@@ -256,7 +167,7 @@ function TermModal({
             type="button"
             onClick={onClose}
             className="shrink-0 rounded-lg border border-border-mid/60 px-2.5 py-1 text-xs font-mono text-text-dim hover:text-text-bright hover:border-text-bright/60 transition-colors"
-            aria-label="Close"
+            aria-label={t("close")}
           >
             ✕
           </button>
@@ -270,13 +181,13 @@ function TermModal({
           </p>
 
           {term.plain ? (
-            <Section label="In plain English">
+            <Section label={t("inPlainEnglish")}>
               <p className="text-text-bright/90 leading-relaxed">{term.plain}</p>
             </Section>
           ) : null}
 
           {term.example ? (
-            <Section label="Example in a round" accent={s.accent}>
+            <Section label={t("exampleInRound")} accent={s.accent}>
               <p className="text-text-bright/90 leading-relaxed italic">
                 {term.example}
               </p>
@@ -285,14 +196,14 @@ function TermModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {term.where ? (
-              <Section label="Where you'll see it">
+              <Section label={t("whereYoullSeeIt")}>
                 <p className="text-text-bright/90 text-sm leading-relaxed">
                   {term.where}
                 </p>
               </Section>
             ) : null}
             {term.watch ? (
-              <Section label="Watch out">
+              <Section label={t("watchOut")}>
                 <p className="text-text-bright/90 text-sm leading-relaxed">
                   {term.watch}
                 </p>
@@ -301,7 +212,7 @@ function TermModal({
           </div>
 
           {relatedTerms.length > 0 ? (
-            <Section label="Related">
+            <Section label={t("related")}>
               <div className="flex flex-wrap gap-2">
                 {relatedTerms.map((r) => {
                   const rs = CAT_STYLES[r.category];
@@ -324,7 +235,7 @@ function TermModal({
           {term.sources && term.sources.length > 0 ? (
             <div className="pt-2 border-t border-border-mid/40">
               <p className="text-[10px] font-mono tracking-[0.2em] text-text-dim uppercase mb-1">
-                Sources
+                {t("sources")}
               </p>
               <ul className="text-xs text-text-dim space-y-0.5">
                 {term.sources.map((src, i) => (
@@ -378,6 +289,7 @@ function normalize(s: string): string {
 }
 
 export default function GlossaryPage() {
+  const t = useTranslations("glossary");
   const [query, setQuery] = useState("");
   const [activeCat, setActiveCat] = useState<Category | "all">("all");
   // Lazy init: read the URL hash on first render so /glossary#kritik opens
@@ -496,12 +408,10 @@ export default function GlossaryPage() {
         {/* Intro */}
         <section className="mb-6">
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-text-bright">
-            Debate Glossary
+            {t("title")}
           </h1>
           <p className="mt-2 text-text-dim">
-            Every policy debate word we use, explained in plain English. Type
-            in the box to search — or tap any card for a fuller explanation
-            with examples and common mistakes.
+            {t("intro")}
           </p>
         </section>
 
@@ -515,7 +425,7 @@ export default function GlossaryPage() {
               autoComplete="off"
               autoCorrect="off"
               spellCheck={false}
-              placeholder="Search terms or definitions…"
+              placeholder={t("searchPlaceholder")}
               value={query}
               onChange={(e) => {
                 const v = e.target.value;
@@ -535,7 +445,7 @@ export default function GlossaryPage() {
                 }}
                 className="font-mono text-[10px] tracking-[0.25em] text-text-dim hover:text-accent-cyan transition-colors"
               >
-                CLEAR
+                {t("clear")}
               </button>
             )}
           </div>
@@ -551,7 +461,7 @@ export default function GlossaryPage() {
                   : "border-border-mid/60 text-text-dim hover:text-text-bright hover:border-text-bright/60"
               }`}
             >
-              ALL
+              {t("all")}
             </button>
             {CAT_ORDER.map((c) => {
               const active = activeCat === c;
@@ -594,9 +504,9 @@ export default function GlossaryPage() {
           </div>
 
           <div className="mt-2 text-xs text-text-dim font-mono">
-            {matchCount} {matchCount === 1 ? "term" : "terms"}
-            {query.trim() ? ` matching "${query.trim()}"` : ""}
-            {activeCat !== "all" ? ` in ${CAT_LABEL[activeCat]}` : ""}
+            {t("matchCount", { count: matchCount })}
+            {query.trim() ? t("matchingQuery", { query: query.trim() }) : ""}
+            {activeCat !== "all" ? t("inCategory", { category: CAT_LABEL[activeCat] }) : ""}
           </div>
         </section>
 
@@ -605,10 +515,10 @@ export default function GlossaryPage() {
           <div className="rounded-2xl border border-border-mid/60 bg-bg-panel-solid/60 p-8 text-center">
             <div className="text-4xl mb-3">🔍</div>
             <p className="text-text-bright font-semibold">
-              No terms matched.
+              {t("noResultsTitle")}
             </p>
             <p className="text-text-dim text-sm mt-1">
-              Try a different word, or clear the filter to see everything.
+              {t("noResultsBody")}
             </p>
           </div>
         ) : (
@@ -628,34 +538,34 @@ export default function GlossaryPage() {
                   </span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {items.map((t) => {
-                    const first = t.term.charAt(0).toUpperCase();
+                  {items.map((term) => {
+                    const first = term.term.charAt(0).toUpperCase();
                     const stampFirst = !seenLetters.has(first);
                     if (stampFirst) seenLetters.add(first);
                     return (
                       <button
-                        key={t.id}
+                        key={term.id}
                         type="button"
                         data-first-letter={stampFirst ? first : undefined}
-                        onClick={() => openTerm(t.id)}
+                        onClick={() => openTerm(term.id)}
                         className={`text-left rounded-2xl border border-border-mid/60 bg-bg-panel-solid/60 p-4 transition-colors ${s.ring} focus:outline-none focus:border-accent-cyan/60`}
                       >
                         <div className="flex items-baseline justify-between gap-3 mb-1">
                           <h3 className="font-display font-bold text-lg text-text-bright leading-tight">
-                            <span className="mr-2" aria-hidden="true">{t.emoji}</span>
-                            {t.term}
-                            {t.short ? (
+                            <span className="mr-2" aria-hidden="true">{term.emoji}</span>
+                            {term.term}
+                            {term.short ? (
                               <span className="ml-2 font-mono text-xs text-text-dim tracking-widest">
-                                {t.short}
+                                {term.short}
                               </span>
                             ) : null}
                           </h3>
                         </div>
                         <p className="text-sm text-text-bright/90 leading-relaxed">
-                          {t.def}
+                          {term.def}
                         </p>
                         <p className="mt-2 text-[10px] font-mono tracking-[0.2em] text-text-dim/70">
-                          TAP FOR MORE →
+                          {t("tapForMore")}
                         </p>
                       </button>
                     );
@@ -669,12 +579,10 @@ export default function GlossaryPage() {
         {/* Footer note */}
         <footer className="mt-10 pt-6 border-t border-border-mid/40 text-xs text-text-dim">
           <p>
-            Core terms adapted from the CDSI 2026 Debate Glossary. Additional
-            entries drafted for Math Missions at a middle-school reading
-            level. Suggestions for more? Tell your coach.
+            {t("footerNote")}
           </p>
           <p className="mt-3">
-            <a href="/privacy" className="hover:text-accent-cyan">Privacy</a>
+            <a href="/privacy" className="hover:text-accent-cyan">{t("close") === "Close" ? "Privacy" : "Privacidad"}</a>
           </p>
         </footer>
       </main>

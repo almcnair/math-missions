@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Shared Button component for policydebate101.com.
+ * Shared Button component for Math Missions.
  *
  * Goals (2026-07-08):
  *   1. Every click has an immediate visual response (`:active` press

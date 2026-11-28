@@ -175,7 +175,7 @@ export function AuthorWorkspace() {
   const deploy = useCallback(async () => {
     if (!activeMission) return;
     const proceed = confirm(
-      `Deploy "${activeMission.title}" to policydebate101.com?\n\n` +
+      `Deploy "${activeMission.title}" to mathmissions.org?\n\n` +
       `This will:\n` +
       `  1. Publish the mission to disk (if not already).\n` +
       `  2. Register it in /bridge and /play/[id].\n` +
@@ -258,7 +258,7 @@ export function AuthorWorkspace() {
                 className="author-btn author-btn-primary"
                 onClick={deploy}
                 disabled={deploying}
-                title="Publish + register + git push to policydebate101.com"
+                title="Publish + register + git push to mathmissions.org"
               >
                 {deploying ? "Deploying…" : "🚀 Deploy to Live Site"}
               </button>
@@ -429,7 +429,7 @@ export function AuthorWorkspace() {
           <div style={{ padding: "8px 4px" }}>
             {deployResult.ok ? (
               <p style={{ marginTop: 0, color: "var(--aqua, #7dd3fc)" }}>
-                <strong>{deployResult.missionId}</strong> is on its way to policydebate101.com.
+                <strong>{deployResult.missionId}</strong> is on its way to mathmissions.org.
                 {deployResult.commitSha && <> Vercel is building commit <code>{deployResult.commitSha}</code> — live in about a minute.</>}
               </p>
             ) : (
@@ -453,7 +453,7 @@ export function AuthorWorkspace() {
               {deployResult.ok && (
                 <a
                   className="author-btn"
-                  href={`https://policydebate101.com/play/${deployResult.missionId}`}
+                  href={`https://mathmissions.org/play/${deployResult.missionId}`}
                   target="_blank"
                   rel="noreferrer"
                 >

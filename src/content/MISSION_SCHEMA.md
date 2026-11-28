@@ -1,6 +1,6 @@
 # Mission Schema v0.1 — Math Missions Academy
 
-This is the canonical shape of a **mission**. Every mission in the platform — Inherency, Solvency, Disadvantages, the First Debate boss node, all of it — is one of these JSON documents.
+This is the canonical shape of a **mission**. Every mission in the platform — Dividing Fractions, Ratios, Equivalent Fractions, cumulative review nodes, all of it — is one of these JSON documents.
 
 The mission player reads the JSON and renders the right component for each slide type. No more hand-written HTML per mission.
 
@@ -10,12 +10,12 @@ The mission player reads the JSON and renders the right component for each slide
 
 ```ts
 Mission {
-  id: string                // "inherency-v1" — stable, used in URLs and DB
-  campaignId: string        // "foundations-of-policy-debate"
-  sectorId: string          // "stock-issues"
+  id: string                // "dividing-fractions-v1" — stable, used in URLs and DB
+  campaignId: string        // "foundations-of-fractions"
+  sectorId: string          // "fractions"
   number: number            // 7 — display number in the campaign
-  title: string             // "Inherency"
-  subtitle?: string         // "Stock Issues · Mission 07"
+  title: string             // "Dividing Fractions"
+  subtitle?: string         // "Fractions · Mission 07"
   tagline: string           // 1–2 sentence promise on the launch card
   estimatedMinutes: number  // 12
   difficulty: "intro" | "core" | "advanced" | "boss"
@@ -25,7 +25,7 @@ Mission {
   }
   unlocks: string[]         // mission IDs unlocked on completion
   prerequisites: string[]   // mission IDs that must be done first
-  protectedTerms: string[]  // ["inherency","plan","resolution",...] - reinforces glossary
+  protectedTerms: string[]  // ["reciprocal","dividend","divisor",...] - reinforces glossary
   slides: Slide[]           // ordered
   passingCriteria: {
     requireAllCfu: boolean       // must answer every CFU
@@ -43,7 +43,7 @@ Every slide has these common fields, plus type-specific fields.
 
 ```ts
 SlideCommon {
-  id: string                // "inherency-s1-hook" — stable within mission
+  id: string                // "dividing-fractions-s1-hook" — stable within mission
   type: SlideType
   tag?: string              // "⟡ BRIEFING" — small label shown above content
   tagTone?: "default" | "amber" | "magenta"
@@ -82,7 +82,7 @@ HookSlide extends SlideCommon {
   body: MarkdownBlock[]                   // 1–3 paragraphs
   quote?: {
     text: string
-    cite: string                          // "— OPPOSING CADET, NEG TEAM"
+    cite: string                          // "— MATH MISSIONS CREW"
   }
   sidebar?: SidebarBlock                  // optional right-rail diagram
 }
@@ -99,8 +99,8 @@ A definition card for one key term. The protected-vocabulary moment.
 ```ts
 DefineSlide extends SlideCommon {
   type: "define"
-  term: string                            // "Inherency"
-  pronunciation?: string                  // "/ɪnˈhɪərənsi/ · noun · debate"
+  term: string                            // "Reciprocal"
+  pronunciation?: string                  // "/rɪˈsɪprək(ə)l/ · noun · math"
   definition: string                      // the bold one-sentence definition
   plainWords?: string                     // "What's stopping the fix from happening on its own?"
   analogy?: string                        // "A door that's stuck..."
@@ -108,7 +108,7 @@ DefineSlide extends SlideCommon {
 ```
 
 ### `concept`
-A list of cards explaining sub-types or components. (Slide 3 pattern: the 3 types of inherency.)
+A list of cards explaining sub-types or components. (Slide 3 pattern: the 3 ways to find a reciprocal.)
 
 ```ts
 ConceptSlide extends SlideCommon {
@@ -132,7 +132,7 @@ ConceptCard {
 ```
 
 ### `strategy`
-A numbered tactical list. (Slide 6 pattern: how Neg attacks your Inherency.)
+A numbered tactical list. (Slide 6 pattern: common mistakes when dividing fractions.)
 
 ```ts
 StrategySlide extends SlideCommon {
@@ -240,7 +240,7 @@ SortCard {
 
 ### `cfu-order` — Arrange in correct sequence
 
-For things like *"Put the 1AC, 1NC, 1AR, 2NC… in speaking order"* or *"Order these steps of a disadvantage: link, internal link, impact."*
+For things like *"Put these steps of dividing fractions in order: keep, change, flip, multiply"* or *"Order these steps of solving a ratio: find the rate, set up the proportion, cross-multiply, solve."*
 
 ```ts
 OrderSlide extends CfuCommon {
@@ -305,7 +305,7 @@ FillBlank {
 
 ### `cfu-label` — Drop labels onto a diagram
 
-For labeling regions of an image — e.g. a flow sheet diagram, a podium layout, a debate-round seating chart.
+For labeling regions of an image — e.g. a number line diagram, a graph layout, a geometry figure.
 
 ```ts
 LabelSlide extends CfuCommon {
@@ -327,7 +327,7 @@ LabelTarget {
 
 LabelChip {
   id: string
-  text: string                            // "1AC", "Aff Podium"
+  text: string                            // "Step 1", "Keep-Change-Flip"
 }
 ```
 
@@ -364,7 +364,7 @@ HighlightSpan {
 CompleteSlide extends SlideCommon {
   type: "complete"
   headline: string                        // "MISSION COMPLETE"
-  subtext: string                         // "You've got Inherency. The sector opens up."
+  subtext: string                         // "You've got Dividing Fractions. The sector opens up."
   rewards: CompleteReward[]               // shown in the rewards panel
   primaryCta: { label: string, action: "next-mission" | "return-bridge" | { url: string } }
   secondaryCta?: { label: string, action: "next-mission" | "return-bridge" | { url: string } }
@@ -455,9 +455,9 @@ Completion {
 These are flagged for v0.2 once we have the v0.1 player working:
 
 - **Branching / adaptive paths** (wrong answer → remediation slide). Mockup doesn't do this; add later.
-- **Speech / audio slides** (e.g. listen to a 1AC). Add when needed.
+- **Speech / audio slides** (e.g. listen to a worked example). Add when needed.
 - **Open-ended writing CFUs** with teacher review queue.
-- **Boss debate node** — the First Debate. Probably its own mission type, not just another slide type.
+- **Boss challenge node** — a cumulative review mission. Probably its own mission type, not just another slide type.
 - **Cosmetic / Quartermaster** items earned per mission.
 - **Localization** — single-language for now.
 

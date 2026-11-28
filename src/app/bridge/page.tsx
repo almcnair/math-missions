@@ -1,4 +1,4 @@
-// The Debater Bridge — inside-the-ship, post-login home base.
+// The Student Bridge — inside-the-ship, post-login home base.
 //
 // Server-side rank: rank_xp on the profile is the cumulative sum of best_rank_xp
 // across all mission_progress rows (i.e. completed missions). RANKS in xp.ts
@@ -8,17 +8,26 @@
 //   - Welcome line ("Welcome to the bridge, {name}.")
 //   - Rank chip with progress bar to next rank
 //   - Single CTA: Launch Next Mission (= next mission in linear order the
-//     debater hasn't finished yet)
+//     student hasn't finished yet)
 //   - YOUR PATH: full mission list with status icons
 //       ✓ complete   ▶ in progress / next   ○ available   🔒 locked by rank
 
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { getUserLocale } from "@/i18n/locale-actions";
 import dividingFractions from "@/content/missions/dividing-fractions-v1.json";
 import equivalentFractions from "@/content/missions/equivalent-fractions-v1.json";
 import ratiosIntro from "@/content/missions/ratios-intro-v1.json";
 import ratiosLab from "@/content/missions/ratios-lab-v1.json";
 import scalingRatiosV1 from "@/content/missions/scaling-ratios-v1.json";
 import cargoCalibrationV1 from "@/content/missions/cargo-calibration-v1.json";
+// Spanish variants (i18n Phase 3, 2026-11-28) — same schema, translated prose.
+import dividingFractionsEs from "@/content/missions/dividing-fractions-v1.es.json";
+import equivalentFractionsEs from "@/content/missions/equivalent-fractions-v1.es.json";
+import ratiosIntroEs from "@/content/missions/ratios-intro-v1.es.json";
+import ratiosLabEs from "@/content/missions/ratios-lab-v1.es.json";
+import scalingRatiosV1Es from "@/content/missions/scaling-ratios-v1.es.json";
+import cargoCalibrationV1Es from "@/content/missions/cargo-calibration-v1.es.json";
 import type { Mission } from "@/lib/mission-schema";
 import { SpaceBackdrop } from "@/components/Starfield";
 import { StudentNav } from "@/components/StudentNav";
@@ -30,17 +39,26 @@ import { rankFor, nextRankName, RANKS, rankRequiredFor } from "@/lib/xp";
 export const dynamic = "force-dynamic";
 
 // The cfu-types-demo mission is a dev artifact — intentionally not in the
-// public path. Add new missions here in the order debaters should play them.
+// public path. Add new missions here in the order students should play them.
 // Publicly-live missions only (2026-07-02): the first four intro/core lessons.
 // welcome-aboard, day1_block1, and inherency are still registered in
 // /play/[id]/page.tsx (accessible by direct URL) but are not on the student path.
-const missions: Mission[] = [
+const missionsEn: Mission[] = [
   ratiosIntro         as Mission,
   ratiosLab           as Mission,
   dividingFractions   as Mission,
   equivalentFractions as Mission,
   scalingRatiosV1     as Mission,
   cargoCalibrationV1  as Mission,
+].sort((a, b) => a.number - b.number);
+
+const missionsEs: Mission[] = [
+  ratiosIntroEs         as Mission,
+  ratiosLabEs           as Mission,
+  dividingFractionsEs   as Mission,
+  equivalentFractionsEs as Mission,
+  scalingRatiosV1Es     as Mission,
+  cargoCalibrationV1Es  as Mission,
 ].sort((a, b) => a.number - b.number);
 
 type ProgressRow = {
@@ -88,10 +106,12 @@ function RankChip({
   name,
   rankXp,
   completedCount,
+  t,
 }: {
   name: string;
   rankXp: number;
   completedCount: number;
+  t: Awaited<ReturnType<typeof getTranslations>>;
 }) {
   // Find current rank index + next threshold for the progress bar.
   const currentIdx = (() => {
@@ -112,13 +132,13 @@ function RankChip({
   return (
     <div className="space-y-2">
       <div className="flex items-baseline justify-between font-mono text-[10px] tracking-[0.3em] text-text-dim">
-        <span>RANK · <span className="text-accent-amber">{name}</span></span>
+        <span>{t("rankPrefix")} <span className="text-accent-amber">{name}</span></span>
         {next && nextName ? (
           <span>
-            {Math.max(next.xp - rankXp, 0)} TO <span className="text-accent-cyan">{nextName}</span>
+            {t("toNext", { xp: Math.max(next.xp - rankXp, 0) })} <span className="text-accent-cyan">{nextName}</span>
           </span>
         ) : (
-          <span className="text-accent-cyan">MAX RANK</span>
+          <span className="text-accent-cyan">{t("maxRank")}</span>
         )}
       </div>
       <div className="h-2 rounded-full bg-bg-deep border border-border-mid overflow-hidden">
@@ -128,13 +148,16 @@ function RankChip({
         />
       </div>
       <div className="font-mono text-[10px] tracking-[0.25em] text-text-faint">
-        {completedCount} MISSION{completedCount === 1 ? "" : "S"} COMPLETE
+        {t("missionsComplete", { count: completedCount })}
       </div>
     </div>
   );
 }
 
 export default async function Bridge() {
+  const t = await getTranslations("bridge");
+  const locale = await getUserLocale();
+  const missions = locale === "es" ? missionsEs : missionsEn;
   const profile = await loadProfile();
 
   // Not signed in — keep the existing prompt, but simpler.
@@ -146,18 +169,18 @@ export default async function Bridge() {
         <main className="relative z-10 max-w-4xl mx-auto px-8 py-16 space-y-8">
           <header className="space-y-3">
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
-              ⟡ MATH MISSIONS SPACE STATION · MISSION CONTROL
+              {t("header")}
             </div>
-            <h1 className="font-display text-5xl font-black">SIGN IN TO BOARD</h1>
+            <h1 className="font-display text-5xl font-black">{t("signInTitle")}</h1>
             <p className="text-text-dim">
-              Your missions, rank, and progress live in Mission Control.
+              {t("signInSubtitle")}
             </p>
           </header>
           <a
             href="/login?next=%2Fbridge"
             className="inline-block px-5 py-3 bg-accent-cyan text-bg-deep font-mono text-xs tracking-[0.3em] font-bold hover:bg-accent-cyan-soft"
           >
-            SIGN IN
+            {t("signIn")}
           </a>
         </main>
       </div>
@@ -171,7 +194,7 @@ export default async function Bridge() {
   const progressByMission = new Map(profile.progress.map((p) => [p.mission_id, p] as const));
 
   // Status decisions per mission. Linear "next" = first mission in the ordered
-  // list that the debater hasn't completed yet.
+  // list that the student hasn't completed yet.
   const completedIds = new Set(profile.progress.map((p) => p.mission_id));
   const firstUnfinished = missions.find((m) => !completedIds.has(m.id)) ?? null;
 
@@ -200,7 +223,7 @@ export default async function Bridge() {
         <header className="flex items-start gap-5">
           <Link
             href="/avatar"
-            title={pilotPickedYet ? "Change pilot" : "Pick your pilot"}
+            title={pilotPickedYet ? t("changePilotTitle") : t("pickPilotTitle")}
             className="shrink-0"
           >
             <Avatar
@@ -212,22 +235,21 @@ export default async function Bridge() {
           </Link>
           <div className="flex-1 space-y-3">
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
-              ⟡ MATH MISSIONS SPACE STATION · MISSION CONTROL
+              {t("header")}
             </div>
             <h1 className="font-display text-4xl font-black">
-              Welcome to Mission Control, {profile.name.split(" ")[0]}.
+              {t("welcome", { name: profile.name.split(" ")[0] })}
             </h1>
             <p className="text-text-dim">
-              This is your home base for math. Start a mission below —
-              each one builds a skill you&apos;ll use in real problems.
+              {t("homeBase")}
             </p>
             {!profile.hasClass && (
               <div className="inline-flex items-center gap-2 border border-border-mid bg-bg-panel-solid/60 rounded-md px-3 py-1.5">
                 <span className="font-mono text-[10px] tracking-[0.3em] text-accent-amber">
-                  🛰️ NO CLASS ASSIGNED
+                  {t("noClassAssigned")}
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.25em] text-text-faint">
-                  · YOUR COACH WILL ADD YOU SOON
+                  {t("coachWillAdd")}
                 </span>
               </div>
             )}
@@ -236,7 +258,7 @@ export default async function Bridge() {
                 href="/avatar"
                 className="inline-block font-mono text-[10px] tracking-[0.3em] text-accent-cyan hover:text-accent-cyan-soft border-b border-dashed border-accent-cyan/60"
               >
-                👤 PICK YOUR PILOT →
+                {t("pickPilot")}
               </Link>
             )}
           </div>
@@ -252,16 +274,17 @@ export default async function Bridge() {
                 name={rank.name}
                 rankXp={profile.rankXp}
                 completedCount={profile.progress.length}
+                t={t}
               />
             </div>
             <div className="flex gap-6">
               <div className="text-right">
-                <div className="font-mono text-[10px] tracking-[0.3em] text-text-dim">TOTAL CRD</div>
+                <div className="font-mono text-[10px] tracking-[0.3em] text-text-dim">{t("totalCredits")}</div>
                 <div className="font-display text-2xl font-bold text-accent-cyan">{profile.credits}</div>
               </div>
               <form action="/auth/signout" method="post" className="self-center">
                 <button className="font-mono text-[10px] tracking-[0.3em] text-text-dim hover:text-accent-cyan">
-                  SIGN OUT
+                  {t("signOut")}
                 </button>
               </form>
             </div>
@@ -279,34 +302,34 @@ export default async function Bridge() {
             <div className="flex items-center justify-between gap-6">
               <div>
                 <div className="font-mono text-[10px] tracking-[0.3em] text-accent-cyan">
-                  ▶ LAUNCH NEXT MISSION
+                  {t("launchNext")}
                 </div>
                 <div className="font-display text-2xl font-bold mt-1">
-                  Mission {String(firstUnfinished.number).padStart(2, "0")} · {firstUnfinished.title}
+                  {t("missionNumberTitle", { num: String(firstUnfinished.number).padStart(2, "0"), title: firstUnfinished.title })}
                 </div>
                 <div className="text-text-dim text-sm mt-1">{firstUnfinished.tagline}</div>
               </div>
               <div className="font-mono text-[10px] tracking-[0.25em] text-text-dim text-right whitespace-nowrap">
-                {firstUnfinished.slides.length} SLIDES<br />
-                ~{firstUnfinished.estimatedMinutes} MIN<br />
-                +{firstUnfinished.rewards.credits} CRD
+                {t("slidesCount", { count: firstUnfinished.slides.length })}<br />
+                {t("estimatedMin", { min: firstUnfinished.estimatedMinutes })}<br />
+                {t("creditsReward", { credits: firstUnfinished.rewards.credits })}
               </div>
             </div>
           </Link>
         ) : (
           <div className="border border-accent-amber/40 bg-bg-panel-solid/50 rounded-md px-6 py-5 text-center">
             <div className="font-mono text-[10px] tracking-[0.3em] text-accent-amber">
-              ⟡ ALL CURRENT MISSIONS COMPLETE
+              {t("allComplete")}
             </div>
             <div className="text-text-dim text-sm mt-2">
-              New missions deploy soon. Hold steady, {rank.name}.
+              {t("holdSteady", { rank: rank.name })}
             </div>
           </div>
         )}
 
         {/* YOUR PATH */}
         <section className="space-y-3">
-          <div className="font-mono text-xs tracking-[0.3em] text-text-dim">YOUR PATH</div>
+          <div className="font-mono text-xs tracking-[0.3em] text-text-dim">{t("yourPath")}</div>
           <ul className="space-y-2">
             {missions.map((m) => {
               const s = statusFor(m);
@@ -332,7 +355,7 @@ export default async function Bridge() {
                       <span className="text-accent-cyan text-lg">✓</span>
                       {numTitle}
                       <span className="font-mono text-[10px] tracking-[0.25em] text-accent-cyan whitespace-nowrap">
-                        COMPLETE · {s.prog.best_credits} CRD{s.prog.ever_perfect ? " · ★" : ""}
+                        {t("completeStatus", { credits: s.prog.best_credits })}{s.prog.ever_perfect ? " · ★" : ""}
                       </span>
                     </Link>
                   </li>
@@ -349,7 +372,7 @@ export default async function Bridge() {
                       <span className="text-accent-cyan text-lg">▶</span>
                       {numTitle}
                       <span className="font-mono text-[10px] tracking-[0.25em] text-accent-cyan whitespace-nowrap">
-                        NEXT UP
+                        {t("nextUp")}
                       </span>
                     </Link>
                   </li>
@@ -366,7 +389,7 @@ export default async function Bridge() {
                       <span className="text-text-dim text-lg">○</span>
                       {numTitle}
                       <span className="font-mono text-[10px] tracking-[0.25em] text-text-faint whitespace-nowrap">
-                        AVAILABLE
+                        {t("available")}
                       </span>
                     </Link>
                   </li>
@@ -379,12 +402,12 @@ export default async function Bridge() {
                   key={m.id}
                   className="flex items-center gap-4 px-4 py-3 rounded-md border border-border-mid bg-bg-panel-solid/20 opacity-60 cursor-not-allowed"
                   aria-disabled
-                  title={`Reach ${s.lockedBy.name} to unlock`}
+                  title={t("reachRankTitle", { rank: s.lockedBy.name })}
                 >
                   <span className="text-text-faint text-lg">🔒</span>
                   {numTitle}
                   <span className="font-mono text-[10px] tracking-[0.25em] text-text-faint whitespace-nowrap">
-                    REACH {s.lockedBy.name}
+                    {t("reachRank", { rank: s.lockedBy.name })}
                   </span>
                 </li>
               );
@@ -398,10 +421,10 @@ export default async function Bridge() {
           className="block border border-border-mid/60 hover:border-accent-cyan bg-bg-panel-solid/40 hover:bg-accent-cyan/5 rounded-lg px-6 py-4 transition-colors"
         >
           <div className="font-mono text-[10px] tracking-[0.3em] text-text-dim mb-1">
-            → NEED A REFRESHER
+            {t("needRefresher")}
           </div>
           <div className="font-display text-base font-bold text-text-bright">
-            Look up a debate term in the Glossary
+            {t("glossaryCta")}
           </div>
         </Link>
       </main>

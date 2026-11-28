@@ -1,5 +1,5 @@
 // ============================================================================
-// Deploy — one-shot "make this mission live on policydebate101.com"
+// Deploy — one-shot "make this mission live on mathmissions.org"
 // ----------------------------------------------------------------------------
 // The Publish button writes JSON to disk. Deploy does the *other* three things
 // that have to happen for a mission to actually show up for students:

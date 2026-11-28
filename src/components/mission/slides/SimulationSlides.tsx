@@ -14,6 +14,7 @@
 // ============================================================================
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   Atom,
   Beaker,
@@ -206,6 +207,8 @@ function FruitPunchRatioLab({
   onResult: (o: CfuOutcome) => void;
   outcome?: CfuOutcome;
 }) {
+  const t = useTranslations("simLab");
+  const tf = useTranslations("simLab.fruitPunch");
   const answered = !!outcome;
 
   const palette = config.palette ?? DEFAULT_FRUIT_PUNCH_PALETTE;
@@ -262,27 +265,27 @@ function FruitPunchRatioLab({
       const targetTotal = config.targetJuice + config.targetSoda;
       if (totalCups < targetTotal) {
         return {
-          headline: "Right recipe — keep going!",
-          reason: `Your ratio is perfect, but you only have ${totalCups} cups. The mission needs exactly ${targetTotal} cups total. Add more of BOTH ingredients — same ratio.`,
+          headline: tf("nudgeRightRecipeMore"),
+          reason: tf("nudgeRightRecipeMoreReason", { total: totalCups, target: targetTotal }),
         };
       }
       return {
-        headline: "Right recipe — back off a little!",
-        reason: `Your ratio is perfect, but you have ${totalCups} cups. The mission needs exactly ${targetTotal} cups total. Remove some of BOTH ingredients — same ratio.`,
+        headline: tf("nudgeRightRecipeLess"),
+        reason: tf("nudgeRightRecipeLessReason", { total: totalCups, target: targetTotal }),
       };
     }
 
     // 2) Only one ingredient added (common early state).
     if (juiceCups === 0 && sodaCups > 0) {
       return {
-        headline: `Almost there — add some ${juiceName}!`,
-        reason: `A ratio compares TWO things. You've got soda but no juice yet. The target is ${targetSimpJuice} : ${targetSimpSoda} — that means you need both.`,
+        headline: tf("nudgeAddIngredient", { name: juiceName }),
+        reason: tf("nudgeNeedBothSodaNoJuice", { juiceT: targetSimpJuice, sodaT: targetSimpSoda }),
       };
     }
     if (sodaCups === 0 && juiceCups > 0) {
       return {
-        headline: `Almost there — add some ${sodaName}!`,
-        reason: `A ratio compares TWO things. You've got juice but no soda yet. The target is ${targetSimpJuice} : ${targetSimpSoda} — that means you need both.`,
+        headline: tf("nudgeAddIngredient", { name: sodaName }),
+        reason: tf("nudgeNeedBothJuiceNoSoda", { juiceT: targetSimpJuice, sodaT: targetSimpSoda }),
       };
     }
 
@@ -297,20 +300,20 @@ function FruitPunchRatioLab({
     if (yoursIsJuiceHeavier) {
       // Student has too much juice for the target ratio.
       const flavorNote = wantSodaMore
-        ? "This mission wants MORE soda than juice — flip your thinking."
-        : "You've got more juice than the recipe calls for.";
+        ? tf("nudgeWantMoreSoda")
+        : tf("nudgeTooMuchJuice");
       return {
-        headline: "Keep going — you're close!",
-        reason: `${flavorNote} Try adding more ${sodaName}, or take a cup of ${juiceName} back out. Target: ${targetSimpJuice} : ${targetSimpSoda}.`,
+        headline: tf("nudgeCloseKeepGoing"),
+        reason: tf("nudgeReasonJuiceHeavy", { note: flavorNote, sodaName, juiceName, juiceT: targetSimpJuice, sodaT: targetSimpSoda }),
       };
     }
     if (yoursIsSodaHeavier) {
       const flavorNote = wantJuiceMore
-        ? "This mission wants MORE juice than soda — flip your thinking."
-        : "You've got more soda than the recipe calls for.";
+        ? tf("nudgeWantMoreJuice")
+        : tf("nudgeTooMuchSoda");
       return {
-        headline: "Keep going — you're close!",
-        reason: `${flavorNote} Try adding more ${juiceName}, or take a cup of ${sodaName} back out. Target: ${targetSimpJuice} : ${targetSimpSoda}.`,
+        headline: tf("nudgeCloseKeepGoing"),
+        reason: tf("nudgeReasonSodaHeavy", { note: flavorNote, juiceName, sodaName, juiceT: targetSimpJuice, sodaT: targetSimpSoda }),
       };
     }
 
@@ -390,7 +393,7 @@ function FruitPunchRatioLab({
             className="text-[10px] sm:text-xs font-mono uppercase tracking-widest mb-2"
             style={{ color: palette.juice.hex }}
           >
-            MIX THIS RATIO
+            {tf("mixThisRatio")}
           </div>
           <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2">
             <div className="flex flex-col items-center">
@@ -424,12 +427,12 @@ function FruitPunchRatioLab({
             </div>
           </div>
           <p className="text-xs sm:text-sm text-text-dim">
-            {targetSimpJuice} {targetSimpJuice === 1 ? "cup" : "cups"} of {juiceName} for every {targetSimpSoda} {targetSimpSoda === 1 ? "cup" : "cups"} of {sodaName}
+            {tf("recipeLine", { juiceAmt: targetSimpJuice, juiceName, sodaAmt: targetSimpSoda, sodaName })}
           </p>
           {config.requireExactAmount && (
             <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/50 border border-amber-500/50 text-amber-300 text-xs font-mono self-center">
               <AlertTriangle className="w-3.5 h-3.5" />
-              Total: exactly {config.targetJuice + config.targetSoda} cups
+              {tf("totalExactly", { count: config.targetJuice + config.targetSoda })}
             </div>
           )}
         </div>
@@ -447,13 +450,13 @@ function FruitPunchRatioLab({
               className="text-xs font-mono uppercase tracking-widest flex items-center gap-1.5"
               style={{ color: palette.juice.hex }}
             >
-              <Beaker className="w-4 h-4" /> INGREDIENTS LAB
+              <Beaker className="w-4 h-4" /> {tf("ingredientsLab")}
             </span>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setMuted((m) => !m)}
                 className="text-text-dim hover:text-accent-cyan transition-colors"
-                title={muted ? "Un-mute sound effects" : "Mute sound effects"}
+                title={muted ? t("unmute") : t("mute")}
               >
                 {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
               </button>
@@ -461,9 +464,9 @@ function FruitPunchRatioLab({
                 onClick={handleReset}
                 disabled={answered}
                 className="text-text-dim hover:text-accent-cyan text-xs flex items-center gap-1 transition-colors disabled:opacity-30"
-                title="Reset chamber"
+                title={tf("resetChamberTitle")}
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Reset
+                <RotateCcw className="w-3.5 h-3.5" /> {tf("reset")}
               </button>
             </div>
           </div>
@@ -478,6 +481,7 @@ function FruitPunchRatioLab({
             atMax={totalCups >= config.maxCapacity}
             onAdd={() => handleAddJuice(1)}
             onSub={() => handleAddJuice(-1)}
+            cupBadgeLabel={tf("cupBadge", { count: juiceCups })}
           />
 
           {/* Soda ingredient row — palette-driven color */}
@@ -490,6 +494,7 @@ function FruitPunchRatioLab({
             atMax={totalCups >= config.maxCapacity}
             onAdd={() => handleAddSoda(1)}
             onSub={() => handleAddSoda(-1)}
+            cupBadgeLabel={tf("cupBadge", { count: sodaCups })}
           />
 
           {/* NUDGE — lives under ingredients so it doesn't cover the beaker.
@@ -541,7 +546,7 @@ function FruitPunchRatioLab({
                 }}
               >
                 <span className="text-[9px] font-mono bg-amber-950/90 text-amber-300 px-1 rounded border border-amber-500/50">
-                  TARGET: {config.targetJuice + config.targetSoda} CUPS
+                  {tf("targetCups", { count: config.targetJuice + config.targetSoda })}
                 </span>
               </div>
             )}
@@ -593,8 +598,8 @@ function FruitPunchRatioLab({
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center p-4 text-text-dim font-mono text-xs z-10">
                 <Beaker className="w-8 h-8 stroke-[1.5] mb-2 text-text-dim/70 animate-bounce" />
-                <span>REACTOR EMPTY</span>
-                <span className="text-[10px] text-text-dim/70 mt-1">ADD INGREDIENTS TO MIX</span>
+                <span>{tf("reactorEmpty")}</span>
+                <span className="text-[10px] text-text-dim/70 mt-1">{tf("addIngredients")}</span>
               </div>
             )}
           </div>
@@ -635,7 +640,7 @@ function FruitPunchRatioLab({
               </div>
 
               <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-emerald-300 tracking-wider uppercase">
-                {slide.feedback.correct.title || "Great mix!"}
+                {slide.feedback.correct.title || tf("greatMix")}
               </h3>
 
               <div className="space-y-2 mt-1">
@@ -652,7 +657,7 @@ function FruitPunchRatioLab({
               </div>
 
               <p className="text-[11px] font-mono text-emerald-400/80 uppercase tracking-widest mt-3">
-                ↓ Press Continue to keep going ↓
+                {t("pressContinue")}
               </p>
             </div>
           </div>
@@ -667,7 +672,7 @@ function FruitPunchRatioLab({
             className="w-full flex items-center justify-between text-xs text-amber-400/90 hover:text-amber-300 bg-amber-950/20 hover:bg-amber-950/40 border border-amber-500/30 p-2 rounded-lg transition-colors"
           >
             <span className="flex items-center gap-1.5 font-mono">
-              <HelpCircle className="w-3.5 h-3.5" /> NEED A HINT?
+              <HelpCircle className="w-3.5 h-3.5" /> {t("needHint")}
             </span>
             <span>{showHint ? "▲" : "▼"}</span>
           </button>
@@ -746,6 +751,8 @@ function EquivalentFractionsTankLab({
   onResult: (o: CfuOutcome) => void;
   outcome?: CfuOutcome;
 }) {
+  const t = useTranslations("simLab");
+  const te = useTranslations("simLab.eqFrac");
   const answered = !!outcome;
 
   // Default multiplier: first allowed value.
@@ -848,13 +855,13 @@ function EquivalentFractionsTankLab({
         {/* Panel header */}
         <div className="flex items-center justify-between border-b border-border-mid pb-2 mb-4">
           <span className="text-xs font-mono text-accent-cyan uppercase tracking-widest flex items-center gap-1.5">
-            <Beaker className="w-4 h-4" /> FUEL TANK CALIBRATION
+            <Beaker className="w-4 h-4" /> {te("fuelTankCalibration")}
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setMuted((m) => !m)}
               className="text-text-dim hover:text-accent-cyan transition-colors"
-              title={muted ? "Un-mute sound effects" : "Mute sound effects"}
+              title={muted ? t("unmute") : t("mute")}
             >
               {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
@@ -862,9 +869,9 @@ function EquivalentFractionsTankLab({
               onClick={handleReset}
               disabled={answered}
               className="text-text-dim hover:text-accent-cyan text-xs flex items-center gap-1 transition-colors disabled:opacity-30"
-              title="Empty tank"
+              title={te("emptyTankTitle")}
             >
-              <RotateCcw className="w-3.5 h-3.5" /> Empty
+              <RotateCcw className="w-3.5 h-3.5" /> {te("empty")}
             </button>
           </div>
         </div>
@@ -874,7 +881,7 @@ function EquivalentFractionsTankLab({
           <div className="flex items-center justify-between text-xs sm:text-sm font-mono">
             <span className="text-text-dim flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-pink-500 shadow-[0_0_6px_#f43f5e]" />
-              TARGET TANK
+              {te("targetTank")}
             </span>
             <span className="font-extrabold text-accent-cyan text-base sm:text-lg">
               {config.targetNum} / {config.targetDenom}
@@ -900,7 +907,7 @@ function EquivalentFractionsTankLab({
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-text-dim py-3 border-y border-border-mid/60 mb-4">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono uppercase tracking-wider text-text-dim">
-              Slice each part into:
+              {te("sliceInto")}
             </span>
             <div className="flex items-center gap-1.5">
               {config.allowedMultipliers.map((m) => {
@@ -939,9 +946,9 @@ function EquivalentFractionsTankLab({
           <div className="flex items-center justify-between text-xs sm:text-sm font-mono">
             <span className="text-text-dim flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_6px_#22d3ee]" />
-              YOUR TANK
+              {te("yourTank")}
               <span className="hidden sm:inline text-[10px] text-text-dim/70">
-                (click to fill)
+                {te("clickToFill")}
               </span>
             </span>
             <span
@@ -976,7 +983,7 @@ function EquivalentFractionsTankLab({
                 style={{ left: `${targetFillPct}%` }}
               >
                 <div className="absolute top-1 -translate-x-1/2 bg-emerald-400 text-bg-deep text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded shadow whitespace-nowrap">
-                  ✓ EQUIVALENT
+                  {te("equivalentBadge")}
                 </div>
               </div>
             )}
@@ -989,7 +996,7 @@ function EquivalentFractionsTankLab({
                   type="button"
                   onClick={() => handleSliceClick(i)}
                   disabled={answered}
-                  aria-label={`Slice ${i + 1} of ${totalSlices}`}
+                  aria-label={te("sliceAriaLabel", { n: i + 1, total: totalSlices })}
                   className="flex-1 border-r border-border-mid/60 last:border-r-0 h-full hover:bg-accent-cyan/10 transition-colors disabled:cursor-not-allowed disabled:hover:bg-transparent"
                 />
               ))}
@@ -997,7 +1004,7 @@ function EquivalentFractionsTankLab({
           </div>
 
           <p className="text-[11px] text-accent-cyan/80 text-center font-medium pt-1">
-            Click a slice to fill up to it. Click the same slice again to empty one back.
+            {te("clickInstruction")}
           </p>
         </div>
 
@@ -1005,27 +1012,26 @@ function EquivalentFractionsTankLab({
         <div className="mt-4 py-2 px-4 rounded-xl bg-bg-deep border border-border-mid text-center">
           {filled === 0 ? (
             <span className="text-xs sm:text-sm text-text-dim">
-              Awaiting fuel. Click Your Tank to start filling.
+              {te("statusAwaiting")}
             </span>
           ) : isSolved ? (
             <span className="text-xs sm:text-sm font-bold text-emerald-400">
-              MATCH FOUND — {config.targetNum}/{config.targetDenom} = {filled}/{totalSlices}
+              {te("statusMatchFound", { num: config.targetNum, denom: config.targetDenom, filled, total: totalSlices })}
             </span>
           ) : isEquivalent && !multiplierOk ? (
             <span className="text-xs sm:text-sm text-amber-300">
-              Fill is equivalent, but this mission needs a specific multiplier. Try{" "}
-              <span className="font-mono font-bold">{config.requireMultiplier}x</span>.
+              {te("statusNeedMultiplier", { n: config.requireMultiplier ?? 1 })}
             </span>
           ) : overFilled ? (
             <span className="text-xs sm:text-sm text-pink-400">
-              Too much fuel. Click further left to empty back.
+              {te("statusOverFilled")}
             </span>
           ) : underFilled ? (
             <span className="text-xs sm:text-sm text-amber-300">
-              Not enough fuel yet. Click further right to add more.
+              {te("statusUnderFilled")}
             </span>
           ) : (
-            <span className="text-xs sm:text-sm text-text-dim">Keep filling.</span>
+            <span className="text-xs sm:text-sm text-text-dim">{te("statusKeepFilling")}</span>
           )}
         </div>
 
@@ -1036,7 +1042,7 @@ function EquivalentFractionsTankLab({
             className="w-full flex items-center justify-between text-xs text-amber-400/90 hover:text-amber-300 bg-amber-950/20 hover:bg-amber-950/40 border border-amber-500/30 p-2 rounded-lg transition-colors"
           >
             <span className="flex items-center gap-1.5 font-mono">
-              <HelpCircle className="w-3.5 h-3.5" /> NEED A HINT?
+              <HelpCircle className="w-3.5 h-3.5" /> {t("needHint")}
             </span>
             <span>{showHint ? "▲" : "▼"}</span>
           </button>
@@ -1090,6 +1096,7 @@ function IngredientRow({
   atMax,
   onAdd,
   onSub,
+  cupBadgeLabel,
 }: {
   label: string;
   color: string;
@@ -1099,6 +1106,7 @@ function IngredientRow({
   atMax: boolean;
   onAdd: () => void;
   onSub: () => void;
+  cupBadgeLabel: string;
 }) {
   // Hex alphas (append to a 6-digit hex): 4d≈30%, 66≈40%, 26≈15%, 1a≈10%.
   const borderCol = `${color}4d`;
@@ -1129,7 +1137,7 @@ function IngredientRow({
           className="font-mono font-extrabold text-sm px-2 py-0.5 rounded border"
           style={{ color, background: badgeBg, borderColor: badgeBorder }}
         >
-          {cups} {cups === 1 ? "CUP" : "CUPS"}
+          {cupBadgeLabel}
         </span>
       </div>
       <div className="flex items-center gap-2 pt-1">
@@ -1187,6 +1195,8 @@ function CargoScannerLab({
   onResult: (o: CfuOutcome) => void;
   outcome?: CfuOutcome;
 }) {
+  const t = useTranslations("simLab");
+  const tc = useTranslations("simLab.cargo");
   const answered = !!outcome;
 
   const [selectedProperty, setSelectedProperty] = useState<"Length" | "Mass" | "Volume" | "Weight" | null>(null);
@@ -1264,7 +1274,7 @@ function CargoScannerLab({
         <div className="flex-1 flex flex-col items-center justify-center min-h-[200px] border-2 border-dashed border-border-mid/80 rounded-xl bg-bg-deep/50 relative overflow-hidden group p-6">
            <ScanLine className="absolute inset-0 w-full h-full text-emerald-500/10 animate-pulse pointer-events-none" />
            <div className="text-center z-10 space-y-2 flex flex-col items-center justify-center">
-             <div className="text-xs font-mono text-text-dim tracking-widest uppercase">Target Object</div>
+             <div className="text-xs font-mono text-text-dim tracking-widest uppercase">{tc("targetObject")}</div>
              {config.objectImage ? (
                 <div className="relative w-32 h-32 sm:w-40 sm:h-40 my-2 rounded-xl overflow-hidden shadow-[0_0_20px_rgba(52,211,153,0.15)] border border-emerald-500/20 bg-bg-deep">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1284,12 +1294,12 @@ function CargoScannerLab({
         <div className="flex-[1.5] space-y-6">
           <div className="flex items-center justify-between border-b border-border-mid pb-2">
             <span className="text-xs font-mono text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
-              <ScanLine className="w-4 h-4" /> SENSOR CALIBRATION
+              <ScanLine className="w-4 h-4" /> {tc("sensorCalibration")}
             </span>
              <button
               onClick={() => setMuted((m) => !m)}
               className="text-text-dim hover:text-emerald-400 transition-colors"
-              title={muted ? "Un-mute sound effects" : "Mute sound effects"}
+              title={muted ? t("unmute") : t("mute")}
             >
               {muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
@@ -1297,14 +1307,14 @@ function CargoScannerLab({
 
           {/* Property Selection */}
           <div className="space-y-2">
-            <div className="text-xs font-mono text-text-dim uppercase tracking-wider">1. Select Property</div>
+            <div className="text-xs font-mono text-text-dim uppercase tracking-wider">{tc("selectProperty")}</div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               {[
-                { prop: "Length", icon: Ruler, color: "text-blue-400", border: "border-blue-500/50", bg: "bg-blue-900/20" },
-                { prop: "Volume", icon: Droplets, color: "text-purple-400", border: "border-purple-500/50", bg: "bg-purple-900/20" },
-                { prop: "Weight", icon: Scale, color: "text-amber-400", border: "border-amber-500/50", bg: "bg-amber-900/20" },
-                { prop: "Mass", icon: Weight, color: "text-emerald-400", border: "border-emerald-500/50", bg: "bg-emerald-900/20" }
-              ].map(({ prop, icon: Icon, color, border, bg }) => {
+                { prop: "Length", label: tc("propLength"), icon: Ruler, color: "text-blue-400", border: "border-blue-500/50", bg: "bg-blue-900/20" },
+                { prop: "Volume", label: tc("propVolume"), icon: Droplets, color: "text-purple-400", border: "border-purple-500/50", bg: "bg-purple-900/20" },
+                { prop: "Weight", label: tc("propWeight"), icon: Scale, color: "text-amber-400", border: "border-amber-500/50", bg: "bg-amber-900/20" },
+                { prop: "Mass", label: tc("propMass"), icon: Weight, color: "text-emerald-400", border: "border-emerald-500/50", bg: "bg-emerald-900/20" }
+              ].map(({ prop, label, icon: Icon, color, border, bg }) => {
                 const active = selectedProperty === prop;
                 return (
                   <button
@@ -1318,21 +1328,21 @@ function CargoScannerLab({
                     } disabled:opacity-40 disabled:cursor-not-allowed`}
                   >
                     <Icon className="w-6 h-6 mb-1" />
-                    <span className="text-xs font-bold font-mono tracking-wide">{prop}</span>
+                    <span className="text-xs font-bold font-mono tracking-wide">{label}</span>
                   </button>
                 )
               })}
             </div>
             {wrongProperty && (
                <div className="text-xs text-pink-400 flex items-center gap-1.5 mt-2 animate-nudge-in">
-                 <AlertTriangle className="w-3.5 h-3.5" /> Incorrect property. What are we trying to measure here?
+                 <AlertTriangle className="w-3.5 h-3.5" /> {tc("incorrectProperty")}
                </div>
             )}
           </div>
 
           {/* Unit Selection (Only shows if they pick the correct property) */}
           <div className={`space-y-2 transition-all duration-300 ${selectedProperty === config.targetProperty ? 'opacity-100 translate-y-0' : 'opacity-30 pointer-events-none translate-y-2'}`}>
-             <div className="text-xs font-mono text-text-dim uppercase tracking-wider">2. Select Unit Scale</div>
+             <div className="text-xs font-mono text-text-dim uppercase tracking-wider">{tc("selectUnit")}</div>
              <div className="flex flex-wrap gap-2">
                {config.availableUnits.map(unit => {
                  const active = selectedUnit === unit;
@@ -1354,7 +1364,7 @@ function CargoScannerLab({
              </div>
               {wrongUnit && (
                <div className="text-xs text-pink-400 flex items-center gap-1.5 mt-2 animate-nudge-in">
-                 <AlertTriangle className="w-3.5 h-3.5" /> Right property, but wrong scale! Is that unit too big or too small?
+                 <AlertTriangle className="w-3.5 h-3.5" /> {tc("wrongUnit")}
                </div>
             )}
           </div>
@@ -1371,7 +1381,7 @@ function CargoScannerLab({
               </div>
 
               <h3 className="font-display font-black text-2xl sm:text-3xl md:text-4xl text-emerald-300 tracking-wider uppercase">
-                {slide.feedback.correct.title || "Scan Complete!"}
+                {slide.feedback.correct.title || tc("scanComplete")}
               </h3>
 
               <div className="space-y-2 mt-1">
@@ -1388,7 +1398,7 @@ function CargoScannerLab({
               </div>
 
               <p className="text-[11px] font-mono text-emerald-400/80 uppercase tracking-widest mt-3">
-                ↓ Press Continue to keep going ↓
+                {t("pressContinue")}
               </p>
             </div>
           </div>
@@ -1403,7 +1413,7 @@ function CargoScannerLab({
             className="w-full flex items-center justify-between text-xs text-amber-400/90 hover:text-amber-300 bg-amber-950/20 hover:bg-amber-950/40 border border-amber-500/30 p-2 rounded-lg transition-colors"
           >
             <span className="flex items-center gap-1.5 font-mono">
-              <HelpCircle className="w-3.5 h-3.5" /> NEED A HINT?
+              <HelpCircle className="w-3.5 h-3.5" /> {t("needHint")}
             </span>
             <span>{showHint ? "▲" : "▼"}</span>
           </button>

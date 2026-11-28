@@ -31,7 +31,7 @@ export function blankMission(idHint?: string): Mission {
   const id = idHint || `mission-${Date.now().toString(36)}`;
   return {
     id,
-    campaignId: "policy-debate",
+    campaignId: "foundations-of-fractions",
     sectorId: "core",
     number: 1,
     title: "Untitled Mission",

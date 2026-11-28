@@ -1,8 +1,13 @@
 // /resources/study-aids — Slide Decks & Graphic Organizers
 //
-// One page, nine lessons. Pick a lesson on the left; the right pane shows the
-// slide deck inline (PDF viewer) plus a download button for that lesson's
-// graphic organizer. Lessons without files yet render "Coming soon" states.
+// Pick a lesson on the left; the right pane shows the slide deck inline
+// (PDF viewer) plus a download button for that lesson's graphic organizer.
+// Lessons without files yet render "Coming soon" states.
+//
+// PD101-cleanup note (2026-11-28): LESSONS is currently empty — the 8
+// lessons that used to live in lessons.ts were all policy-debate curriculum
+// inherited from the PD101 fork, not Math Missions content. See the
+// EmptyLessonsPanel below for the zero-lessons render.
 //
 // Content is data-driven from lessons.ts. Files live under
 //   /public/study-aids/decks/lesson-<id>-deck.pdf
@@ -23,13 +28,45 @@ import { LESSONS, type Lesson } from "./lessons";
 export default function StudyAidsPage() {
   // Default to the first lesson that actually has a deck; fall back to first.
   const initialId = useMemo(() => {
+    if (LESSONS.length === 0) return null;
     const withDeck = LESSONS.find((l) => l.deck);
     return (withDeck ?? LESSONS[0]).id;
   }, []);
 
-  const [activeId, setActiveId] = useState<string>(initialId);
+  const [activeId, setActiveId] = useState<string | null>(initialId);
   const active =
-    LESSONS.find((l) => l.id === activeId) ?? LESSONS[0];
+    LESSONS.find((l) => l.id === activeId) ?? LESSONS[0] ?? null;
+
+  if (!active) {
+    return (
+      <div className="relative min-h-screen bg-bg-base text-text-bright">
+        <SpaceBackdrop />
+        <ToolHeader
+          collectionId="student"
+          activeToolId="study-aids"
+          maxWidth="max-w-6xl"
+        />
+        <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 py-8">
+          <div className="mb-6">
+            <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-text-faint">
+              Resources
+            </p>
+            <h1 className="mt-1 font-display text-2xl md:text-3xl font-bold tracking-[0.06em] text-accent-cyan">
+              LESSON SLIDE DECKS &amp; GRAPHIC ORGANIZERS
+            </h1>
+          </div>
+          <div className="rounded-lg border border-dashed border-border-mid bg-bg-panel-solid/20 p-10 text-center">
+            <div className="font-display text-lg font-bold tracking-[0.05em] text-text-bright mb-2">
+              No lessons posted yet
+            </div>
+            <div className="text-sm text-text-dim max-w-md mx-auto">
+              Check back once your teacher posts slide decks and graphic organizers here.
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="relative min-h-screen bg-bg-base text-text-bright">
@@ -68,7 +105,7 @@ export default function StudyAidsPage() {
                 <li key={lesson.id} className="shrink-0">
                   <LessonButton
                     lesson={lesson}
-                    active={lesson.id === activeId}
+                    active={activeId !== null && lesson.id === activeId}
                     onClick={() => {
                       setActiveId(lesson.id);
                       // Session-scoped dedupe: opening the same lesson

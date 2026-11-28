@@ -16,6 +16,7 @@
 // ============================================================================
 
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { SpaceBackdrop } from "@/components/Starfield";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +24,7 @@ export const dynamic = "force-dynamic";
 type SearchParams = Promise<{ error?: string; name?: string }>;
 
 export default async function SignupPage({ searchParams }: { searchParams: SearchParams }) {
+  const t = await getTranslations("auth");
   const { error, name } = await searchParams;
 
   return (
@@ -35,30 +37,28 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
 
           <div className="text-center space-y-3">
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
-              ⟡ MATH MISSIONS SPACE STATION
+              {t("brand")}
             </div>
-            <h1 className="font-display text-3xl font-bold">CREATE ACCOUNT</h1>
+            <h1 className="font-display text-3xl font-bold">{t("createAccountTitle")}</h1>
             <p className="text-text-dim text-sm">
-              Pick your pilot name and a secret 6-digit code.
+              {t("createAccountSubtitle")}
             </p>
           </div>
 
           {/* Load-bearing warning: no PIN recovery. Must stay prominent. */}
           <div className="border border-accent-amber/60 bg-accent-amber/10 rounded-md p-4">
             <div className="font-mono text-[10px] tracking-[0.3em] text-accent-amber mb-2">
-              ⚠️ WRITE THIS DOWN
+              {t("writeDownWarningTitle")}
             </div>
             <p className="text-text-bright text-sm leading-relaxed">
-              If you forget your name <span className="font-bold">or</span> your 6-digit code,
-              your coach <span className="font-bold">cannot</span> get your account back.
-              You&apos;ll have to start over from scratch.
+              {t("writeDownWarningBody")}
             </p>
           </div>
 
           <form action="/auth/student-signup" method="post" className="space-y-4">
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                YOUR NAME
+                {t("yourName")}
               </span>
               <input
                 type="text"
@@ -70,17 +70,17 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
                 spellCheck={false}
                 maxLength={32}
                 defaultValue={name ?? ""}
-                placeholder="e.g. Jacob S"
+                placeholder={t("yourNamePlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint"
               />
               <span className="block font-mono text-[9px] tracking-[0.2em] text-text-faint">
-                Add a last initial if you share a name with someone.
+                {t("yourNameHint")}
               </span>
             </label>
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                PICK A 6-DIGIT CODE
+                {t("pick6Digit")}
               </span>
               <input
                 type="password"
@@ -91,14 +91,14 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
                 minLength={6}
                 maxLength={6}
                 autoComplete="new-password"
-                placeholder="······"
+                placeholder={t("pinDigitsPlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint tracking-[0.5em] text-center"
               />
             </label>
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                TYPE IT AGAIN
+                {t("typeItAgain")}
               </span>
               <input
                 type="password"
@@ -109,7 +109,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
                 minLength={6}
                 maxLength={6}
                 autoComplete="new-password"
-                placeholder="······"
+                placeholder={t("pinDigitsPlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint tracking-[0.5em] text-center"
               />
             </label>
@@ -118,7 +118,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
               type="submit"
               className="w-full px-6 py-3 bg-accent-cyan text-bg-deep font-mono text-xs tracking-[0.3em] font-bold hover:bg-accent-cyan-soft rounded-md"
             >
-              CREATE MY ACCOUNT
+              {t("createMyAccount")}
             </button>
           </form>
 
@@ -134,7 +134,7 @@ export default async function SignupPage({ searchParams }: { searchParams: Searc
             href="/login/pin"
             className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
           >
-            ALREADY HAVE AN ACCOUNT? SIGN IN →
+            {t("alreadyHaveAccount")}
           </Link>
         </div>
       </main>

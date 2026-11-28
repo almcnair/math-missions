@@ -1,0 +1,599 @@
+{
+  "id": "ratios-intro-v1",
+  "campaignId": "math-missions",
+  "sectorId": "ratios",
+  "number": 2,
+  "title": "Razones: Lo Básico",
+  "subtitle": "Razones · Misión 01",
+  "tagline": "Aprende qué es una {{cyan:razón}} — y por qué {{amber:el orden importa}}.",
+  "estimatedMinutes": 12,
+  "difficulty": "core",
+  "rewards": {
+    "credits": 100,
+    "rankXp": 60
+  },
+  "unlocks": [],
+  "prerequisites": [],
+  "protectedTerms": [
+    "razón",
+    "equivalente",
+    "parte-a-parte",
+    "parte-al-todo"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "minCorrectCfu": 4,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "s1-hook",
+      "type": "hook",
+      "tag": "◈ NIVEL 1 · CALENTAMIENTO",
+      "tagTone": "default",
+      "headline": "Estás mezclando ponche de frutas. {{cyan:2 tazas de jugo}} por cada {{amber:1 taza de soda}}. ¿Qué pasa si cambias las cantidades?",
+      "body": [
+        "Sabe mal. Demasiado gaseoso. No tiene suficiente fruta.",
+        "Las *cantidades* importan, pero también la *comparación* entre ellas. `2 a 1` es una bebida totalmente diferente a `1 a 2`.",
+        "El poder especial de hoy: las `razones`. Una razón es cómo escribes esa comparación — para que la receta sepa bien cada vez, ya sea que hagas una taza o veinte."
+      ],
+      "image": {
+        "src": "/mission-images/ratios-intro-v1/1786746326600_cosmic_fuel_ratio.jpg",
+        "alt": "Ilustración geométrica de una jarra de vidrio central llena de combustible naranja brillante junto a un vaso de jugo cian y un vaso de soda rosa, representando los ingredientes de la razón del Combustible Cósmico."
+      }
+    },
+    {
+      "id": "s2-define-ratio",
+      "type": "define",
+      "tag": "◈ NUEVO OBJETO DESBLOQUEADO",
+      "term": "Razón",
+      "pronunciation": "/raˈson/ · sustantivo · matemáticas",
+      "definition": "Una `razón` es una forma de {{cyan:comparar dos o más cantidades}} usando números.",
+      "plainWords": "Te dice cuánto tienes de una cosa comparado con otra.",
+      "analogy": "Piénsalo como una **receta**. Si estás haciendo ponche de frutas, la razón te dice cuántas tazas de jugo mezclar con cuántas tazas de soda — para que sepa bien cada vez.",
+      "image": {
+        "src": "/mission-images/ratios-intro-v1/1786746361766_apple_orange_ratio.jpg",
+        "alt": "Ilustración geométrica de tres manzanas rojas y dos naranjas brillantes sobre una consola holográfica flotante, representando el concepto de una razón de 3 a 2."
+      }
+    },
+    {
+      "id": "s3-concept-three-ways",
+      "type": "concept",
+      "tag": "◈ TRES FORMAS DE ESCRIBIRLA",
+      "headline": "3 manzanas y 2 naranjas — tres formas de decir lo mismo",
+      "intro": "Toda razón se puede escribir de tres formas diferentes. Las tres significan **exactamente lo mismo**: por cada 3 manzanas, hay 2 naranjas.",
+      "cards": [
+        {
+          "id": "way-word",
+          "icon": "①",
+          "name": "CON LA PALABRA \"A\"",
+          "description": "Dilo en voz alta con la palabra `a` entre los dos números.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "3 a 2"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "way-colon",
+          "icon": "②",
+          "name": "CON DOS PUNTOS",
+          "description": "Pon dos puntos (el signo de puntuación de dos puntos) entre los dos números.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "3 : 2"
+          },
+          "accent": "amber"
+        },
+        {
+          "id": "way-fraction",
+          "icon": "③",
+          "name": "COMO FRACCIÓN",
+          "description": "Escríbela como una fracción — el primer número arriba, el segundo número abajo.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "3 / 2"
+          },
+          "accent": "cyan"
+        }
+      ],
+      "image": {
+        "src": "/mission-images/ratios-intro-v1/1786747113448_ratio_notation_panel.jpg",
+        "alt": "Diagrama holográfico de tres paneles mostrando las tres formas de escribir una razón de tres manzanas a dos naranjas: la sección izquierda muestra '3 a 2', la sección del medio muestra '3 : 2', y la sección derecha muestra '3 / 2' en texto blanco limpio debajo de pictogramas correspondientes."
+      }
+    },
+    {
+      "id": "s7-cfu-mcq-notation",
+      "type": "cfu-mcq",
+      "tag": "⚡ VERIFICACIÓN 01 · RECONOCIMIENTO DE NOTACIÓN",
+      "prompt": {
+        "label": "VERIFICACIÓN RÁPIDA",
+        "scenario": "Un frutero tiene 3 manzanas y 2 naranjas. Quieres escribir la razón de manzanas a naranjas.",
+        "question": "¿Cuál de estas **NO** es una forma correcta de escribir esa razón?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "3 a 2"
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "3 : 2"
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "3 / 2"
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "3 y 2"
+        }
+      ],
+      "correctOptionId": "d",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ LO ENCONTRASTE",
+          "body": [
+            "`3 y 2` no es una razón — son solo dos números uno al lado del otro. Las tres formas reales de escribir una razón son `3 a 2`, `3 : 2`, y `3 / 2`."
+          ],
+          "followup": "**Movimiento pro:** la palabra `y` no compara — solo enumera. Las razones siempre usan `a`, dos puntos, o forma de fracción."
+        },
+        "wrongByChoice": {
+          "a": {
+            "title": "✕ ESA EN REALIDAD ES CORRECTA",
+            "body": [
+              "`3 a 2` es una de las tres formas válidas de escribir una razón. Busca la opción que *no sea* una razón."
+            ]
+          },
+          "b": {
+            "title": "✕ ESA EN REALIDAD ES CORRECTA",
+            "body": [
+              "`3 : 2` (con dos puntos) es una notación de razón válida. Busca la opción que *no sea* una razón."
+            ]
+          },
+          "c": {
+            "title": "✕ ESA EN REALIDAD ES CORRECTA",
+            "body": [
+              "`3 / 2` (forma de fracción) es una forma válida de escribir una razón. Busca la opción que *no sea* una razón."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "Las tres formas de escribir una razón son: `3 a 2`, `3 : 2`, y `3 / 2`. Cualquier otro formato no es una razón."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s5-concept-two-types",
+      "type": "concept",
+      "tag": "◈ DOS TIPOS DE RAZONES",
+      "headline": "Parte-a-parte vs. parte-al-todo",
+      "intro": "Las razones pueden comparar dos grupos *entre sí*, o un grupo con el *total*. Las mismas matemáticas, diferente pregunta.",
+      "cards": [
+        {
+          "id": "type-part-to-part",
+          "icon": "◆",
+          "name": "PARTE-A-PARTE",
+          "description": "Compara un grupo con otro grupo.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "3 manzanas a 2 naranjas  →  3 : 2"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "type-part-to-whole",
+          "icon": "◇",
+          "name": "PARTE-AL-TODO",
+          "description": "Compara un grupo con el total de todo.",
+          "example": {
+            "label": "EJEMPLO",
+            "text": "3 manzanas de 5 piezas de fruta  →  3 : 5"
+          },
+          "accent": "amber"
+        }
+      ],
+      "image": {
+        "src": "/mission-images/ratios-intro-v1/1786751721930_part_whole_ratio_panel.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s8-cfu-sort-types",
+      "type": "cfu-sort",
+      "tag": "⚡ VERIFICACIÓN 02 · ¿PARTE-A-PARTE O PARTE-AL-TODO?",
+      "prompt": {
+        "label": "EJERCICIO DE CLASIFICACIÓN",
+        "scenario": "Cada razón de abajo compara dos cosas. Algunas comparan un grupo con otro grupo. Otras comparan un grupo con el total.",
+        "question": "Coloca cada razón en el contenedor correcto."
+      },
+      "bins": [
+        {
+          "id": "part-to-part",
+          "icon": "◆",
+          "label": "PARTE-A-PARTE",
+          "accent": "cyan"
+        },
+        {
+          "id": "part-to-whole",
+          "icon": "◇",
+          "label": "PARTE-AL-TODO",
+          "accent": "amber"
+        }
+      ],
+      "cards": [
+        {
+          "id": "card-apples-oranges",
+          "text": "3 manzanas a 2 naranjas",
+          "correctBinId": "part-to-part"
+        },
+        {
+          "id": "card-apples-total",
+          "text": "3 manzanas de 5 piezas de fruta",
+          "correctBinId": "part-to-whole"
+        },
+        {
+          "id": "card-boys-girls",
+          "text": "12 niños a 14 niñas en la clase",
+          "correctBinId": "part-to-part"
+        },
+        {
+          "id": "card-girls-total",
+          "text": "14 niñas de 26 estudiantes",
+          "correctBinId": "part-to-whole"
+        },
+        {
+          "id": "card-red-blue",
+          "text": "4 canicas rojas a 3 canicas azules",
+          "correctBinId": "part-to-part"
+        },
+        {
+          "id": "card-red-total",
+          "text": "4 canicas rojas de 7 canicas en total",
+          "correctBinId": "part-to-whole"
+        }
+      ],
+      "allowPartialCredit": true,
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ TODO CLASIFICADO",
+          "body": [
+            "Detectaste la diferencia: `parte-a-parte` compara un grupo con otro, `parte-al-todo` compara un grupo con el total de todo."
+          ],
+          "followup": "**Movimiento pro:** busca la frase `de un total de` — usualmente indica `parte-al-todo`. La palabra `a` entre dos grupos usualmente indica `parte-a-parte`."
+        },
+        "wrongDefault": {
+          "title": "✕ UNO O MÁS ESTÁN EN EL CONTENEDOR INCORRECTO",
+          "body": [
+            "Revisa cada tarjeta una por una. Si la razón compara **dos grupos diferentes**, es `parte-a-parte`. Si compara **un grupo con el total de todo**, es `parte-al-todo`."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s4-concept-order",
+      "type": "concept",
+      "tag": "◈ REGLA IMPORTANTE",
+      "headline": "El orden importa — mucho",
+      "intro": "El número que escribes **primero** es de lo que estás hablando primero. Cambia el orden, y escribiste una razón completamente diferente.",
+      "cards": [
+        {
+          "id": "order-apples-first",
+          "icon": "◆",
+          "name": "MANZANAS A NARANJAS",
+          "description": "Si la pregunta pide `manzanas a naranjas`, escribe las manzanas primero: {{cyan:3 : 2}}.",
+          "accent": "cyan"
+        },
+        {
+          "id": "order-oranges-first",
+          "icon": "◇",
+          "name": "NARANJAS A MANZANAS",
+          "description": "Si la pregunta pide `naranjas a manzanas`, escribe las naranjas primero: {{amber:2 : 3}}.",
+          "accent": "amber"
+        },
+        {
+          "id": "order-rule",
+          "icon": "⚠",
+          "name": "LEE LA PREGUNTA CON CUIDADO",
+          "description": "Lo que la pregunta nombre *primero* — ese es el número que va primero en tu razón.",
+          "accent": "cyan"
+        }
+      ],
+      "image": {
+        "src": "/mission-images/ratios-intro-v1/1786751132942_fruit_punch_ratio_comparison.jpg",
+        "alt": ""
+      }
+    },
+    {
+      "id": "s6-strategy-equivalent",
+      "type": "strategy",
+      "tag": "◈ ESCALAR HACIA ARRIBA Y ABAJO",
+      "headline": "Razones equivalentes — misma receta, diferente tamaño de lote",
+      "intro": "Igual que las fracciones, las razones se pueden escalar hacia arriba o hacia abajo. Mientras {{cyan:multipliques o dividas ambos números por el mismo valor}}, la relación se mantiene igual. Mismo sabor, lote más grande.",
+      "rows": [
+        {
+          "name": "Paso 1 — Empieza con tu razón",
+          "description": "Escribe la razón que ya tienes. Ejemplo: `2 : 1` para un lote de ponche de frutas (2 tazas de jugo, 1 taza de soda)."
+        },
+        {
+          "name": "Paso 2 — Elige un número para escalar",
+          "description": "Decide qué tan más grande o pequeño quieres que sea el lote. ¿Duplicar? Elige 2. ¿Triplicar? Elige 3. ¿Reducir a la mitad? Elige 2, pero vas a dividir en vez de multiplicar."
+        },
+        {
+          "name": "Paso 3 — Haz lo mismo a *ambos* números",
+          "description": "Multiplica *ambos* lados por el mismo número (o divide *ambos* lados por el mismo número). Ambos, siempre. Nunca solo uno.",
+          "counter": {
+            "label": "TRAMPA COMÚN",
+            "text": "NO cambies solo un número. Si duplicas el jugo pero no la soda, obtienes una receta diferente — no una razón equivalente."
+          }
+        },
+        {
+          "name": "Paso 4 — Revisa el sabor",
+          "description": "La relación se mantuvo equilibrada. `2 : 1` duplicado se convierte en `4 : 2`. Triplicado: `6 : 3`. Los tres son `equivalentes` — misma bebida, diferente tamaño de lote."
+        }
+      ]
+    },
+    {
+      "id": "s9-cfu-match-equivalent",
+      "type": "cfu-match",
+      "tag": "⚡ VERIFICACIÓN 03 · RAZONES EQUIVALENTES",
+      "prompt": {
+        "label": "EMPARÉJALAS",
+        "scenario": "Cada razón de la izquierda tiene una versión equivalente a la derecha — escalada multiplicando ambos números por el mismo valor.",
+        "question": "Empareja cada razón original con su equivalente."
+      },
+      "leftColumn": {
+        "label": "ORIGINAL",
+        "items": [
+          {
+            "id": "orig-1",
+            "text": "2 : 1",
+            "pairId": "pair-1"
+          },
+          {
+            "id": "orig-2",
+            "text": "3 : 4",
+            "pairId": "pair-2"
+          },
+          {
+            "id": "orig-3",
+            "text": "5 : 2",
+            "pairId": "pair-3"
+          },
+          {
+            "id": "orig-4",
+            "text": "1 : 3",
+            "pairId": "pair-4"
+          }
+        ]
+      },
+      "rightColumn": {
+        "label": "ESCALADA",
+        "items": [
+          {
+            "id": "scaled-1",
+            "text": "6 : 3",
+            "pairId": "pair-1"
+          },
+          {
+            "id": "scaled-2",
+            "text": "9 : 12",
+            "pairId": "pair-2"
+          },
+          {
+            "id": "scaled-3",
+            "text": "10 : 4",
+            "pairId": "pair-3"
+          },
+          {
+            "id": "scaled-4",
+            "text": "4 : 12",
+            "pairId": "pair-4"
+          }
+        ]
+      },
+      "scoring": {
+        "creditsOnCorrect": 20,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ TODOS EMPAREJADOS",
+          "body": [
+            "Cada par se escaló por el mismo factor en ambos lados. `2:1` × 3 = `6:3`. `3:4` × 3 = `9:12`. `5:2` × 2 = `10:4`. `1:3` × 4 = `4:12`. Misma receta, lote más grande."
+          ],
+          "followup": "**Movimiento pro:** para revisar si dos razones son equivalentes, pregúntate *¿por qué número multipliqué ambos lados?* Si es el mismo número, son equivalentes."
+        },
+        "wrongDefault": {
+          "title": "✕ UNO O MÁS PARES ESTÁN MAL",
+          "body": [
+            "Para cada par, revisa: ¿se multiplicó el *mismo número* en ambos lados? Si el lado izquierdo se multiplicó por 3, el lado derecho también tiene que multiplicarse por 3. Ambos lados. Siempre el mismo número."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s10-cfu-fill-scale",
+      "type": "cfu-fill",
+      "tag": "⚡ VERIFICACIÓN 04 · ESCALA LA RECETA",
+      "prompt": {
+        "label": "EJERCICIO DE LOTE",
+        "scenario": "Tu receta de ponche de frutas usa `2 tazas de jugo por 1 taza de soda` (un solo lote). Necesitas hacer un lote **triple**. Llena las cantidades.",
+        "question": "Llena los números que faltan para que la razón se mantenga equivalente."
+      },
+      "template": "Lote sencillo:  2 : 1     →     Lote triple:  {{1}} : {{2}}",
+      "blanks": [
+        {
+          "index": 1,
+          "acceptedAnswers": [
+            "6"
+          ],
+          "hint": "Estás triplicando la receta. Multiplica la cantidad de jugo (2) por 3."
+        },
+        {
+          "index": 2,
+          "acceptedAnswers": [
+            "3"
+          ],
+          "hint": "Estás triplicando la receta. Multiplica la cantidad de soda (1) por 3."
+        }
+      ],
+      "caseSensitive": false,
+      "scoring": {
+        "creditsOnCorrect": 25,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": false,
+        "maxAttempts": 2,
+        "mode": "partial"
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ LOTE TRIPLE LISTO",
+          "body": [
+            "`2 : 1` triplicado es `6 : 3`. Seis tazas de jugo, tres tazas de soda. Mismo sabor que el lote sencillo — solo tres veces más cantidad."
+          ],
+          "followup": "**Movimiento pro:** cada vez que escales una razón, haz lo mismo a ambos lados. Triplica uno, triplica el otro. Siempre."
+        },
+        "wrongDefault": {
+          "title": "✕ REVISA AMBOS LADOS",
+          "body": [
+            "Triplicar significa multiplicar por 3. `2 × 3 = 6` para el jugo. `1 × 3 = 3` para la soda. Entonces `2 : 1` triplicado es `6 : 3`."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s11-cfu-mcq-why",
+      "type": "cfu-mcq",
+      "tag": "⚡ VERIFICACIÓN 05 · POR QUÉ FUNCIONA",
+      "prompt": {
+        "label": "VERIFICACIÓN DE CONCEPTO",
+        "scenario": "Tu amigo dice: \"No entiendo por qué `2:1` y `6:3` son lo mismo. ¡Los números son totalmente diferentes!\"",
+        "question": "¿Cuál explicación es la mejor respuesta?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "letter": "A",
+          "text": "Son la misma razón porque multiplicamos ambos lados por 3. Las cantidades se hicieron más grandes, pero la *comparación* entre ellas se mantuvo igual."
+        },
+        {
+          "id": "b",
+          "letter": "B",
+          "text": "Son iguales porque tanto 6 como 3 son más grandes que 2 y 1."
+        },
+        {
+          "id": "c",
+          "letter": "C",
+          "text": "Son iguales porque a las razones realmente no les importan los números."
+        },
+        {
+          "id": "d",
+          "letter": "D",
+          "text": "En realidad no son iguales — `6:3` es solo un lote triple, así que es una receta diferente."
+        }
+      ],
+      "correctOptionId": "a",
+      "scoring": {
+        "creditsOnCorrect": 15,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true,
+        "maxAttempts": 1
+      },
+      "feedback": {
+        "correct": {
+          "title": "✓ ASEGURADO",
+          "body": [
+            "Esa es la respuesta real. Una razón no se trata de las cantidades — se trata de la *comparación*. `2:1` y `6:3` ambas significan \"el doble de jugo que de soda\". El lote se hizo más grande, pero la receta no cambió."
+          ],
+          "followup": "**Movimiento pro:** cada vez que alguien diga que dos razones son equivalentes, pregunta: *¿por qué número multiplicaron (o dividieron) ambos lados?* Si es el mismo número, la comparación no cambió."
+        },
+        "wrongByChoice": {
+          "b": {
+            "title": "✕ NO ES LA RAZÓN REAL",
+            "body": [
+              "\"Más grande\" no es el punto. `2:1` y `6:3` son equivalentes porque ambos lados se multiplicaron por el mismo número (3). Si solo un lado se hiciera más grande, no serían equivalentes."
+            ]
+          },
+          "c": {
+            "title": "✕ A LAS RAZONES SÍ LES IMPORTAN LOS NÚMEROS",
+            "body": [
+              "A las razones les importan mucho los números — específicamente, la *comparación* entre ellos. `2:1` y `6:3` son equivalentes porque la comparación (\"el doble\") es la misma en ambas."
+            ]
+          },
+          "d": {
+            "title": "✕ EN REALIDAD, SÍ SON IGUALES",
+            "body": [
+              "Un lote triple tiene más ponche, pero la *receta* es idéntica. Dos tazas de jugo por cada taza de soda. `2:1` y `6:3` describen exactamente la misma relación — solo a diferente escala."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "✕ RECALIBRA",
+          "body": [
+            "Dos razones son equivalentes cuando ambos lados se han multiplicado (o dividido) por el mismo número. Las cantidades cambian, pero la comparación — la receta — se mantiene igual."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s-complete",
+      "type": "complete",
+      "headline": "MISIÓN COMPLETA",
+      "subtext": "Ya dominas las razones. Comparación, notación, orden, tipos, y escalamiento — todo desbloqueado.",
+      "rewards": [
+        {
+          "icon": "◇",
+          "label": "CRÉDITOS GANADOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "⬢",
+          "label": "RANGO XP",
+          "dynamicValue": "rank-delta"
+        },
+        {
+          "icon": "✓",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        },
+        {
+          "icon": "🔓",
+          "label": "DESBLOQUEADO",
+          "dynamicValue": "unlocked-next"
+        }
+      ],
+      "primaryCta": {
+        "label": "Volver al Puente",
+        "action": "return-bridge"
+      },
+      "secondaryCta": {
+        "label": "Siguiente Misión",
+        "action": "next-mission"
+      }
+    }
+  ]
+}

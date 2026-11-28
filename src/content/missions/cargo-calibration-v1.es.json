@@ -1,0 +1,401 @@
+{
+  "id": "cargo-calibration-v1",
+  "campaignId": "measurements-and-data",
+  "sectorId": "measurement-units",
+  "number": 4,
+  "title": "Calibración de la Bahía de Carga",
+  "subtitle": "Longitud, Volumen, Peso y Masa",
+  "tagline": "Los sensores del robot de inventario están fallando. Recalibra el escáner antes de que la bahía de carga se desborde.",
+  "estimatedMinutes": 12,
+  "difficulty": "intro",
+  "rewards": {
+    "credits": 280,
+    "rankXp": 50
+  },
+  "unlocks": [],
+  "prerequisites": [],
+  "protectedTerms": [
+    "longitud",
+    "volumen",
+    "peso",
+    "masa",
+    "metro",
+    "pie",
+    "litro",
+    "galón",
+    "libra",
+    "kilogramo"
+  ],
+  "passingCriteria": {
+    "requireAllCfu": true,
+    "shieldsAtZero": "allow-continue"
+  },
+  "slides": [
+    {
+      "id": "cargo-s1-hook",
+      "type": "hook",
+      "tag": "⟡ INFORME DE MISIÓN",
+      "tagTone": "amber",
+      "headline": "Advertencia: Falla de Sensor",
+      "body": [
+        "Una nave de carga pesada acaba de atracar, pero nuestro robot de inventario está completamente descontrolado. ¡Está tratando de medir el volumen de una llave inglesa y la longitud de nuestra agua refrigerante!",
+        "El Math Cadet necesita tomar control manual del Escáner de Carga y recalibrar cada sensor — longitud, volumen, peso y masa — antes de que toda la bahía quede fuera de servicio."
+      ],
+      "image": {
+        "src": "/mission-images/cargo-calibration-v1/sensor-glitch.png",
+        "alt": "Un robot de inventario está parado junto a cajas de carga, su pantalla de sensor fallando con símbolos de error mientras una luz de advertencia ámbar parpadea arriba.",
+        "aspectRatio": 1.7777777777777777
+      }
+    },
+    {
+      "id": "cargo-s2-concept",
+      "type": "concept",
+      "tag": "⟡ LAS CUATRO GRANDES",
+      "headline": "Cuatro propiedades. Cuatro escáneres.",
+      "intro": "Antes de calibrar, necesitas saber qué propiedad revisar — y qué sistema de unidades va con ella. Usa el **Organizador Gráfico de Medidas** como tu referencia.",
+      "cards": [
+        {
+          "id": "prop-length",
+          "icon": "Ruler",
+          "name": "Longitud",
+          "description": "Qué tan largo, ancho, o lejos está algo.",
+          "example": {
+            "label": "UNIDADES BASE",
+            "text": "Metros (métrico) · Pies (usual)"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "prop-volume",
+          "icon": "Beaker",
+          "name": "Volumen",
+          "description": "Cuánto espacio llena un líquido.",
+          "example": {
+            "label": "UNIDADES BASE",
+            "text": "Litros (métrico) · Galones (usual)"
+          },
+          "accent": "cyan"
+        },
+        {
+          "id": "prop-weight",
+          "icon": "Scale",
+          "name": "Peso",
+          "description": "Qué tan pesado se siente algo en la Tierra. **Sistema usual.**",
+          "example": {
+            "label": "UNIDAD BASE",
+            "text": "Libra (lb)"
+          },
+          "accent": "amber"
+        },
+        {
+          "id": "prop-mass",
+          "icon": "Weight",
+          "name": "Masa",
+          "description": "Cuánta materia hay dentro de un objeto. **Sistema métrico.**",
+          "example": {
+            "label": "UNIDAD BASE",
+            "text": "Kilogramo (kg)"
+          },
+          "accent": "amber"
+        }
+      ],
+      "image": {
+        "src": "/mission-images/cargo-calibration-v1/four-properties.png",
+        "alt": "Cuatro paneles de sensor holográficos en fila mostrando íconos para longitud (regla), volumen (vaso de laboratorio), peso (balanza), y masa (báscula digital).",
+        "aspectRatio": 1.7777777777777777
+      }
+    },
+    {
+      "id": "cargo-s3-length-sim",
+      "type": "cfu-simulation",
+      "tag": "⟡ CALIBRACIÓN 1",
+      "prompt": {
+        "question": "Calibra el escáner para este objeto."
+      },
+      "scoring": {
+        "creditsOnCorrect": 50,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "¡Bloqueo Confirmado!",
+          "body": [
+            "Usamos **Metros** (métrico) o **Pies** (usual) para medir longitud. Referencia: 1 Pie = 12 Pulgadas, 1 Metro = 100 cm."
+          ]
+        },
+        "wrongDefault": {
+          "title": "Error de Sensor",
+          "body": [
+            "¡Inténtalo de nuevo!"
+          ]
+        }
+      },
+      "config": {
+        "variant": "cargo-scanner",
+        "objectName": "Puerta de la Bahía de Carga",
+        "targetProperty": "Length",
+        "targetUnit": "Metros",
+        "availableUnits": [
+          "Milímetros",
+          "Metros",
+          "Kilómetros"
+        ],
+        "instruction": "Selecciona qué propiedad medir, luego fija la escala de unidad correcta.",
+        "hint": "Una puerta de carga es bastante alta. No querrías medirla en milímetros diminutos, pero un kilómetro es demasiado grande.",
+        "objectImage": "/mission-images/cargo-calibration-v1/cargo-door.png"
+      }
+    },
+    {
+      "id": "cargo-s4-weight-sim",
+      "type": "cfu-simulation",
+      "tag": "⟡ CALIBRACIÓN 2",
+      "prompt": {
+        "question": "Pesa los suministros entrantes."
+      },
+      "scoring": {
+        "creditsOnCorrect": 50,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "¡Peso Confirmado!",
+          "body": [
+            "El peso es una medida del **sistema usual**. Onzas para objetos pequeños (una rebanada de pan ≈ 1 oz), **Libras** para objetos de peso medio, Toneladas para vehículos o contenedores de envío. Referencia: 1 Libra = 16 Onzas, 1 Tonelada = 2,000 Libras."
+          ]
+        },
+        "wrongDefault": {
+          "title": "Error de Sensor",
+          "body": [
+            "¡Inténtalo de nuevo!"
+          ]
+        }
+      },
+      "config": {
+        "variant": "cargo-scanner",
+        "objectName": "Caja de Suministros",
+        "targetProperty": "Weight",
+        "targetUnit": "Libras",
+        "availableUnits": [
+          "Onzas",
+          "Libras",
+          "Toneladas"
+        ],
+        "instruction": "Fija la propiedad y la unidad correcta para pesar esta caja.",
+        "hint": "Una caja de suministros es pesada, pero no tan pesada como un vehículo. 1 Tonelada = 2,000 libras — mucho más que una caja.",
+        "objectImage": "/mission-images/cargo-calibration-v1/supply-crate.png"
+      }
+    },
+    {
+      "id": "cargo-s5-mass-sim",
+      "type": "cfu-simulation",
+      "tag": "⟡ CALIBRACIÓN 3",
+      "prompt": {
+        "question": "Escanea la maquinaria pesada."
+      },
+      "scoring": {
+        "creditsOnCorrect": 50,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "¡Masa Registrada!",
+          "body": [
+            "La masa es una medida **métrica** — **Kilogramos** para objetos pesados, Gramos para un clip, Miligramos para dosis de medicina. 1 kg = 1,000 g. (Recuerda: el Peso usa libras — la Masa usa kilogramos.)"
+          ]
+        },
+        "wrongDefault": {
+          "title": "Error de Sensor",
+          "body": [
+            "¡Inténtalo de nuevo!"
+          ]
+        }
+      },
+      "config": {
+        "variant": "cargo-scanner",
+        "objectName": "Motor Antigravedad",
+        "targetProperty": "Mass",
+        "targetUnit": "Kilogramos",
+        "availableUnits": [
+          "Miligramos",
+          "Gramos",
+          "Kilogramos"
+        ],
+        "instruction": "Fija la propiedad y la unidad correcta para medir algo pesado.",
+        "hint": "Un motor es muy pesado. Necesitas la unidad de masa más grande de esta lista.",
+        "objectImage": "/mission-images/cargo-calibration-v1/anti-gravity-engine.png"
+      }
+    },
+    {
+      "id": "cargo-s6-volume-sim",
+      "type": "cfu-simulation",
+      "tag": "⟡ CALIBRACIÓN 4",
+      "prompt": {
+        "question": "Escanea el suministro líquido."
+      },
+      "scoring": {
+        "creditsOnCorrect": 50,
+        "shieldOnWrong": false,
+        "breaksStreakOnWrong": false
+      },
+      "feedback": {
+        "correct": {
+          "title": "¡Volumen Fijado!",
+          "body": [
+            "**Litros** (métrico) y **Galones** (usual) ambos miden volumen. 1 Litro = 10 Decilitros; 1 Galón = 4 Cuartos. Los mililitros son demasiado pequeños para un tanque — esos los usarías para una cucharada de medicina."
+          ]
+        },
+        "wrongDefault": {
+          "title": "Error de Sensor",
+          "body": [
+            "¡Inténtalo de nuevo!"
+          ]
+        }
+      },
+      "config": {
+        "variant": "cargo-scanner",
+        "objectName": "Tanque de Refrigerante",
+        "targetProperty": "Volume",
+        "targetUnit": "Litros",
+        "availableUnits": [
+          "Mililitros",
+          "Litros",
+          "Galones"
+        ],
+        "instruction": "Fija la propiedad y la unidad correcta para medir un tanque grande de líquido.",
+        "hint": "Un tanque contiene mucho líquido. Piensa en una botella grande de soda — más grande que un mililitro, más pequeña que una jarra del tamaño de un galón.",
+        "objectImage": "/mission-images/cargo-calibration-v1/coolant-tank.png"
+      }
+    },
+    {
+      "id": "cargo-s7-traps",
+      "type": "strategy",
+      "tag": "⟡ TRAMPAS MATEMÁTICAS",
+      "headline": "La Verificación de Razonabilidad",
+      "intro": "Incluso cuando el robot elige la unidad correcta, el número podría estar totalmente equivocado. Siempre pregúntate: **¿Esto tiene sentido?**",
+      "rows": [
+        {
+          "name": "La Trampa de \"Demasiado Grande\"",
+          "description": "Registrar una taza de café conteniendo 5 Litros. (¡Una botella de soda de 2 Litros es enorme — una taza de café es mucho más pequeña!).",
+          "counter": {
+            "label": "VERIFICA",
+            "text": "¿El número es demasiado grande para la vida real?"
+          }
+        },
+        {
+          "name": "La Trampa de \"Demasiado Pequeño\"",
+          "description": "Registrar la **masa** de un traje espacial como 5 gramos. (¡Una moneda tiene una masa de unos 5 gramos!).",
+          "counter": {
+            "label": "VERIFICA",
+            "text": "¿El número es demasiado pequeño para la vida real?"
+          }
+        }
+      ],
+      "image": {
+        "src": "/mission-images/cargo-calibration-v1/reasonableness-check.png",
+        "alt": "Dos pantallas de escáner lado a lado — una mostrando una taza de café con una lectura de volumen absurdamente enorme, la otra mostrando un traje espacial con una lectura de masa absurdamente diminuta — ambas marcadas con símbolos de advertencia.",
+        "aspectRatio": 1.7777777777777777
+      }
+    },
+    {
+      "id": "cargo-s8-final-check",
+      "type": "cfu-mcq",
+      "tag": "⟡ REVISIÓN FINAL",
+      "prompt": {
+        "scenario": "**📋 MANIFIESTO DE CARGA — REVISIÓN PENDIENTE**\n\nEl robot de inventario acaba de enviar este manifiesto. Una de estas entradas está definitivamente ROTA. Haz una Verificación de Razonabilidad y marca el error.",
+        "question": "¿Cuál entrada está rota?"
+      },
+      "options": [
+        {
+          "id": "opt-a",
+          "letter": "A",
+          "text": "📏  Longitud de la llave: 15 centímetros"
+        },
+        {
+          "id": "opt-b",
+          "letter": "B",
+          "text": "🏋️  Masa del astronauta: 80 kilogramos"
+        },
+        {
+          "id": "opt-c",
+          "letter": "C",
+          "text": "💧  Volumen de la botella de agua: 400 litros"
+        },
+        {
+          "id": "opt-d",
+          "letter": "D",
+          "text": "⚖️  Peso del contenedor de envío: 2 onzas"
+        }
+      ],
+      "correctOptionId": "opt-c",
+      "scoring": {
+        "creditsOnCorrect": 100,
+        "shieldOnWrong": true,
+        "breaksStreakOnWrong": true
+      },
+      "feedback": {
+        "correct": {
+          "title": "¡Registro Eliminado!",
+          "body": [
+            "¡Exacto! Una sola botella de agua no contiene 400 litros (eso es como una alberca pequeña). El robot se equivocó."
+          ]
+        },
+        "wrongByChoice": {
+          "opt-a": {
+            "title": "¡Ese está bien!",
+            "body": [
+              "Una llave inglesa mide unos 15 centímetros (un poco más corta que una regla estándar). Prueba revisando los otros registros."
+            ]
+          },
+          "opt-b": {
+            "title": "¡Ese está bien!",
+            "body": [
+              "Un astronauta adulto con una masa de 80 kilogramos tiene mucho sentido. Revisa los otros registros."
+            ]
+          },
+          "opt-d": {
+            "title": "Cerca — pero no es el roto.",
+            "body": [
+              "Un contenedor de envío a 2 onzas SÍ está mal (¡pesan toneladas!), pero hay un registro aún MÁS obviamente roto. Sigue buscando."
+            ]
+          }
+        },
+        "wrongDefault": {
+          "title": "Trampa Matemática",
+          "body": [
+            "Piensa en qué tan grandes son estos objetos en la vida real."
+          ]
+        }
+      }
+    },
+    {
+      "id": "cargo-s9-complete",
+      "type": "complete",
+      "headline": "Misión Completa",
+      "subtext": "Longitud, volumen, peso y masa — todos los escáneres están en verde. La bahía de carga está completamente abastecida. Mantén a la mano el Organizador Gráfico de Medidas para tu siguiente calibración.",
+      "rewards": [
+        {
+          "icon": "coins",
+          "label": "CRÉDITOS",
+          "dynamicValue": "credits"
+        },
+        {
+          "icon": "target",
+          "label": "PRECISIÓN",
+          "dynamicValue": "accuracy"
+        }
+      ],
+      "primaryCta": {
+        "label": "VOLVER AL PUENTE",
+        "action": "return-bridge"
+      },
+      "image": {
+        "src": "/mission-images/cargo-calibration-v1/bay-complete.png",
+        "alt": "Una bahía de carga completamente abastecida con filas ordenadas de cajas etiquetadas, iluminación cian tranquila, y el robot de inventario parado con confianza con una marca de verificación estable en su pantalla.",
+        "aspectRatio": 1.7777777777777777
+      }
+    }
+  ]
+}

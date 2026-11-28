@@ -1,6 +1,6 @@
 // /camp — Mission Control
 //
-// Daily dashboard for debate camp students. Shows today's schedule, a
+// Daily dashboard for Math Missions camp students. Shows today's schedule, a
 // "Right Now" callout that highlights the current block based on system
 // time, "Up Next," announcements, and the full day's schedule.
 //
@@ -15,10 +15,16 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { trackEventOnce } from "@/lib/analytics";
 import { SpaceBackdrop } from "@/components/Starfield";
 import { StudentNav } from "@/components/StudentNav";
 import scheduleData from "@/content/camp/schedule.json";
+
+// NOTE (PD101-cleanup, 2026-11-28): schedule.json previously held a real
+// CDSI 2026 debate-camp schedule inherited from the PD101 fork — not real
+// Math Missions content. Emptied (days: []). The empty-schedule states
+// below (NoCampToday) already handle this gracefully.
 
 type Block = {
   start: string;
@@ -128,6 +134,7 @@ function Header() {
 }
 
 function RightNowCard({ block }: { block: Block }) {
+  const t = useTranslations("camp");
   return (
     <section
       aria-labelledby="right-now-heading"
@@ -137,7 +144,7 @@ function RightNowCard({ block }: { block: Block }) {
         id="right-now-heading"
         className="font-mono text-[11px] tracking-[0.35em] text-accent-magenta mb-2"
       >
-        ▶ RIGHT NOW
+        {t("rightNow")}
       </div>
       <h2 className="font-display text-2xl md:text-3xl font-bold text-text-bright mb-1">
         {block.title}
@@ -156,6 +163,7 @@ function RightNowCard({ block }: { block: Block }) {
 }
 
 function UpNextCard({ block }: { block: Block }) {
+  const t = useTranslations("camp");
   return (
     <section
       aria-labelledby="up-next-heading"
@@ -165,7 +173,7 @@ function UpNextCard({ block }: { block: Block }) {
         id="up-next-heading"
         className="font-mono text-[10px] tracking-[0.35em] text-accent-cyan mb-1.5"
       >
-        UP NEXT
+        {t("upNext")}
       </div>
       <div className="font-display text-lg font-bold text-text-bright">
         {block.title}
@@ -179,26 +187,28 @@ function UpNextCard({ block }: { block: Block }) {
 }
 
 function DoneForTodayCard() {
+  const t = useTranslations("camp");
   return (
     <section className="border border-accent-cyan/40 bg-bg-panel-solid/50 rounded-lg px-5 py-5 sm:px-6 text-center">
       <div className="font-mono text-[10px] tracking-[0.35em] text-accent-cyan mb-2">
-        ▲ DONE FOR TODAY
+        {t("doneForToday")}
       </div>
       <div className="text-text-bright break-words">
-        No more sessions today. See you tomorrow!
+        {t("doneMessage")}
       </div>
     </section>
   );
 }
 
 function BeforeCampCard({ firstBlock }: { firstBlock: Block }) {
+  const t = useTranslations("camp");
   return (
     <section className="border border-accent-cyan/40 bg-bg-panel-solid/50 rounded-md px-6 py-5">
       <div className="font-mono text-[10px] tracking-[0.35em] text-accent-cyan mb-2">
-        ● STARTING SOON
+        {t("startingSoon")}
       </div>
       <div className="font-display text-xl font-bold text-text-bright mb-1">
-        First up: {firstBlock.title}
+        {t("firstUp", { title: firstBlock.title })}
       </div>
       <div className="font-mono text-sm text-text-dim">
         {formatTime(firstBlock.start)}
@@ -209,6 +219,7 @@ function BeforeCampCard({ firstBlock }: { firstBlock: Block }) {
 }
 
 function Announcements({ items }: { items: Announcement[] }) {
+  const t = useTranslations("camp");
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="announcements-heading">
@@ -216,7 +227,7 @@ function Announcements({ items }: { items: Announcement[] }) {
         id="announcements-heading"
         className="font-mono text-[11px] tracking-[0.35em] text-accent-cyan mb-3"
       >
-        📢 ANNOUNCEMENTS
+        {t("announcements")}
       </h3>
       <ul className="space-y-2">
         {items.map((a, i) => (
@@ -239,13 +250,14 @@ function FullSchedule({
   blocks: Block[];
   currentIndex: number;
 }) {
+  const t = useTranslations("camp");
   return (
     <section aria-labelledby="full-schedule-heading">
       <h3
         id="full-schedule-heading"
         className="font-mono text-[11px] tracking-[0.35em] text-accent-cyan mb-3"
       >
-        📅 FULL SCHEDULE
+        {t("fullSchedule")}
       </h3>
       <ol className="space-y-1">
         {blocks.map((b, i) => {
@@ -286,7 +298,7 @@ function FullSchedule({
               </span>
               {isCurrent ? (
                 <span className="font-mono text-[10px] tracking-[0.3em] text-accent-magenta shrink-0 basis-full sm:basis-auto">
-                  ← NOW
+                  {t("now")}
                 </span>
               ) : null}
             </li>
@@ -322,18 +334,19 @@ function NoCampToday({
   upcoming: Day | null;
   todayIso: string;
 }) {
+  const t = useTranslations("camp");
   if (!upcoming) {
     return (
       <div className="mx-auto max-w-4xl px-6 py-16">
         <div className="border border-border-mid rounded-lg px-8 py-10 text-center">
           <div className="font-mono text-[11px] tracking-[0.35em] text-accent-cyan mb-3">
-            ● NO CAMP TODAY
+            {t("noCampToday")}
           </div>
           <div className="font-display text-2xl font-bold text-text-bright mb-2">
-            Enjoy your day off!
+            {t("enjoyDayOff")}
           </div>
           <div className="text-text-dim">
-            Camp has wrapped. Thanks for a great two weeks!
+            {t("campWrapped")}
           </div>
         </div>
       </div>
@@ -343,17 +356,17 @@ function NoCampToday({
   const days = daysBetween(todayIso, upcoming.date);
   const countdownLabel =
     days === 0
-      ? "TODAY"
+      ? t("countdownToday")
       : days === 1
-        ? "TOMORROW"
-        : `IN ${days} DAYS`;
+        ? t("countdownTomorrow")
+        : t("countdownInDays", { days });
 
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8 space-y-8">
       {/* Countdown hero */}
       <section className="border-2 border-accent-cyan bg-accent-cyan/5 rounded-lg px-6 py-6 shadow-[0_0_20px_rgba(34,211,238,0.15)] text-center">
         <div className="font-mono text-[11px] tracking-[0.35em] text-accent-cyan mb-2">
-          ● CAMP STARTS {countdownLabel}
+          {t("campStarts", { countdown: countdownLabel })}
         </div>
         <h1 className="font-display text-3xl md:text-4xl font-bold text-text-bright mb-1">
           {upcoming.label}
@@ -372,7 +385,7 @@ function NoCampToday({
           id="preview-heading"
           className="font-mono text-[11px] tracking-[0.35em] text-accent-cyan mb-3"
         >
-          📅 FIRST DAY — SCHEDULE PREVIEW
+          {t("firstDayPreview")}
         </h3>
         <ol className="space-y-1">
           {upcoming.blocks.map((b, i) => (
@@ -412,13 +425,14 @@ export default function CampPage() {
 }
 
 function CampLoading() {
+  const t = useTranslations("camp");
   return (
     <main className="relative min-h-screen bg-bg-deep text-text-bright overflow-x-hidden">
       <SpaceBackdrop />
       <div className="relative z-10">
         <Header />
         <div className="mx-auto max-w-4xl px-6 py-16 text-text-dim text-center">
-          Loading Mission Control…
+          {t("loading")}
         </div>
       </div>
     </main>
@@ -426,6 +440,7 @@ function CampLoading() {
 }
 
 function CampPageInner() {
+  const t = useTranslations("camp");
   // Start with null so first render (SSR + first client render) matches, then
   // hydrate with real time. Prevents hydration mismatch on the "now" state.
   const [now, setNow] = useState<Date | null>(null);
@@ -458,7 +473,7 @@ function CampPageInner() {
         <div className="relative z-10">
           <Header />
           <div className="mx-auto max-w-4xl px-6 py-16 text-text-dim text-center">
-            Loading Mission Control…
+            {t("loading")}
           </div>
         </div>
       </main>
@@ -510,7 +525,7 @@ function CampPageInner() {
         {/* Preview-mode banner — only shows when ?date= overrides real today */}
         {isPreviewMode ? (
           <div className="border border-accent-magenta/60 bg-accent-magenta/10 rounded-md px-4 py-2 font-mono text-[11px] tracking-[0.25em] text-accent-magenta text-center">
-            ◉ PREVIEW MODE · SHOWING {todayIso}
+            {t("previewMode", { date: todayIso })}
           </div>
         ) : null}
 

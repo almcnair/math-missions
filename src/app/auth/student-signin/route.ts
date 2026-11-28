@@ -4,7 +4,7 @@
 // Flow:
 //   1. Student POSTs { username, pin } from /login/student.
 //   2. We look up the synthetic email stored on their profile
-//      (e.g. `annabel.cdsi2026@pd101.local`) using the admin client so we
+//      (e.g. `annabel@mathmissions.local`) using the admin client so we
 //      don't need RLS access before login.
 //   3. We call supabase.auth.signInWithPassword with that synthetic email
 //      and the submitted PIN. Supabase validates the password and returns

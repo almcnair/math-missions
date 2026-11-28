@@ -2,13 +2,14 @@
 //
 // Renders the ToolHeader (with the given collectionId), a gradient hero using
 // the collection's name/tagline, audience filter chips, and a sectioned card
-// grid. The `/toolkit` (Lab Leader) and `/resources` (Debater) hubs both use
+// grid. The `/toolkit` (Lab Leader) and `/resources` (Student) hubs both use
 // this — the only difference is which collectionId they pass in.
 
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { trackEventOnce } from "@/lib/analytics";
 import { SpaceBackdrop } from "@/components/Starfield";
 import ToolHeader, {
@@ -71,6 +72,7 @@ export default function CollectionHub({
   collectionId,
   moreComingNote,
 }: CollectionHubProps) {
+  const t = useTranslations("toolHub");
   const collection = getCollection(collectionId);
   const collectionTools = getToolsForCollection(collectionId);
   const [chip, setChip] = useState<string>("all");
@@ -130,7 +132,7 @@ export default function CollectionHub({
                 {displayTitle}
               </h1>
               <div className="font-mono text-[10px] tracking-[0.32em] uppercase text-accent-cyan">
-                Classroom-Ready · Free · No Login
+                {t("classroomReady")}
               </div>
             </div>
             <p className="mt-2 max-w-3xl text-text-dim text-sm leading-relaxed">
@@ -175,25 +177,25 @@ export default function CollectionHub({
             return (
               <section className="mb-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {allTools.map((t) => {
-                    const tone = TONE[t.tone as Tone];
+                  {allTools.map((tool) => {
+                    const tone = TONE[tool.tone as Tone];
                     // Static-asset tools (games under /public/games/*) open
                     // in a new tab via <a>, so the hub stays open behind
                     // them. Everything else uses <Link> for SPA nav.
-                    const CardTag = t.newTab ? "a" : Link;
-                    const cardProps = t.newTab
+                    const CardTag = tool.newTab ? "a" : Link;
+                    const cardProps = tool.newTab
                       ? { target: "_blank" as const, rel: "noopener noreferrer" }
                       : {};
                     return (
                       <CardTag
-                        key={t.id}
-                        href={t.href}
+                        key={tool.id}
+                        href={tool.href}
                         {...cardProps}
                         onClick={() =>
                           trackEventOnce(
-                            `tool_opened:${t.id}`,
+                            `tool_opened:${tool.id}`,
                             "tool_opened",
-                            { toolId: t.id, collectionId },
+                            { toolId: tool.id, collectionId },
                           )
                         }
                         // Press feedback added 2026-07-08: the whole
@@ -219,26 +221,26 @@ export default function CollectionHub({
                               className={`grid h-11 w-11 place-items-center rounded-xl border text-xl ${tone.icoWrap} ${tone.icoText}`}
                               aria-hidden
                             >
-                              {t.icon}
+                              {tool.icon}
                             </div>
                             <div className="font-mono text-[9px] tracking-[0.3em] uppercase text-text-faint border border-border-faint rounded-full px-2 py-1">
-                              {t.audience}
+                              {tool.audience}
                             </div>
                           </div>
                           <h3 className="font-display font-bold tracking-[0.08em] text-lg text-text-bright m-0 mb-2">
-                            {t.title}
+                            {tool.title}
                           </h3>
                           <p className="text-text-dim text-sm leading-relaxed m-0 mb-5">
-                            {t.description}
+                            {tool.description}
                           </p>
                           <div className="pt-3 border-t border-dashed border-border-faint flex items-center justify-between">
                             <span className="font-mono text-[9px] tracking-[0.24em] uppercase text-text-faint">
-                              {t.meta ?? ""}
+                              {tool.meta ?? ""}
                             </span>
                             <span
                               className={`font-mono text-[10px] tracking-[0.28em] uppercase ${tone.go}`}
                             >
-                              {t.newTab ? "Open ↗" : "Open →"}
+                              {t(tool.newTab ? "openNewTab" : "open")}
                             </span>
                           </div>
                         </div>
@@ -254,7 +256,7 @@ export default function CollectionHub({
           {moreComingNote && (
             <div className="mt-10 rounded-xl border border-border-faint bg-bg-panel-solid/40 px-5 py-4 font-mono text-[11px] tracking-[0.14em] text-text-dim">
               <span className="text-accent-cyan tracking-[0.2em]">
-                MORE COMING →
+                {t("moreComing")}
               </span>{" "}
               {moreComingNote}
             </div>
@@ -269,7 +271,7 @@ export default function CollectionHub({
               href="/privacy"
               className="font-mono text-[10px] tracking-[0.28em] uppercase text-text-faint hover:text-accent-cyan"
             >
-              Privacy
+              {t("privacy")}
             </Link>
           </div>
         </main>
@@ -293,7 +295,7 @@ export default function CollectionHub({
           <span className="animate-bounce" style={{ animationDuration: "1.6s" }}>
             ▼
           </span>
-          <span>Scroll for more</span>
+          <span>{t("scrollForMore")}</span>
           <span className="animate-bounce" style={{ animationDuration: "1.6s" }}>
             ▼
           </span>

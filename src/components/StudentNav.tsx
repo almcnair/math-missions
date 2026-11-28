@@ -12,17 +12,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useHomeHref } from "@/lib/useHomeHref";
+import { LanguageToggle } from "@/components/LanguageToggle";
 
+// Translation key instead of a literal English label — see messages/en.json
+// and messages/es.json "nav" namespace.
 type Tab = {
   href: string;
-  label: string;
+  key: "today" | "missions";
   matchPrefixes: string[];
 };
 
 const TABS: Tab[] = [
-  { href: "/camp",      label: "Today",     matchPrefixes: ["/camp"] },
-  { href: "/bridge",    label: "Missions",  matchPrefixes: ["/bridge", "/play"] },
+  { href: "/camp",      key: "today",     matchPrefixes: ["/camp"] },
+  { href: "/bridge",    key: "missions",  matchPrefixes: ["/bridge", "/play"] },
 ];
 
 function isActive(pathname: string, tab: Tab): boolean {
@@ -34,6 +38,7 @@ function isActive(pathname: string, tab: Tab): boolean {
 export function StudentNav() {
   const pathname = usePathname() ?? "";
   const homeHref = useHomeHref();
+  const t = useTranslations("nav");
 
   return (
     <header className="border-b border-border-mid/50 bg-bg-panel-solid/40 backdrop-blur-sm">
@@ -70,14 +75,16 @@ export function StudentNav() {
                 ].join(" ")}
                 aria-current={active ? "page" : undefined}
               >
-                {tab.label.toUpperCase()}
+                {t(tab.key).toUpperCase()}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right side — placeholder for user menu later */}
-        <div className="shrink-0 w-9" aria-hidden />
+        {/* Right side — language toggle (Phase 1 i18n infra, 2026-11-28) */}
+        <div className="shrink-0">
+          <LanguageToggle />
+        </div>
       </div>
     </header>
   );

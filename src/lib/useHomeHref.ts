@@ -2,13 +2,13 @@
 //
 // Problem this solves: the site wordmark and logo used to point at "/", which
 // is rewritten to public/landing/index.html (the anonymous marketing page).
-// Coaches and debaters clicking "Home" from /toolkit or /teacher-moves landed
+// Coaches and students clicking "Home" from /toolkit or /teacher-moves landed
 // back on the sign-in landing and felt like they'd been logged out — even
 // though their Supabase session was fine.
 //
 // Behavior:
 //   - Anonymous users  → "/"        (marketing landing, unchanged)
-//   - Debaters         → "/bridge"  (their dashboard)
+//   - Students         → "/bridge"  (their dashboard)
 //   - Teachers / admin → "/coach"   (their dashboard)
 //
 // Resolution is async (needs the session + profile row), so we return the
@@ -51,7 +51,7 @@ export function useHomeHref(): string {
       if (role === "teacher" || role === "admin") {
         setHref("/coach");
       } else {
-        // student, unknown, or profile row not yet created → debater bridge
+        // student, unknown, or profile row not yet created → student bridge
         setHref("/bridge");
       }
     }

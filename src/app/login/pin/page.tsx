@@ -13,6 +13,7 @@
 // ============================================================================
 
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { SpaceBackdrop } from "@/components/Starfield";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,7 @@ export const dynamic = "force-dynamic";
 type SearchParams = Promise<{ error?: string; u?: string; next?: string }>;
 
 export default async function PinLoginPage({ searchParams }: { searchParams: SearchParams }) {
+  const t = await getTranslations("auth");
   const { error, u, next } = await searchParams;
   const nextValue = next && next.startsWith("/") ? next : "/camp";
 
@@ -33,11 +35,11 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
 
           <div className="text-center space-y-3">
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
-              ⟡ MATH MISSIONS SPACE STATION
+              {t("brand")}
             </div>
-            <h1 className="font-display text-3xl font-bold">CAMP SIGN-IN</h1>
+            <h1 className="font-display text-3xl font-bold">{t("campSignInTitle")}</h1>
             <p className="text-text-dim text-sm">
-              Type your first name and your PIN.
+              {t("campSignInSubtitle")}
             </p>
           </div>
 
@@ -46,7 +48,7 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                FIRST NAME
+                {t("firstName")}
               </span>
               <input
                 type="text"
@@ -58,14 +60,14 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
                 autoCorrect="off"
                 spellCheck={false}
                 defaultValue={u ?? ""}
-                placeholder="e.g. annabel"
+                placeholder={t("firstNamePlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint"
               />
             </label>
 
             <label className="block space-y-1">
               <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">
-                PIN
+                {t("pin")}
               </span>
               <input
                 type="password"
@@ -74,7 +76,7 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
                 inputMode="numeric"
                 pattern="\d{4,8}"
                 autoComplete="current-password"
-                placeholder="6-digit PIN"
+                placeholder={t("pinPlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint tracking-widest"
               />
             </label>
@@ -83,7 +85,7 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
               type="submit"
               className="w-full px-6 py-3 bg-accent-cyan text-bg-deep font-mono text-xs tracking-[0.3em] font-bold hover:bg-accent-cyan-soft rounded-md"
             >
-              SIGN IN
+              {t("signIn")}
             </button>
           </form>
 
@@ -94,9 +96,9 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
           )}
 
           <p className="font-mono text-[10px] tracking-[0.25em] text-text-faint text-center">
-            Don&apos;t have an account yet?{" "}
+            {t("noAccountYet")}
             <Link href="/signup" className="text-accent-cyan hover:text-accent-cyan-soft underline">
-              CREATE ONE
+              {t("createOne")}
             </Link>
           </p>
         </div>
@@ -107,7 +109,7 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
               href="/login"
               className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
             >
-              ← SIGN IN WITH EMAIL INSTEAD
+              {t("signInWithEmailInstead")}
             </Link>
           </div>
           <div>
@@ -115,7 +117,7 @@ export default async function PinLoginPage({ searchParams }: { searchParams: Sea
               href="/login/teacher"
               className="font-mono text-[10px] tracking-[0.3em] text-text-faint hover:text-accent-cyan"
             >
-              COACH? SIGN IN HERE →
+              {t("coachLink")}
             </Link>
           </div>
         </div>

@@ -8,6 +8,7 @@
 // should NOT pre-fill the previous student's name on the next tab.
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { SpaceBackdrop } from "@/components/Starfield";
 
 export const DEMO_NAME_KEY = "mm:demoName";
@@ -19,6 +20,7 @@ export function readDemoName(): string | null {
 }
 
 export function DemoNameGate({ onReady }: { onReady: () => void }) {
+  const t = useTranslations("demoGate");
   const [first, setFirst] = useState("");
   const [initial, setInitial] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -32,8 +34,8 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
     e.preventDefault();
     const f = first.trim();
     const i = initial.trim().toUpperCase();
-    if (!f) { setError("Enter your first name."); return; }
-    if (!i) { setError("Add your last-name initial so your coach can tell you apart from other cadets."); return; }
+    if (!f) { setError(t("errorFirstName")); return; }
+    if (!i) { setError(t("errorInitial")); return; }
     window.sessionStorage.setItem(DEMO_NAME_KEY, f + " " + i);
     onReady();
   }
@@ -50,9 +52,9 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
             <div className="font-mono text-xs tracking-[0.3em] text-accent-cyan">
               ⟡ MATH MISSIONS SPACE STATION
             </div>
-            <h1 className="font-display text-3xl font-bold">CADET CHECK-IN</h1>
+            <h1 className="font-display text-3xl font-bold">{t("title")}</h1>
             <p className="text-text-dim text-sm">
-              What should we call you? Add a 6-digit code at the end to save your progress — or just play through.
+              {t("intro")}
             </p>
           </div>
 
@@ -64,7 +66,7 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
 
           <form onSubmit={submit} className="space-y-4">
             <label className="block space-y-1">
-              <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">FIRST NAME</span>
+              <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">{t("firstName")}</span>
               <input
                 type="text"
                 value={first}
@@ -75,13 +77,13 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={24}
-                placeholder="e.g. Jacob"
+                placeholder={t("firstNamePlaceholder")}
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint"
               />
             </label>
 
             <label className="block space-y-1">
-              <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">LAST-NAME INITIAL</span>
+              <span className="font-mono text-[10px] tracking-[0.3em] text-text-dim">{t("lastInitial")}</span>
               <input
                 type="text"
                 value={initial}
@@ -95,7 +97,7 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
                 className="w-full px-4 py-3 rounded-md bg-bg-deep border border-border-strong focus:border-accent-cyan focus:outline-none text-text-bright placeholder:text-text-faint uppercase tracking-[0.3em] text-center text-xl"
               />
               <span className="block font-mono text-[9px] tracking-[0.2em] text-text-faint">
-                So your coach can tell cadets with the same first name apart.
+                {t("lastInitialHint")}
               </span>
             </label>
 
@@ -103,7 +105,7 @@ export function DemoNameGate({ onReady }: { onReady: () => void }) {
               type="submit"
               className="w-full px-6 py-3 bg-accent-cyan text-bg-deep font-mono text-xs tracking-[0.3em] font-bold hover:bg-accent-cyan-soft rounded-md"
             >
-              START MISSION →
+              {t("startMission")}
             </button>
           </form>
         </div>

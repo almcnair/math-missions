@@ -9,6 +9,7 @@
 // ============================================================================
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { Mission, Slide } from "@/lib/mission-schema";
 import { SpaceBackdrop } from "@/components/Starfield";
 import {
@@ -77,7 +78,7 @@ export function MissionPlayer({
   const advanceOk = canAdvance(state, slide);
 
   // ---- Leave-mission confirmation ---------------------------------------
-  // HOME button doesn't fire onExit directly; it opens a modal so a debater
+  // HOME button doesn't fire onExit directly; it opens a modal so a student
   // can't accidentally nuke their attempt with one misclick. Bypass the modal
   // on the complete slide — there's nothing left to lose.
   const [confirmLeave, setConfirmLeave] = useState(false);
@@ -316,6 +317,7 @@ function LeaveMissionModal({
   onStay: () => void;
   onLeave: () => void;
 }) {
+  const t = useTranslations("missionPlayer");
   // ESC and backdrop click both = Stay (the safe default).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -337,30 +339,29 @@ function LeaveMissionModal({
         className="w-full max-w-md bg-bg-panel-solid border border-border-strong rounded-xl p-7 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="font-mono text-xs tracking-[0.18em] text-accent-amber mb-2">▲ HEADS UP</div>
+        <div className="font-mono text-xs tracking-[0.18em] text-accent-amber mb-2">{t("headsUp")}</div>
         <h2
           id="leave-mission-title"
           className="font-display font-bold text-xl tracking-wide uppercase text-text-bright mb-3"
         >
-          Leave this mission?
+          {t("leaveMissionTitle")}
         </h2>
         <p className="text-text-bright text-base leading-relaxed mb-6">
-          Don&apos;t worry — we&apos;ll save your spot. When you come back,
-          you&apos;ll pick up right where you left off.
+          {t("leaveMissionBody")}
         </p>
         <div className="flex justify-end gap-3">
           <button
             onClick={onLeave}
             className="px-5 py-2 font-mono text-xs tracking-[0.15em] uppercase text-text-dim border border-border-strong rounded hover:text-text-bright hover:border-text-dim transition-colors"
           >
-            Leave mission
+            {t("leaveMission")}
           </button>
           <button
             onClick={onStay}
             autoFocus
             className="px-5 py-2 font-mono text-xs tracking-[0.15em] uppercase font-bold bg-accent-cyan text-bg-deep rounded hover:bg-accent-cyan-soft"
           >
-            Stay & finish ▸
+            {t("stayAndFinish")}
           </button>
         </div>
       </div>
@@ -395,10 +396,11 @@ function ResumePromptModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [onResume]);
 
+  const t = useTranslations("missionPlayer");
   const whenLabel = (() => {
-    if (!lastSavedAt) return "earlier";
+    if (!lastSavedAt) return t("lastSavedFallback");
     const d = new Date(lastSavedAt);
-    if (Number.isNaN(d.getTime())) return "earlier";
+    if (Number.isNaN(d.getTime())) return t("lastSavedFallback");
     return d.toLocaleString("en-US", {
       month: "short",
       day: "numeric",
@@ -414,32 +416,32 @@ function ResumePromptModal({
       aria-labelledby="resume-mission-title"
       className="relative z-10 w-full max-w-md mx-4 bg-bg-panel-solid border border-accent-cyan/60 rounded-xl p-7 shadow-2xl"
     >
-      <div className="font-mono text-xs tracking-[0.18em] text-accent-cyan mb-2">⟲ WELCOME BACK</div>
+      <div className="font-mono text-xs tracking-[0.18em] text-accent-cyan mb-2">{t("welcomeBack")}</div>
       <h2
         id="resume-mission-title"
         className="font-display font-bold text-xl tracking-wide uppercase text-text-bright mb-3"
       >
-        Pick up where you left off?
+        {t("resumeTitle")}
       </h2>
       <p className="text-text-bright text-base leading-relaxed mb-2">
-        You were on <strong className="font-bold">slide {savedIndex + 1} of {totalSlides}</strong>.
+        <strong className="font-bold">{t("resumeSlideInfo", { index: savedIndex + 1, total: totalSlides })}</strong>
       </p>
       <p className="text-text-dim text-sm mb-6">
-        Last saved {whenLabel}.
+        {t("lastSaved", { when: whenLabel })}
       </p>
       <div className="flex flex-col sm:flex-row justify-end gap-3">
         <button
           onClick={onStartOver}
           className="px-5 py-2 font-mono text-xs tracking-[0.15em] uppercase text-text-dim border border-border-strong rounded hover:text-text-bright hover:border-text-dim transition-colors"
         >
-          Start over
+          {t("startOver")}
         </button>
         <button
           onClick={onResume}
           autoFocus
           className="px-5 py-2 font-mono text-xs tracking-[0.15em] uppercase font-bold bg-accent-cyan text-bg-deep rounded hover:bg-accent-cyan-soft"
         >
-          Resume ▸
+          {t("resume")}
         </button>
       </div>
     </div>
@@ -458,13 +460,14 @@ function MissionHud({
   //   - Dropped the eyebrow stack (MISSION 02 · ORIENTATION · CHECKPOINT).
   //   - Title now reads "Mission N: <Title>" on a single line with ellipsis.
   //   - HOME opens a confirm modal upstream; it doesn't fire onExit directly.
+  const t = useTranslations("missionPlayer");
   return (
     <header className="grid grid-cols-[auto_1fr_auto] items-center gap-6 px-4 sm:px-8 py-4 border-b border-border-faint backdrop-blur-sm bg-bg-deep/60">
       <button
         onClick={onHome}
         className="font-mono text-xs tracking-[0.18em] text-accent-cyan/80 hover:text-accent-cyan border border-accent-cyan/30 hover:border-accent-cyan/60 rounded px-3 py-1.5 flex items-center gap-2 transition-colors"
       >
-        ◀ HOME
+        {t("home")}
       </button>
       <div className="text-center min-w-0">
         <div className="font-display font-bold text-xl tracking-wide truncate">
@@ -472,8 +475,8 @@ function MissionHud({
         </div>
       </div>
       <div className="flex items-center gap-4">
-        <StatPill icon="🔥" value={streak.toString()} label="STREAK" />
-        <StatPill icon="◈" value={`+${credits}`} label="CRD" tone="amber" />
+        <StatPill icon="🔥" value={streak.toString()} label={t("streak")} />
+        <StatPill icon="◈" value={`+${credits}`} label={t("credits")} tone="amber" />
         <ShieldsPill shields={shields} />
       </div>
     </header>
@@ -494,12 +497,13 @@ function StatPill({ icon, value, label, tone = "cyan" }: {
 }
 
 function ShieldsPill({ shields }: { shields: number }) {
+  const t = useTranslations("missionPlayer");
   return (
     <div className="flex items-center gap-2 border border-border-faint rounded-md px-3 py-1.5">
       {[0, 1, 2].map((i) => (
         <span key={i} className={`text-sm ${i < shields ? "text-accent-cyan" : "text-text-faint opacity-30"}`}>▲</span>
       ))}
-      <span className="font-mono text-xs tracking-[0.15em] text-text-dim">SHIELDS</span>
+      <span className="font-mono text-xs tracking-[0.15em] text-text-dim">{t("shields")}</span>
     </div>
   );
 }
@@ -542,10 +546,11 @@ function SlideNav({
   index: number; total: number; canAdvance: boolean; isCfu: boolean; answered: boolean;
   onBack: () => void; onNext: () => void;
 }) {
+  const t = useTranslations("missionPlayer");
   const isLastInteractive = index === total - 2;
-  const nextLabel = !canAdvance && isCfu && !answered ? "ANSWER FIRST"
-    : isLastInteractive ? "COMPLETE MISSION ▶"
-    : "CONTINUE ▶";
+  const nextLabel = !canAdvance && isCfu && !answered ? t("answerFirst")
+    : isLastInteractive ? t("completeMission")
+    : t("continue");
   return (
     <footer className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-8 py-4 border-t border-border-faint bg-bg-deep/60 backdrop-blur-sm">
       <div>
@@ -554,7 +559,7 @@ function SlideNav({
           disabled={index === 0}
           className="font-mono text-xs tracking-[0.18em] text-text-dim hover:text-accent-cyan disabled:opacity-30"
         >
-          ◀ PREVIOUS
+          {t("previous")}
         </button>
       </div>
       <div className="font-mono text-sm tracking-[0.18em] text-text-bright/70">

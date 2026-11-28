@@ -8,7 +8,7 @@
       "id": "lab-leader",
       "name": "LAB LEADER TOOLKIT",
       "hubHref": "/toolkit",
-      "tagline": "Everything a CDSI lab leader needs to run a great debate class — reference material for the room, projection tools for reset moments, and playbooks for the adults in the front.",
+      "tagline": "Everything a Math Missions lab leader needs to run a great class — reference material for the room, projection tools for reset moments, and playbooks for the adults in the front.",
       "audienceChips": [
         { "id": "all",        "label": "All Tools" },
         { "id": "leaders",    "label": "For Lab Leaders" },
@@ -20,14 +20,14 @@
         { "id": "curriculum", "label": "Curriculum",        "toolIds": ["study-aids"] },
         { "id": "classroom",  "label": "In the Classroom",  "toolIds": ["brain-breaks", "jeopardy-day1"] },
         { "id": "preview",    "label": "Preview Student View", "toolIds": ["student-missions-preview"] },
-        { "id": "reference",  "label": "Reference (shared with students)", "toolIds": ["speech-timeline", "glossary"] }
+        { "id": "reference",  "label": "Reference (shared with students)", "toolIds": ["glossary"] }
       ]
     },
     {
       "id": "student",
       "name": "STUDENT RESOURCES",
       "hubHref": "/resources",
-      "tagline": "Reference material and study tools for policy debate students — search terms, review the slides from class, and grab worksheets for practice.",
+      "tagline": "Reference material and study tools for Math Missions students — search terms, review the slides from class, and grab worksheets for practice.",
       "audienceChips": [
         { "id": "all",       "label": "All Resources" },
         { "id": "students",  "label": "For Students" }
@@ -35,7 +35,7 @@
       "sections": [
         { "id": "practice",  "label": "Practice",  "toolIds": ["missions"] },
         { "id": "study",     "label": "Study",     "toolIds": ["study-aids"] },
-        { "id": "reference", "label": "Reference", "toolIds": ["speech-timeline", "glossary"] }
+        { "id": "reference", "label": "Reference", "toolIds": ["glossary"] }
       ]
     }
   ],
@@ -63,7 +63,7 @@
       "tone": "cyan",
       "audience": "Classroom Projection",
       "audienceChip": "projection",
-      "description": "Spin the wheel for a two-minute activity to reset the room mid-lesson. 24 activities from the CDSI curriculum.",
+      "description": "Spin the wheel for a two-minute activity to reset the room mid-lesson.",
       "meta": "Project on the board · 12 per spin"
     },
     {
@@ -119,20 +119,6 @@
       "meta": "9 lessons · PDF viewer + download"
     },
     {
-      "id": "speech-timeline",
-      "collectionId": "student",
-      "title": "ROUND PLAYBOOK",
-      "shortTitle": "Round Playbook",
-      "href": "/games/speech-timeline.html",
-      "newTab": true,
-      "icon": "⏱",
-      "tone": "cyan",
-      "audience": "Student Reference",
-      "audienceChip": "students",
-      "description": "Interactive timeline of every speech in a policy round — your mission, what to say to the judge, and one pro move per speech. Hover any debate term for a definition.",
-      "meta": "9 speeches · hover-to-define"
-    },
-    {
       "id": "glossary",
       "collectionId": "student",
       "title": "GLOSSARY",
@@ -142,7 +128,7 @@
       "tone": "cyan",
       "audience": "Student Reference",
       "audienceChip": "students",
-      "description": "Every policy debate term a novice will meet, with plain-English definitions and links to related concepts.",
+      "description": "Key math vocabulary, with plain-English definitions and links to related concepts. (Content pending — see glossary PD101-cleanup note.)",
       "meta": "Searchable · cross-linked"
     }
   ]

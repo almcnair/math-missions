@@ -2,7 +2,7 @@
 //
 // Renders three visual layers:
 //   1. Small site wordmark (MATH MISSIONS) → links home
-//   2. Big collection wordmark (LAB LEADER TOOLKIT / DEBATER RESOURCES)
+//   2. Big collection wordmark (LAB LEADER TOOLKIT / STUDENT RESOURCES)
 //      → opens a switcher scoped to THAT collection's tools
 //   3. Current tool title inside the switcher trigger, if `activeToolId`
 //
@@ -15,6 +15,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import toolkitData from "@/content/toolkit/tools.json";
 import { useHomeHref } from "@/lib/useHomeHref";
 
@@ -80,7 +81,7 @@ export function getCollection(collectionId: string): Collection {
  * A tool's home collection is its `collectionId`, but a tool can be
  * *aliased* into another collection by listing its id in that collection's
  * sections[].toolIds. This lets e.g. the glossary live primarily under
- * Debater Resources but also surface in the Lab Leader Toolkit.
+ * Student Resources but also surface in the Lab Leader Toolkit.
  */
 export function getToolsForCollection(collectionId: string): Tool[] {
   const collection = toolkit.collections.find((c) => c.id === collectionId);
@@ -102,7 +103,7 @@ export function getToolsForCollection(collectionId: string): Tool[] {
 // -------- Props -----------------------------------------------------------
 
 type ToolHeaderProps = {
-  /** id of the collection this page belongs to (e.g. "lab-leader", "debater"). */
+  /** id of the collection this page belongs to (e.g. "lab-leader", "student"). */
   collectionId: string;
   /** id of the tool currently displayed, e.g. "glossary". Pass null on the hub. */
   activeToolId?: string | null;
@@ -117,11 +118,12 @@ export default function ToolHeader({
   activeToolId = null,
   maxWidth = "max-w-5xl",
 }: ToolHeaderProps) {
+  const t = useTranslations("toolHub");
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
 
   // Role-aware Home destination. Falls back to toolkit.site.href ("/") for
-  // anonymous viewers; coaches jump to /coach, debaters to /bridge.
+  // anonymous viewers; coaches jump to /coach, students to /bridge.
   const homeHref = useHomeHref();
 
   const collection = getCollection(collectionId);
@@ -200,14 +202,14 @@ export default function ToolHeader({
                 className="absolute left-0 top-full mt-3 min-w-[300px] max-w-[92vw] rounded-xl border border-border-mid bg-bg-panel-solid p-1.5 shadow-[0_20px_60px_rgba(0,0,0,0.55)] z-40"
               >
                 <div className="px-2.5 pt-2 pb-1.5 font-mono text-[9px] tracking-[0.3em] uppercase text-text-faint">
-                  Jump to a tool
+                  {t("jumpToTool")}
                 </div>
 
                 <SwitcherItem
                   href={collection.hubHref}
                   icon="◧"
-                  label={`${titleCase(collection.name)} Home`}
-                  sub="All Tools"
+                  label={t("collectionHome", { name: titleCase(collection.name) })}
+                  sub={t("allTools")}
                   active={!activeToolId}
                   onClick={() => setOpen(false)}
                 />
@@ -235,7 +237,7 @@ export default function ToolHeader({
           href={toolkit.site.href}
           className="font-mono text-[10px] tracking-[0.3em] text-text-dim hover:text-accent-cyan transition-colors shrink-0"
         >
-          ← HOME
+          {t("home")}
         </Link>
       </div>
     </header>

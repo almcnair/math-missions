@@ -109,7 +109,7 @@ export function countCfuSlides(mission: Mission): number {
 // (rankXpReward usually = 1). Lets the UI label a profile with a rank name.
 
 type Rank = { xp: number; name: string };
-// Ranks are *roles a Debater can earn* (not the unit-noun "Debater" itself).
+// Ranks are *roles a Student can earn* (not the unit-noun "Student" itself).
 // Naming is plain English / space-station fleet vocabulary so a middle
 // schooler immediately understands the progression. Updated 2026-06-26: dropped
 // CAPTAIN tier, COMMANDER is now the endgame rank.
@@ -163,7 +163,7 @@ export function rankCrossed(
 }
 
 // Which rank gates a given mission? A mission becomes unlockable once the
-// debater meets the rank requirement (or it has no requirement). Today every
+// student meets the rank requirement (or it has no requirement). Today every
 // mission is gated only by linear order via the path list on /bridge, but this
 // helper lets future content require a rank explicitly.
 export function rankRequiredFor(missionNumber: number): { xp: number; name: string } | null {
